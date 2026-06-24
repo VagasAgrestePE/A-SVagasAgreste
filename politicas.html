@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Políticas de Privacidade - VagasPIX</title>
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-[#080808] text-slate-100 flex flex-col justify-between font-sans">
+
+  <!-- Header Nav -->
+  <div id="navbar-container"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-fade-in">
+      
+      <div class="space-y-3">
+        <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded border border-emerald-500/15">
+          Conformidade LGPD
+        </span>
+        <h1 class="text-3xl font-bold font-display tracking-tight text-white">
+          Políticas de Privacidade
+        </h1>
+        <p class="text-xs text-slate-400 font-semibold">
+          Última atualização: 23 de Junho de 2026
+        </p>
+      </div>
+
+      <div class="bg-[#121212] rounded p-6 sm:p-10 border border-slate-800 space-y-6 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <section class="space-y-2">
+          <h2 class="text-base font-bold text-white font-display">1. Coleta de Informações Pessoais</h2>
+          <p>
+            O VagasPIX coleta dados estritamente necessários para viabilizar as inscrições em vagas de emprego anunciadas pelas empresas parceiras. Os dados coletados incluem nome completo, CPF, telefone de contato, endereço eletrônico (e-mail), cidade e estado de residência, além do arquivo de currículo em formato PDF.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-base font-bold text-white font-display">2. Uso e Finalidade dos Dados</h2>
+          <p>
+            Os dados dos candidatos são armazenados localmente e encaminhados de forma estrita às equipes de recrutamento responsáveis pelas respectivas vagas. O VagasPIX não comercializa, aluga ou cede dados pessoais a quaisquer terceiros para fins publicitários ou promocionais.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-base font-bold text-white font-display">3. Segurança Financeira e Protocolo PIX</h2>
+          <p>
+            Todos os pagamentos de taxas de inscrição são operados sob regras do Banco Central do Brasil. O VagasPIX atua como agente intermediário neutro. Os valores das taxas ficam retidos e são repassados de forma segura aos empregadores somente após a comprovação de triagem de currículo ativa.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-base font-bold text-white font-display">4. Direitos sob a LGPD</h2>
+          <p>
+            Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/18), o usuário pode solicitar a qualquer momento a alteração, restrição ou exclusão integral de seus registros de dados pessoais da nossa base local através dos canais de suporte ouvidoria.
+          </p>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Nav -->
+  <div id="footer-container"></div>
+
+  <!-- Shared App JS -->
+  <script src="js/fallback.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

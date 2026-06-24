@@ -1,0 +1,8 @@
+{
+  "name": "A-SVagasAgreste",
+  "description": "Plataforma completa de divulgação de vagas com painel administrativo, blog de carreira e inscrição com simulação de taxa via PIX.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artigo - VagasPIX</title>
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-[#080808] text-slate-100 flex flex-col justify-between font-sans">
+
+  <!-- Header Nav -->
+  <div id="navbar-container"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <div id="post-details-container">
+      <!-- Dynamically populated detail reader, or "Artigo não encontrado" -->
+    </div>
+  </main>
+
+  <!-- Footer Nav -->
+  <div id="footer-container"></div>
+
+  <!-- Shared App JS -->
+  <script src="js/fallback.js"></script>
+  <script type="module" src="js/app.js"></script>
+
+  <!-- Page Logic -->
+  <script>
+    let currentPost = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const postId = params.get('id');
+
+      const posts = getPosts();
+      currentPost = posts.find(p => p.id === postId);
+
+      const container = document.getElementById('post-details-container');
+
+      if (!currentPost) {
+        container.innerHTML = `
+          <div class="max-w-xl mx-auto px-4 py-16 text-center space-y-4">
+            <h2 class="text-xl font-bold text-white font-display">Artigo não encontrado</h2>
+            <p class="text-xs text-slate-400">O post solicitado pode ter sido excluído ou arquivado.</p>
+            <a
+              href="blog.html"
+              class="inline-block bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2 px-4 rounded transition-colors"
+            >
+              Voltar para o Blog
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      const formattedDate = new Date(currentPost.date).toLocaleDateString('pt-BR');
+      
+      // Load Recommendations (2 other posts)
+      const recommendations = posts
+        .filter(p => p.id !== currentPost.id)
+        .slice(0, 2);
+
+      // Render content
+      container.innerHTML = `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 animate-fade-in">
+          <!-- Back button -->
+          <a
+            href="blog.html"
+            class="flex items-center space-x-1.5 text-slate-400 hover:text-white transition-colors font-bold text-xs w-fit"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Voltar para o Blog</span>
+          </a>
+
+          <!-- Main post layout -->
+          <article class="bg-[#121212] rounded overflow-hidden border border-slate-800/80 shadow-xs">
+            <!-- Cover image -->
+            <div class="h-64 sm:h-96 w-full relative border-b border-slate-850">
+              <img
+                src="${currentPost.image}"
+                alt="${currentPost.title}"
+                referrerpolicy="no-referrer"
+                class="w-full h-full object-cover opacity-85"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-transparent"></div>
+              <span class="absolute bottom-6 left-6 text-[10px] font-bold text-emerald-400 bg-[#0c0c0c]/90 border border-emerald-500/15 px-3 py-0.5 rounded uppercase tracking-widest shadow-sm backdrop-blur-xs">
+                ${currentPost.category}
+              </span>
+            </div>
+
+            <!-- Content Body -->
+            <div class="p-6 sm:p-10 space-y-6">
+              <div class="space-y-3 border-b border-slate-800/60 pb-5">
+                <h1 class="text-xl sm:text-3xl font-bold text-white font-display leading-tight">
+                  ${currentPost.title}
+                </h1>
+
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 font-semibold">
+                  <span class="flex items-center">
+                    <i data-lucide="calendar" class="w-4 h-4 mr-1 text-slate-600"></i>
+                    ${formattedDate}
+                  </span>
+                  <span class="flex items-center">
+                    <i data-lucide="user" class="w-4 h-4 mr-1 text-slate-600"></i>
+                    Redação VagasPIX
+                  </span>
+                  <span class="flex items-center">
+                    <i data-lucide="clock" class="w-4 h-4 mr-1 text-slate-600"></i>
+                    Leitura de 4 min
+                  </span>
+                </div>
+              </div>
+
+              <!-- Formatted Content -->
+              <div class="prose prose-invert max-w-none text-slate-300" id="formatted-content-body">
+                <!-- Loaded dynamically -->
+              </div>
+
+              <!-- Sharing Widget -->
+              <div class="border-t border-slate-800/60 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center">
+                  <i data-lucide="share-2" class="w-4.5 h-4.5 mr-2 text-slate-600"></i> Recomende aos amigos:
+                </span>
+                <div class="flex items-center space-x-2">
+                  <button
+                    onclick="shareWhatsApp()"
+                    class="px-3.5 py-1.5 bg-emerald-500/10 border border-emerald-500/15 text-emerald-400 hover:bg-emerald-500/20 font-bold text-xs rounded transition-colors cursor-pointer bg-transparent"
+                  >
+                    WhatsApp
+                  </button>
+                  <button
+                    onclick="shareLinkedIn()"
+                    class="px-3.5 py-1.5 bg-emerald-500/10 border border-emerald-500/15 text-emerald-400 hover:bg-emerald-500/20 font-bold text-xs rounded transition-colors cursor-pointer bg-transparent"
+                  >
+                    LinkedIn
+                  </button>
+                  <button
+                    onclick="shareFacebook()"
+                    class="px-3.5 py-1.5 bg-[#2d2d2d] hover:bg-[#3d3d3d] text-slate-300 font-bold text-xs rounded transition-colors cursor-pointer border-0"
+                  >
+                    Facebook
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Recommended reads section -->
+          <section class="space-y-4" id="recommendations-container">
+            <!-- Loaded dynamically -->
+          </section>
+        </div>
+      `;
+
+      // Formatted body insertion
+      const bodyContainer = document.getElementById('formatted-content-body');
+      bodyContainer.innerHTML = renderFormattedContent(currentPost.content);
+
+      // Recommendations insertion
+      const recContainer = document.getElementById('recommendations-container');
+      if (recommendations.length > 0) {
+        recContainer.innerHTML = `
+          <h3 class="font-bold text-white text-base font-display flex items-center space-x-1.5">
+            <i data-lucide="book-open" class="w-5 h-5 text-emerald-400"></i>
+            <span>Recomendado para Você</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            ${recommendations.map(rec => `
+              <div
+                onclick="window.location.href='post.html?id=${rec.id}'"
+                class="bg-[#121212] p-4 rounded border border-slate-800/80 hover:border-slate-750/80 transition-all cursor-pointer flex space-x-4 group"
+              >
+                <img
+                  src="${rec.image}"
+                  alt="${rec.title}"
+                  class="w-20 h-20 rounded object-cover shrink-0 opacity-85"
+                />
+                <div class="space-y-1.5 flex-1 min-w-0">
+                  <span class="text-[9px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/15 px-2 py-0.5 rounded uppercase tracking-wider">
+                    ${rec.category}
+                  </span>
+                  <h4 class="font-bold text-white text-xs sm:text-sm line-clamp-2 font-display leading-snug group-hover:text-emerald-400 transition-colors">
+                    ${rec.title}
+                  </h4>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+
+    // Simple markdown compiler parser
+    function renderFormattedContent(text) {
+      return text.split('\n\n').map(paragraph => {
+        // Bullet points or numbered lists
+        if (paragraph.trim().startsWith('1.') || paragraph.trim().startsWith('-')) {
+          const items = paragraph.split('\n');
+          const listItems = items.map(item => {
+            const cleaned = item.replace(/^\d+\.\s*|^\-\s*/, '');
+            const parts = cleaned.split('**');
+            const bolded = parts.map((part, idx) => {
+              return idx % 2 === 1 ? `<strong class="text-emerald-400 font-bold">${part}</strong>` : part;
+            }).join('');
+            return `<li class="my-1.5">${bolded}</li>`;
+          }).join('');
+          return `<ul class="list-disc pl-5 my-4 space-y-2 text-xs sm:text-sm text-slate-350 leading-relaxed">${listItems}</ul>`;
+        }
+
+        // Default paragraph
+        const parts = paragraph.split('**');
+        const boldedText = parts.map((part, idx) => {
+          return idx % 2 === 1 ? `<strong class="text-emerald-400 font-bold">${part}</strong>` : part;
+        }).join('');
+        return `<p class="text-xs sm:text-sm text-slate-300 leading-relaxed my-3.5">${boldedText}</p>`;
+      }).join('');
+    }
+
+    // --- SHARE ACTIONS ---
+    function shareWhatsApp() {
+      const text = encodeURIComponent(`Leitura recomendada: ${currentPost.title}`);
+      const url = encodeURIComponent(window.location.href);
+      window.open(`https://api.whatsapp.com/send?text=${text}%20${url}`, '_blank');
+      showToast('Compartilhado no WhatsApp!', 'success');
+    }
+
+    function shareLinkedIn() {
+      const url = encodeURIComponent(window.location.href);
+      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank');
+      showToast('Compartilhado no LinkedIn!', 'success');
+    }
+
+    function shareFacebook() {
+      const url = encodeURIComponent(window.location.href);
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+      showToast('Compartilhado no Facebook!', 'success');
+    }
+  </script>
+</body>
+</html>

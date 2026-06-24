@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes da Vaga - VagasPIX</title>
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-[#080808] text-slate-100 flex flex-col justify-between font-sans">
+
+  <!-- Header Nav -->
+  <div id="navbar-container"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <div id="job-details-container">
+      <!-- Dynamically populated details, or "Vaga não encontrada" -->
+    </div>
+  </main>
+
+  <!-- PIX / APPLICATION MODAL -->
+  <div id="pix-modal-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
+    <div id="pix-modal-card" class="bg-[#121212] rounded shadow-2xl max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col border border-slate-800">
+      
+      <!-- Modal Header -->
+      <div class="flex justify-between items-center px-6 py-4 bg-[#0c0c0c] border-b border-slate-850 shrink-0">
+        <div>
+          <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/15 px-2.5 py-0.5 rounded uppercase tracking-wider">
+            Inscrição para Vaga
+          </span>
+          <h3 id="modal-job-title" class="text-base font-bold text-white font-display mt-1 line-clamp-1">
+            -
+          </h3>
+        </div>
+        <button 
+          id="btn-close-modal"
+          class="p-1.5 rounded text-slate-400 hover:bg-[#1e1e1e] hover:text-white transition-colors cursor-pointer bg-transparent border-0"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Content Body -->
+      <div class="p-6 overflow-y-auto flex-1">
+        
+        <!-- STEP 1: FORM -->
+        <div id="modal-step-1" class="space-y-4">
+          <div class="bg-emerald-500/10 border border-emerald-500/15 rounded p-4 flex items-start space-x-3">
+            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+            <div class="text-xs text-slate-300">
+              <p class="font-bold text-emerald-400 font-display">Processo Seletivo Seguro</p>
+              <p class="mt-0.5 leading-relaxed">Seus dados estão protegidos sob a LGPD. Esta inscrição requer o pagamento de uma pequena taxa de inscrição de <strong id="modal-fee-text-1" class="text-emerald-400 font-bold font-mono">R$ 0,00</strong> para intermediação e análise do currículo.</p>
+            </div>
+          </div>
+
+          <form id="inscription-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Nome Completo *</label>
+                <input
+                  id="form-name"
+                  type="text"
+                  required
+                  class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+                  placeholder="Seu nome completo"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">CPF *</label>
+                <input
+                  id="form-cpf"
+                  type="text"
+                  required
+                  class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+                  placeholder="000.000.000-00"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Telefone *</label>
+                <input
+                  id="form-phone"
+                  type="text"
+                  required
+                  class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+                  placeholder="(00) 00000-0000"
+                />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-400 mb-1">E-mail *</label>
+                <input
+                  id="form-email"
+                  type="email"
+                  required
+                  class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+                  placeholder="exemplo@email.com"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Cidade *</label>
+                <input
+                  id="form-city"
+                  type="text"
+                  required
+                  class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+                  placeholder="Ex: São Paulo"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Estado (UF) *</label>
+                <input
+                  id="form-state"
+                  type="text"
+                  required
+                  maxLength="2"
+                  class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c] uppercase"
+                  placeholder="Ex: SP"
+                />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Currículo em PDF *</label>
+                <div class="relative border-2 border-dashed border-slate-800 hover:border-emerald-500 transition-colors rounded p-5 text-center bg-[#0c0c0c]">
+                  <input
+                    id="form-cv"
+                    type="file"
+                    accept="application/pdf"
+                    required
+                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                  />
+                  <i data-lucide="file-up" class="w-8 h-8 text-slate-650 mx-auto mb-2"></i>
+                  <span id="cv-display-name" class="text-xs font-bold text-slate-300 block">Arraste ou clique para enviar PDF</span>
+                  <span class="text-[10px] text-slate-500 block mt-1">Apenas formato PDF (Máx. 5MB)</span>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 rounded text-xs transition-colors cursor-pointer flex items-center justify-center space-x-2 border-0 mt-4"
+            >
+              <span>ENVIAR CANDIDATURA</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- STEP 2: PIX -->
+        <div id="modal-step-2" class="hidden text-center space-y-5">
+          <div class="bg-emerald-500/10 border border-emerald-500/15 rounded inline-flex items-center space-x-2 text-emerald-400 text-[11px] font-medium px-3 py-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4 shrink-0 text-emerald-400"></i>
+            <span id="modal-pix-orientation">Escaneie o QR Code abaixo para efetivar a inscrição.</span>
+          </div>
+
+          <div class="bg-[#0c0c0c] rounded p-4 border border-slate-800">
+            <p class="text-slate-500 text-[10px] font-semibold uppercase tracking-wider">Valor Cobrado</p>
+            <p id="modal-fee-text-2" class="text-3xl font-bold text-white mt-1 font-display font-mono">
+              R$ 0,00
+            </p>
+            <div class="mt-2 text-[10px] text-slate-400 font-medium">
+              Taxa de inscrição única para a vaga: <strong id="modal-target-job-name" class="text-slate-300">-</strong>
+            </div>
+          </div>
+
+          <!-- Dynamic QR Code Image -->
+          <div class="flex justify-center">
+            <div class="p-3 bg-white border border-slate-200 rounded shadow-xs">
+              <img id="modal-qr-code-img" src="" alt="QR Code PIX" class="w-44 h-44 object-contain" />
+            </div>
+          </div>
+
+          <!-- Pix Copy Key -->
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Chave Copie e Cole</label>
+            <div class="flex items-center space-x-2 bg-[#0c0c0c] border border-slate-800 rounded p-2.5 max-w-sm mx-auto">
+              <span id="modal-pix-key-span" class="text-xs text-slate-300 truncate flex-1 text-left font-mono pl-1">
+                -
+              </span>
+              <button
+                id="btn-copy-pix"
+                type="button"
+                class="p-1.5 bg-[#121212] border border-slate-800 text-slate-400 rounded hover:text-emerald-400 hover:border-emerald-500 transition-colors cursor-pointer"
+              >
+                <i data-lucide="copy" class="w-4 h-4" id="copy-icon"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-800/60 my-4 pt-4 space-y-3">
+            <button
+              id="btn-confirm-payment"
+              class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 rounded text-xs transition-colors cursor-pointer flex items-center justify-center space-x-2 border-0"
+            >
+              <i data-lucide="qr-code" class="w-4 h-4"></i>
+              <span>Simular Confirmação do PIX</span>
+            </button>
+            <p class="text-[10px] text-slate-500 font-medium">
+              Ao clicar em simular, o sistema aprovará sua inscrição fictícia no banco de dados local.
+            </p>
+          </div>
+        </div>
+
+        <!-- STEP 2 (INTEGRADO): PÁGINA DE PAGAMENTO EXTERNA -->
+        <div id="modal-step-2-integrated" class="hidden text-center space-y-5">
+          <div class="text-center space-y-1">
+            <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest" id="int-window-title">Portal de Pagamento Seguro</span>
+            <h4 class="text-lg font-bold font-display text-white">Taxa de Homologação</h4>
+            <p class="text-[11px] text-slate-400" id="int-orientation-text">Conclua o pagamento para processamento imediato do seu currículo.</p>
+          </div>
+
+          <!-- Resumo de Inscrição -->
+          <div class="bg-[#0c0c0c] p-4 rounded border border-slate-800 space-y-3">
+            <div class="flex justify-between text-xs border-b border-slate-850 pb-2">
+              <span class="text-slate-450 font-medium">Vaga Selecionada:</span>
+              <span class="text-white font-bold" id="int-job-title">Analista Financeiro Pleno</span>
+            </div>
+            <div class="flex justify-between text-xs border-b border-slate-850 pb-2">
+              <span class="text-slate-450 font-medium">Candidato:</span>
+              <span class="text-white font-semibold" id="int-candidate-name">Carlos Henrique Silva</span>
+            </div>
+            <div class="flex justify-between text-sm pt-1">
+              <span class="text-slate-450 font-bold">Valor da Inscrição:</span>
+              <span class="text-emerald-400 font-bold font-mono" id="int-fee-amount">R$ 14,90</span>
+            </div>
+          </div>
+
+          <!-- Step 2a: Antes de carregar gateway -->
+          <div id="int-view-initial" class="space-y-4">
+            <!-- Warning Message -->
+            <div class="p-3 bg-emerald-950/10 border border-emerald-800/25 rounded text-xs text-slate-300 leading-relaxed font-medium" id="int-warning-message">
+              Aviso do sistema de candidatura...
+            </div>
+
+            <!-- Action buttons -->
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <button type="button" id="int-btn-cancel" class="py-3 rounded bg-[#0c0c0c] border border-slate-800 hover:bg-slate-900 text-xs font-bold transition-colors cursor-pointer text-slate-400 hover:text-white">
+                Cancelar
+              </button>
+              <button type="button" id="int-btn-continue" class="py-3 rounded bg-emerald-600 hover:bg-emerald-500 text-xs font-bold transition-colors cursor-pointer text-white">
+                Continuar
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2b: Carregamento do gateway / Exibição -->
+          <div id="int-view-loading-gateway" class="hidden py-6 space-y-4">
+            <div class="inline-block animate-spin rounded-full h-8 w-8 border-2 border-emerald-500 border-t-transparent"></div>
+            <p id="int-loader-text" class="text-xs text-slate-300 max-w-sm mx-auto leading-relaxed">Redirecionando de forma segura...</p>
+          </div>
+
+          <!-- Step 2c: Iframe / Nova guia instruções -->
+          <div id="int-view-gateway-active" class="hidden space-y-4 text-left">
+            <!-- Container for iframe (if open modal is true) -->
+            <div id="int-iframe-container" class="hidden border border-slate-800 rounded bg-white overflow-hidden relative" style="height: 400px;">
+              <iframe id="int-payment-iframe" src="" class="w-full h-full border-0 bg-white"></iframe>
+            </div>
+
+            <!-- Simulated confirmation button when external payment is launched -->
+            <div class="pt-2">
+              <button type="button" id="int-btn-complete-mock" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 rounded text-xs transition-colors cursor-pointer flex items-center justify-center space-x-2 border-0">
+                <i data-lucide="shield-check" class="w-4 h-4 text-white"></i>
+                <span>Confirmar Pagamento e Concluir Inscrição</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: SUCCESS -->
+        <div id="modal-step-3" class="hidden text-center py-6 space-y-5">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-400 mb-2">
+            <i data-lucide="check-circle-2" class="w-10 h-10 animate-bounce"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white font-display">
+            Inscrição Confirmada com Sucesso!
+          </h3>
+          <p class="text-xs text-slate-350 max-w-sm mx-auto leading-relaxed">
+            Parabéns, <span id="success-name" class="font-bold text-white">-</span>! Sua candidatura para a vaga de <strong id="success-job-title" class="text-emerald-400">-</strong> foi registrada.
+          </p>
+
+          <div class="bg-[#0c0c0c] border border-slate-800 rounded p-4 text-left text-xs text-slate-300 max-w-sm mx-auto space-y-2">
+            <div class="flex justify-between">
+              <span class="text-slate-500 font-medium">Candidato:</span>
+              <span id="success-det-name" class="font-semibold text-slate-200">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500 font-medium">CPF:</span>
+              <span id="success-det-cpf" class="font-semibold text-slate-200">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500 font-medium">E-mail:</span>
+              <span id="success-det-email" class="font-semibold text-slate-200">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500 font-medium">Valor Pago:</span>
+              <span id="success-det-fee" class="font-bold text-emerald-450 font-mono">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500 font-medium">Status do PIX:</span>
+              <span class="font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-sm">APROVADO</span>
+            </div>
+          </div>
+
+          <div class="pt-4 max-w-sm mx-auto">
+            <button
+              id="btn-success-close"
+              class="w-full bg-[#1e1e1e] hover:bg-[#2d2d2d] text-white font-bold py-3 px-4 rounded text-xs transition-colors cursor-pointer border-0"
+            >
+              Fechar Janela
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SECOND MODAL: GATEWAY DE PAGAMENTO EXTERNO INTEGRADO -->
+  <div id="ext-payment-overlay" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md transition-all duration-300">
+    <div id="ext-payment-card" class="bg-[#121212] rounded-xl shadow-2xl overflow-hidden flex flex-col border border-slate-800 transition-all duration-350 transform scale-95 opacity-0" style="width: 750px; height: 600px; max-width: 95vw; max-height: 85vh;">
+      
+      <!-- Modal Header -->
+      <div class="flex justify-between items-center px-6 py-4 bg-[#0c0c0c] border-b border-slate-850 shrink-0">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="shield-check" class="w-4.5 h-4.5 text-emerald-400"></i>
+          <span id="ext-payment-title" class="text-xs font-bold text-white uppercase tracking-wider font-display">Ambiente de Pagamento Seguro</span>
+        </div>
+        <button 
+          id="btn-close-ext-payment"
+          class="p-1.5 rounded-lg text-slate-400 hover:bg-[#1e1e1e] hover:text-white transition-colors cursor-pointer bg-transparent border-0"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Iframe & Loading Container -->
+      <div class="flex-1 relative bg-[#0c0c0c]">
+        <!-- Loader Layer -->
+        <div id="ext-payment-loader" class="absolute inset-0 bg-[#121212] flex flex-col items-center justify-center space-y-4 z-10 transition-opacity duration-300">
+          <div class="inline-block animate-spin rounded-full h-9 w-9 border-2 border-emerald-500 border-t-transparent"></div>
+          <p class="text-xs text-slate-400 font-medium">Carregando ambiente de checkout seguro...</p>
+        </div>
+
+        <!-- The actual payment iframe -->
+        <iframe id="ext-payment-iframe" class="w-full h-full border-0 bg-white opacity-0 transition-opacity duration-500" src="" referrerPolicy="no-referrer"></iframe>
+      </div>
+
+      <!-- Simulated success indicator / Action footer inside the portal -->
+      <div class="bg-[#0c0c0c] border-t border-slate-850 p-4 shrink-0 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <span class="text-slate-400 flex items-center space-x-1.5">
+          <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span class="font-medium text-emerald-400">Conexão Criptografada Segura</span>
+        </span>
+        <button 
+          id="btn-confirm-ext-payment"
+          class="w-full sm:w-auto px-5 py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer border-0"
+        >
+          <i data-lucide="check-circle" class="w-4 h-4"></i>
+          <span>Já Realizei o Pagamento</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer Nav -->
+  <div id="footer-container"></div>
+
+  <!-- Shared App JS -->
+  <script src="js/fallback.js"></script>
+  <script type="module" src="js/app.js"></script>
+
+  <!-- Page Logic -->
+  <script>
+    let currentJob = null;
+    let uploadedFileName = '';
+    let currentAppId = '';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const jobId = params.get('id');
+
+      const jobs = getJobs();
+      currentJob = jobs.find(j => j.id === jobId);
+
+      const detailsContainer = document.getElementById('job-details-container');
+
+      if (!currentJob) {
+        detailsContainer.innerHTML = `
+          <div class="max-w-xl mx-auto px-4 py-16 text-center space-y-4">
+            <h2 class="text-xl font-bold text-white font-display">Vaga não encontrada</h2>
+            <p class="text-xs text-slate-400 font-medium">A vaga selecionada pode ter sido removida ou expirada pelo administrador.</p>
+            <a
+              href="vagas.html"
+              class="inline-block bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2 px-4 rounded transition-colors"
+            >
+              Voltar para as vagas
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      // Increment views count in LocalStorage
+      currentJob.views = (currentJob.views || 0) + 1;
+      saveJobs(jobs);
+
+      const isFav = getFavorites().includes(currentJob.id);
+      const pubDate = new Date(currentJob.createdAt).toLocaleDateString('pt-BR');
+      const endDate = new Date(currentJob.endDate).toLocaleDateString('pt-BR');
+      const feeFormatted = 'R$ ' + currentJob.applicationFee.toFixed(2).replace('.', ',');
+
+      // Render details
+      detailsContainer.innerHTML = `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 animate-fade-in relative">
+          
+          <!-- Back link -->
+          <a
+            href="vagas.html"
+            class="flex items-center space-x-1.5 text-slate-400 hover:text-white transition-colors font-bold text-xs w-fit"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Voltar para Oportunidades</span>
+          </a>
+
+          <!-- Main Grid: Info card left, side metadata card right -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left details pane -->
+            <section class="lg:col-span-2 space-y-6">
+              <div class="bg-[#121212] rounded p-6 sm:p-8 border border-slate-800/80 shadow-xs space-y-6">
+                
+                <!-- Header info -->
+                <div class="space-y-4 border-b border-slate-800/60 pb-6">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/15 px-2.5 py-0.5 rounded uppercase tracking-wider">
+                      Contratação ${currentJob.contractType}
+                    </span>
+                    <span class="text-[11px] text-slate-400 font-semibold flex items-center">
+                      <i data-lucide="calendar" class="w-3.5 h-3.5 mr-1 text-slate-500"></i>
+                      Divulgada em ${pubDate}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-white font-display tracking-tight leading-tight">
+                      ${currentJob.title}
+                    </h1>
+                    <p class="text-sm font-semibold text-slate-400 mt-1">${currentJob.company}</p>
+                  </div>
+
+                  <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-400 font-semibold">
+                    <div class="flex items-center">
+                      <i data-lucide="map-pin" class="w-4 h-4 mr-1 text-slate-550"></i>
+                      <span>${currentJob.city} - ${currentJob.state}</span>
+                    </div>
+                    <div class="flex items-center">
+                      <i data-lucide="clock" class="w-4 h-4 mr-1 text-slate-550"></i>
+                      <span>Jornada: ${currentJob.workHours}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Descrição -->
+                <div class="space-y-3">
+                  <h3 class="font-bold text-white text-base font-display">Descrição da Vaga</h3>
+                  <p class="text-slate-300 text-xs sm:text-sm leading-relaxed whitespace-pre-line">${currentJob.description}</p>
+                </div>
+
+                <!-- Requisitos -->
+                <div class="space-y-3 pt-2">
+                  <h3 class="font-bold text-white text-base font-display">Requisitos Obrigatórios</h3>
+                  <ul class="space-y-2 text-slate-300 text-xs sm:text-sm" id="requirements-list">
+                    <!-- Loaded dynamically -->
+                  </ul>
+                </div>
+
+                <!-- Benefícios -->
+                <div class="space-y-3 pt-2">
+                  <h3 class="font-bold text-white text-base font-display">Benefícios Inclusos</h3>
+                  <ul class="space-y-2 text-slate-300 text-xs sm:text-sm" id="benefits-list">
+                    <!-- Loaded dynamically -->
+                  </ul>
+                </div>
+
+                <!-- Compartilhamento -->
+                <div class="border-t border-slate-800/60 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+                  <span class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center">
+                    <i data-lucide="share-2" class="w-4 h-4 mr-1.5 text-slate-500"></i> Compartilhe esta vaga:
+                  </span>
+                  <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
+                    <button
+                      onclick="shareWhatsApp()"
+                      class="px-3.5 py-2 bg-emerald-500/10 border border-emerald-500/15 text-emerald-400 hover:bg-emerald-500/20 font-bold text-xs rounded transition-colors cursor-pointer bg-transparent"
+                    >
+                      WhatsApp
+                    </button>
+                    <button
+                      onclick="shareLinkedIn()"
+                      class="px-3.5 py-2 bg-emerald-500/10 border border-emerald-500/15 text-emerald-400 hover:bg-emerald-500/20 font-bold text-xs rounded transition-colors cursor-pointer bg-transparent"
+                    >
+                      LinkedIn
+                    </button>
+                    <button
+                      onclick="shareFacebook()"
+                      class="px-3.5 py-2 bg-[#2d2d2d] hover:bg-[#3d3d3d] text-slate-300 font-bold text-xs rounded transition-colors cursor-pointer border-0"
+                    >
+                      Facebook
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Right sticky sidebar card -->
+            <section class="space-y-6">
+              <div class="bg-[#121212] rounded p-6 border border-slate-800/80 shadow-xs space-y-6 lg:sticky lg:top-24">
+                
+                <!-- Financial indicators -->
+                <div class="space-y-4">
+                  <div class="bg-[#0c0c0c] rounded p-4 border border-slate-800/80">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Salário Oferecido</p>
+                    <p class="text-2xl font-bold text-emerald-400 font-mono mt-1">${currentJob.salary}</p>
+                    <span class="text-[10px] text-slate-550 font-semibold">Regime de Contratação Fixo</span>
+                  </div>
+
+                  <div class="bg-[#0c0c0c] rounded p-4 border border-slate-800/80 flex justify-between items-center">
+                    <div>
+                      <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Taxa de Inscrição (PIX)</p>
+                      <p class="text-base font-bold text-white font-mono mt-0.5">${feeFormatted}</p>
+                    </div>
+                    <i data-lucide="shield-check" class="w-8 h-8 text-emerald-400 shrink-0"></i>
+                  </div>
+                </div>
+
+                <!-- Date and view indicators -->
+                <div class="text-xs text-slate-400 font-medium space-y-2 border-t border-slate-800/60 pt-4">
+                  <div class="flex justify-between">
+                    <span>Inscrições abertas até:</span>
+                    <span class="font-bold text-slate-200">${endDate}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Visualizações do anúncio:</span>
+                    <span class="font-bold text-slate-200">${currentJob.views} visualizações</span>
+                  </div>
+                </div>
+
+                <!-- CTAs -->
+                <div class="space-y-3 pt-2">
+                  <button
+                    onclick="openApplicationModal()"
+                    class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 px-4 rounded text-sm transition-colors cursor-pointer flex items-center justify-center space-x-2 shadow-xs border-0"
+                  >
+                    <span>Inscrever-se para a Vaga</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+
+                  <button
+                    id="btn-sidebar-favorite"
+                    onclick="handleDetailsFavorite()"
+                    class="w-full font-bold py-3 px-4 rounded text-xs transition-colors cursor-pointer border flex items-center justify-center space-x-1.5 ${
+                      isFav
+                        ? 'bg-red-500/10 text-red-400 border-red-500/20 hover:bg-red-500/20'
+                        : 'bg-[#121212] text-slate-300 border-slate-800 hover:bg-slate-850 hover:text-white'
+                    }"
+                  >
+                    <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-red-500 text-red-500' : ''}" id="details-heart-icon"></i>
+                    <span id="details-favorite-text">${isFav ? 'Vaga Salva nos Favoritos' : 'Salvar nos Favoritos'}</span>
+                  </button>
+                </div>
+
+                <!-- Safe platform compliance badge -->
+                <div class="border-t border-slate-800/60 pt-4 flex items-center space-x-2.5">
+                  <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                  <p class="text-[10px] text-slate-500 font-medium leading-normal">
+                    Nossa plataforma intermedia as taxas. O valor fica retido e só é liquidado à empresa após o envio comprovado do currículo ao departamento de RH.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+
+      // Requirements list mapping
+      const reqList = document.getElementById('requirements-list');
+      if (currentJob.requirements && currentJob.requirements.length > 0) {
+        reqList.innerHTML = currentJob.requirements.map(req => `
+          <li class="flex items-start">
+            <span class="text-emerald-500 mr-2 shrink-0 mt-1">•</span>
+            <span>${req}</span>
+          </li>
+        `).join('');
+      }
+
+      // Benefits list mapping
+      const benList = document.getElementById('benefits-list');
+      if (currentJob.benefits && currentJob.benefits.length > 0) {
+        benList.innerHTML = currentJob.benefits.map(ben => `
+          <li class="flex items-start">
+            <span class="text-emerald-400 mr-2 shrink-0 mt-1">✓</span>
+            <span>${ben}</span>
+          </li>
+        `).join('');
+      }
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      // Setup Modal Handlers
+      setupModalLogic();
+
+      // Automatically open the application modal directly when entering the page
+      openApplicationModal();
+    });
+
+    // --- FAVORITES ACTION ---
+    function handleDetailsFavorite() {
+      if (!currentJob) return;
+      const isAdded = toggleFavorite(currentJob.id);
+      
+      const btn = document.getElementById('btn-sidebar-favorite');
+      const icon = document.getElementById('details-heart-icon');
+      const text = document.getElementById('details-favorite-text');
+
+      if (isAdded) {
+        showToast('Vaga salva com sucesso!', 'success');
+        btn.className = "w-full font-bold py-3 px-4 rounded text-xs transition-colors cursor-pointer border flex items-center justify-center space-x-1.5 bg-red-500/10 text-red-400 border-red-500/20 hover:bg-red-500/20";
+        icon.classList.add('fill-red-500', 'text-red-500');
+        text.innerText = 'Vaga Salva nos Favoritos';
+      } else {
+        showToast('Vaga removida dos seus salvos.', 'info');
+        btn.className = "w-full font-bold py-3 px-4 rounded text-xs transition-colors cursor-pointer border flex items-center justify-center space-x-1.5 bg-[#121212] text-slate-300 border-slate-800 hover:bg-slate-850 hover:text-white";
+        icon.classList.remove('fill-red-500', 'text-red-500');
+        text.innerText = 'Salvar nos Favoritos';
+      }
+    }
+
+    // --- SHARE ACTIONS ---
+    function shareWhatsApp() {
+      const text = encodeURIComponent(`Vaga de emprego ativa: ${currentJob.title} na ${currentJob.company}. Candidate-se já no VagasPIX!`);
+      const url = encodeURIComponent(window.location.href);
+      window.open(`https://api.whatsapp.com/send?text=${text}%20${url}`, '_blank');
+      showToast('Link do WhatsApp gerado!', 'success');
+    }
+
+    function shareLinkedIn() {
+      const url = encodeURIComponent(window.location.href);
+      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank');
+      showToast('Compartilhamento no LinkedIn aberto!', 'success');
+    }
+
+    function shareFacebook() {
+      const url = encodeURIComponent(window.location.href);
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+      showToast('Compartilhamento no Facebook aberto!', 'success');
+    }
+
+    // --- MODAL PORTAL LOGIC ---
+    function openApplicationModal() {
+      if (!currentJob) return;
+
+      const feeFormatted = 'R$ ' + currentJob.applicationFee.toFixed(2).replace('.', ',');
+      const config = getSystemConfig();
+
+      document.getElementById('modal-job-title').innerText = currentJob.title;
+      document.getElementById('modal-fee-text-1').innerText = feeFormatted;
+      document.getElementById('modal-fee-text-2').innerText = feeFormatted;
+      document.getElementById('modal-target-job-name').innerText = currentJob.title;
+      
+      // Populate dynamic billing from system config
+      document.getElementById('modal-pix-orientation').innerText = config.candidateOrientationText || 'Escaneie o QR Code abaixo para efetivar a inscrição.';
+      document.getElementById('modal-qr-code-img').src = config.pixQrCodeImg || 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(config.pixQrText || '');
+      document.getElementById('modal-pix-key-span').innerText = config.pixKey || 'pix@empresa.com.br';
+
+      // Reset modal dimensions
+      const card = document.getElementById('pix-modal-card');
+      if (card) {
+        card.style.width = "";
+        card.style.maxWidth = "";
+        card.style.backgroundColor = "";
+      }
+
+      // Show overlay
+      document.getElementById('pix-modal-overlay').classList.remove('hidden');
+
+      // Reset steps
+      document.getElementById('modal-step-1').classList.remove('hidden');
+      document.getElementById('modal-step-2').classList.add('hidden');
+      document.getElementById('modal-step-2-integrated').classList.add('hidden');
+      document.getElementById('modal-step-3').classList.add('hidden');
+    }
+
+    function setupModalLogic() {
+      const overlay = document.getElementById('pix-modal-overlay');
+      const closeBtn = document.getElementById('btn-close-modal');
+      const cvInput = document.getElementById('form-cv');
+      const cvDisplay = document.getElementById('cv-display-name');
+
+      // Close modal
+      closeBtn.addEventListener('click', () => {
+        overlay.classList.add('hidden');
+      });
+
+      document.getElementById('btn-success-close').addEventListener('click', () => {
+        overlay.classList.add('hidden');
+      });
+
+      // Handle PDF select
+      cvInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          const file = e.target.files[0];
+          if (file.type !== 'application/pdf') {
+            showToast('Por favor, envie apenas arquivos em formato PDF.', 'error');
+            cvInput.value = '';
+            return;
+          }
+          uploadedFileName = file.name;
+          cvDisplay.innerText = "📄 " + file.name;
+          cvDisplay.classList.add('text-emerald-450', 'font-semibold');
+        }
+      });
+
+      // Handle Step 1 Submit
+      const form = document.getElementById('inscription-form');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Inputs validation
+        const name = document.getElementById('form-name').value.trim();
+        const cpf = document.getElementById('form-cpf').value.trim();
+        const phone = document.getElementById('form-phone').value.trim();
+        const email = document.getElementById('form-email').value.trim();
+        const city = document.getElementById('form-city').value.trim();
+        const state = document.getElementById('form-state').value.trim();
+
+        if (!uploadedFileName) {
+          showToast('O upload do currículo em PDF é obrigatório.', 'error');
+          return;
+        }
+
+        const config = getSystemConfig();
+        if (config.paymentIntegrationEnabled) {
+          // Hide Step 1 Form
+          document.getElementById('modal-step-1').classList.add('hidden');
+          
+          // Setup and Show Step 2 Integrated (Confirmation Pop-up)
+          const stepIntegrated = document.getElementById('modal-step-2-integrated');
+          stepIntegrated.classList.remove('hidden');
+
+          // Initialize view states within the confirmation modal card
+          document.getElementById('int-view-initial').classList.remove('hidden');
+          document.getElementById('int-view-loading-gateway').classList.add('hidden');
+          document.getElementById('int-view-gateway-active').classList.add('hidden');
+
+          // Populate Texts based on Admin configurations
+          document.getElementById('int-window-title').innerText = config.paymentWindowTitle || 'Confirmação de Inscrição';
+          document.getElementById('int-orientation-text').innerText = 'Sua inscrição foi preenchida com sucesso. Siga as orientações abaixo.';
+          document.getElementById('int-job-title').innerText = currentJob.title;
+          document.getElementById('int-candidate-name').innerText = name;
+          document.getElementById('int-fee-amount').innerText = 'R$ ' + currentJob.applicationFee.toFixed(2).replace('.', ',');
+          document.getElementById('int-warning-message').innerText = config.paymentOrientationText || 'Sua inscrição somente será processada após a conclusão da etapa seguinte.';
+          document.getElementById('int-btn-cancel').innerText = 'Cancelar';
+          document.getElementById('int-btn-continue').innerText = config.paymentBtnContinueText || 'CONTINUAR PARA PAGAMENTO';
+
+          // Reset events and bindings
+          const btnCancel = document.getElementById('int-btn-cancel');
+          const btnContinue = document.getElementById('int-btn-continue');
+
+          btnCancel.onclick = () => {
+            document.getElementById('pix-modal-overlay').classList.add('hidden');
+          };
+
+          btnContinue.onclick = () => {
+            // Save application as PENDENTE in localStorage
+            saveNewCandidateRegistrationPendente(name, cpf, phone, email, city, state);
+
+            // Hide the first confirmation modal overlay
+            document.getElementById('pix-modal-overlay').classList.add('hidden');
+
+            // Open the SECOND MODAL for external checkout page loading
+            const extOverlay = document.getElementById('ext-payment-overlay');
+            const extCard = document.getElementById('ext-payment-card');
+            const extLoader = document.getElementById('ext-payment-loader');
+            const extIframe = document.getElementById('ext-payment-iframe');
+
+            // Reset dynamic dimensions based on admin config
+            const modalWidth = config.paymentWidth || '750px';
+            const modalHeight = config.paymentHeight || '600px';
+            extCard.style.width = modalWidth;
+            extCard.style.height = modalHeight;
+
+            // Open overlay with elegant transition
+            extOverlay.classList.remove('hidden');
+            extOverlay.style.opacity = '0';
+            setTimeout(() => {
+              extOverlay.style.opacity = '1';
+              extCard.classList.remove('scale-95', 'opacity-0');
+              extCard.classList.add('scale-100', 'opacity-100');
+            }, 10);
+
+            // Reset iframe loader state
+            extLoader.classList.remove('opacity-0');
+            extLoader.classList.add('z-10');
+            extIframe.classList.add('opacity-0');
+
+            // Set source dynamically (never in visible HTML code)
+            const payUrl = config.paymentUrl || 'about:blank';
+            extIframe.src = payUrl;
+
+            // Clean loading spinner on load
+            extIframe.onload = () => {
+              extLoader.classList.add('opacity-0');
+              setTimeout(() => {
+                extLoader.classList.remove('z-10');
+              }, 300);
+              extIframe.classList.remove('opacity-0');
+              extIframe.classList.add('opacity-100');
+            };
+
+            // Setup second modal action handlers
+            document.getElementById('btn-close-ext-payment').onclick = () => {
+              extCard.classList.remove('scale-100', 'opacity-100');
+              extCard.classList.add('scale-95', 'opacity-0');
+              setTimeout(() => {
+                extOverlay.classList.add('hidden');
+                showPendingConfirmationSuccessScreen(name, cpf, email);
+              }, 250);
+            };
+
+            document.getElementById('btn-confirm-ext-payment').onclick = () => {
+              extCard.classList.remove('scale-100', 'opacity-100');
+              extCard.classList.add('scale-95', 'opacity-0');
+              setTimeout(() => {
+                extOverlay.classList.add('hidden');
+                showPendingConfirmationSuccessScreen(name, cpf, email);
+              }, 250);
+            };
+
+            if (window.lucide) {
+              lucide.createIcons();
+            }
+          };
+        } else {
+          // Standard PIX QR Code flow
+          document.getElementById('modal-step-1').classList.add('hidden');
+          document.getElementById('modal-step-2').classList.remove('hidden');
+
+          // Confirm button click on standard PIX modal
+          document.getElementById('btn-confirm-payment').onclick = () => {
+            saveNewCandidateRegistration(name, cpf, phone, email, city, state, 'Pago');
+          };
+        }
+      });
+
+      // CPF Input auto-formatting
+      document.getElementById('form-cpf').addEventListener('input', (e) => {
+        let val = e.target.value.replace(/\D/g, '');
+        let formatted = val;
+        if (val.length > 3) formatted = val.slice(0, 3) + '.' + val.slice(3);
+        if (val.length > 6) formatted = formatted.slice(0, 7) + '.' + formatted.slice(7);
+        if (val.length > 9) formatted = formatted.slice(0, 11) + '-' + formatted.slice(11, 13);
+        e.target.value = formatted.slice(0, 14);
+      });
+
+      // Phone Input auto-formatting
+      document.getElementById('form-phone').addEventListener('input', (e) => {
+        let val = e.target.value.replace(/\D/g, '');
+        let formatted = val;
+        if (val.length > 0) formatted = '(' + val;
+        if (val.length > 2) formatted = formatted.slice(0, 3) + ') ' + formatted.slice(3);
+        if (val.length > 7) formatted = formatted.slice(0, 10) + '-' + formatted.slice(10, 14);
+        e.target.value = formatted.slice(0, 15);
+      });
+
+      // Copy PIX button
+      document.getElementById('btn-copy-pix').addEventListener('click', () => {
+        const config = getSystemConfig();
+        navigator.clipboard.writeText(config.pixKey || 'pix@empresa.com.br');
+        const icon = document.getElementById('copy-icon');
+        icon.setAttribute('data-lucide', 'check');
+        icon.classList.add('text-emerald-450');
+        if (window.lucide) lucide.createIcons();
+        showToast('Chave PIX copiada para área de transferência!', 'success');
+
+        setTimeout(() => {
+          icon.setAttribute('data-lucide', 'copy');
+          icon.classList.remove('text-emerald-450');
+          if (window.lucide) lucide.createIcons();
+        }, 2000);
+      });
+    } // Closes setupModalLogic
+
+    function saveNewCandidateRegistrationPendente(name, cpf, phone, email, city, state) {
+      const applications = getApplications();
+      
+      // Prevent duplicating entries for same CPF and Job
+      const existingIdx = applications.findIndex(a => a.candidateCpf === cpf && a.jobId === currentJob.id);
+      
+      const appData = {
+        id: existingIdx !== -1 ? applications[existingIdx].id : 'app-' + Date.now(),
+        jobId: currentJob.id,
+        jobTitle: currentJob.title,
+        jobCompany: currentJob.company,
+        candidateName: name,
+        candidateCpf: cpf,
+        candidatePhone: phone,
+        candidateEmail: email,
+        candidateCity: city,
+        candidateState: state.toUpperCase(),
+        cvFileName: uploadedFileName,
+        status: 'PENDENTE',
+        createdAt: new Date().toISOString().split('T')[0]
+      };
+
+      if (existingIdx !== -1) {
+        applications[existingIdx] = appData;
+      } else {
+        applications.push(appData);
+        // Increment Candidates Count Stat
+        const stats = getStats();
+        stats.totalCandidates += 1;
+        saveStats(stats);
+      }
+      
+      saveApplications(applications);
+      currentAppId = appData.id;
+    }
+
+    function saveNewCandidateRegistration(name, cpf, phone, email, city, state, customStatus) {
+      const applications = getApplications();
+      const newApp = {
+        id: 'app-' + Date.now(),
+        jobId: currentJob.id,
+        jobTitle: currentJob.title,
+        jobCompany: currentJob.company,
+        candidateName: name,
+        candidateCpf: cpf,
+        candidatePhone: phone,
+        candidateEmail: email,
+        candidateCity: city,
+        candidateState: state.toUpperCase(),
+        cvFileName: uploadedFileName,
+        status: customStatus || 'Pago',
+        createdAt: new Date().toISOString().split('T')[0]
+      };
+
+      applications.push(newApp);
+      saveApplications(applications);
+
+      // Increment Candidates Count Stat
+      const stats = getStats();
+      stats.totalCandidates += 1;
+      saveStats(stats);
+
+      showSuccessScreen(name, currentJob.title, cpf, email, 'R$ ' + currentJob.applicationFee.toFixed(2).replace('.', ','), 'APROVADO');
+    }
+
+    function showPendingConfirmationSuccessScreen(name, cpf, email) {
+      const feeFormatted = 'R$ ' + currentJob.applicationFee.toFixed(2).replace('.', ',');
+      showSuccessScreen(name, currentJob.title, cpf, email, feeFormatted, 'PENDENTE');
+    }
+
+    function showSuccessScreen(name, jobTitle, cpf, email, fee, badgeStatus) {
+      document.getElementById('success-name').innerText = name;
+      document.getElementById('success-job-title').innerText = jobTitle;
+      document.getElementById('success-det-name').innerText = name;
+      document.getElementById('success-det-cpf').innerText = cpf;
+      document.getElementById('success-det-email').innerText = email;
+      document.getElementById('success-det-fee').innerText = fee;
+
+      const badge = document.querySelector('#modal-step-3 span.font-bold');
+      if (badge) {
+        badge.innerText = badgeStatus;
+        if (badgeStatus === 'PENDENTE') {
+          badge.className = "font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-0.5 rounded-sm";
+        } else {
+          badge.className = "font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-sm";
+        }
+      }
+
+      document.getElementById('modal-step-1').classList.add('hidden');
+      document.getElementById('modal-step-2').classList.add('hidden');
+      document.getElementById('modal-step-2-integrated').classList.add('hidden');
+      document.getElementById('modal-step-3').classList.remove('hidden');
+      document.getElementById('pix-modal-overlay').classList.remove('hidden');
+
+      showToast('Candidatura registrada com sucesso!', 'success');
+    }
+  </script>
+</body>
+</html>

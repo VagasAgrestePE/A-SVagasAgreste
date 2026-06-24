@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fale Conosco - VagasPIX</title>
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-[#080808] text-slate-100 flex flex-col justify-between font-sans">
+
+  <!-- Header Nav -->
+  <div id="navbar-container"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 animate-fade-in">
+      
+      <!-- Intro Header -->
+      <div class="text-center space-y-4 max-w-2xl mx-auto">
+        <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded border border-emerald-500/15">
+          Suporte ao Usuário
+        </span>
+        <h1 class="text-3xl font-bold font-display tracking-tight text-white">
+          Fale com Nossa Equipe
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-medium">
+          Dúvidas sobre sua inscrição via PIX? Quer anunciar vagas corporativas qualificadas? Nossa central de ouvidoria e suporte atende você 24 horas por dia.
+        </p>
+      </div>
+
+      <!-- Contact Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Info Cards Left -->
+        <div class="space-y-4 md:col-span-1">
+          <div class="bg-[#121212] p-6 rounded border border-slate-800 space-y-4">
+            <h3 class="font-bold text-white text-sm font-display uppercase tracking-wider">Canais de Contato</h3>
+            
+            <div class="space-y-4">
+              <div class="flex items-start space-x-3 text-xs">
+                <i data-lucide="mail" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <div class="space-y-0.5">
+                  <p class="font-bold text-slate-300">E-mail Corporativo</p>
+                  <p id="contact-email" class="text-slate-500 font-semibold break-all">suporte@vagaspixtributaria.com.br</p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3 text-xs">
+                <i data-lucide="phone" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <div class="space-y-0.5">
+                  <p class="font-bold text-slate-300">Telefone 0800</p>
+                  <p id="contact-phone" class="text-slate-500 font-mono font-semibold">0800 591 0424</p>
+                  <p class="text-[9px] text-slate-600">Ligação gratuita de todo o Brasil</p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3 text-xs">
+                <i data-lucide="map-pin" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <div class="space-y-0.5">
+                  <p class="font-bold text-slate-300">Escritório Central</p>
+                  <p id="contact-address" class="text-slate-500 font-semibold leading-relaxed">Av. Paulista, 1000 - Bela Vista, São Paulo - SP</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#121212] p-5 rounded border border-slate-800 flex items-center space-x-3">
+            <i data-lucide="shield-check" class="w-8 h-8 text-emerald-400 shrink-0"></i>
+            <div class="text-[10px] text-slate-500 leading-normal font-medium">
+              <p class="font-bold text-slate-300 uppercase tracking-wider">PIX Seguro Garantido</p>
+              <p class="mt-0.5">Intermediação financeira auditada e cadastrada sob as resoluções do Banco Central do Brasil.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Right -->
+        <div class="md:col-span-2 bg-[#121212] p-6 sm:p-8 rounded border border-slate-800 shadow-xs space-y-5">
+          <h3 class="font-bold text-white text-base font-display">Enviar Mensagem</h3>
+          
+          <form id="contact-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Seu Nome *</label>
+                <input
+                  type="text"
+                  required
+                  class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+                  placeholder="Seu nome completo"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Seu E-mail *</label>
+                <input
+                  type="email"
+                  required
+                  class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+                  placeholder="exemplo@email.com"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Assunto do Contato *</label>
+              <select
+                class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+              >
+                <option value="Dúvida sobre taxa PIX">Dúvida sobre taxa PIX</option>
+                <option value="Confirmação de Inscrição">Confirmação de Inscrição</option>
+                <option value="Divulgação de Vagas Corporativas">Divulgação de Vagas Corporativas</option>
+                <option value="Sugestão ou Reclamação">Sugestão ou Reclamação</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Mensagem *</label>
+              <textarea
+                required
+                rows="5"
+                class="w-full p-3.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c] font-medium"
+                placeholder="Como podemos ajudar você hoje?"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-6 rounded text-xs transition-colors cursor-pointer border-0 flex items-center space-x-1.5"
+            >
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Enviar Mensagem</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Nav -->
+  <div id="footer-container"></div>
+
+  <!-- Shared App JS -->
+  <script src="js/fallback.js"></script>
+  <script type="module" src="js/app.js"></script>
+
+  <!-- Form Handle -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('vagas_system_config');
+      const config = saved ? JSON.parse(saved) : {};
+      
+      document.getElementById('contact-email').innerText = config.email || 'suporte@vagaspixtributaria.com.br';
+      document.getElementById('contact-phone').innerText = config.phone || '0800 591 0424';
+      document.getElementById('contact-address').innerText = config.address || 'Av. Paulista, 1000 - Bela Vista, São Paulo - SP';
+      
+      document.title = `${config.portalName || 'VagasPIX'} - Contato & Suporte`;
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Sua mensagem foi enviada ao nosso suporte! Responderemos no e-mail informado.', 'success');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

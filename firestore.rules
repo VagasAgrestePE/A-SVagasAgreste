@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net - Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // --- JOBS COLLECTION ---
+    match /jobs/{jobId} {
+      allow read: if true;
+      allow write: if isValidId(jobId) && isValidJob(request.resource.data);
+    }
+
+    function isValidJob(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.title is string && data.title.size() <= 200
+        && data.company is string && data.company.size() <= 200
+        && data.city is string && data.city.size() <= 100
+        && data.state is string && data.state.size() <= 10
+        && (data.salary == null || (data.salary is string && data.salary.size() <= 100))
+        && (data.contractType == null || (data.contractType is string && data.contractType.size() <= 50))
+        && (data.applicationFee == null || data.applicationFee is number)
+        && (data.views == null || data.views is number);
+    }
+
+    // --- BLOG POSTS COLLECTION ---
+    match /posts/{postId} {
+      allow read: if true;
+      allow write: if isValidId(postId) && isValidPost(request.resource.data);
+    }
+
+    function isValidPost(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.title is string && data.title.size() <= 300
+        && (data.category == null || (data.category is string && data.category.size() <= 100))
+        && (data.content == null || data.content is string);
+    }
+
+    // --- APPLICATIONS COLLECTION ---
+    match /applications/{applicationId} {
+      allow read: if true;
+      allow write: if isValidId(applicationId) && isValidApplication(request.resource.data);
+    }
+
+    function isValidApplication(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.jobId is string && data.jobId.size() <= 128
+        && data.candidateName is string && data.candidateName.size() <= 200
+        && data.candidateCpf is string && data.candidateCpf.size() <= 20
+        && data.candidatePhone is string && data.candidatePhone.size() <= 30
+        && data.candidateEmail is string && data.candidateEmail.size() <= 200
+        && (data.status == null || (data.status is string && data.status.size() <= 50));
+    }
+
+    // --- CONFIG COLLECTION ---
+    match /config/{configId} {
+      allow read: if true;
+      allow write: if isValidId(configId);
+    }
+  }
+}

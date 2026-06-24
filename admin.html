@@ -1,0 +1,3066 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo - VagasPIX</title>
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-[#080808] text-slate-100 flex flex-col justify-between font-sans">
+
+  <!-- Header Nav -->
+  <div id="navbar-container"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    
+    <!-- GATE 1: LOGIN PANEL (Discreet & Elegant) -->
+    <div id="admin-login-panel" class="hidden max-w-md mx-auto px-4 py-20 animate-fade-in">
+      <div class="bg-[#121212] rounded-xl p-8 border border-slate-800 shadow-2xl space-y-6">
+        <div class="text-center space-y-2">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/15">
+            <i data-lucide="shield-alert" class="w-6 h-6"></i>
+          </div>
+          <h2 class="text-xl font-bold text-white font-display">Acesso Administrativo</h2>
+          <p class="text-xs text-slate-400">Insira a chave PIN de segurança para gerenciar o portal de oportunidades.</p>
+        </div>
+
+        <form id="admin-login-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Identificação do Usuário</label>
+            <input
+              id="login-username"
+              type="text"
+              required
+              class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c] font-medium"
+              placeholder="Ex: admin"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Chave PIN / Senha</label>
+            <input
+              id="login-password"
+              type="password"
+              required
+              class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c] font-medium"
+              placeholder="Digite sua senha administrativa"
+            />
+          </div>
+
+          <p id="login-error-msg" class="text-xs font-bold text-red-400 hidden"></p>
+
+          <button
+            type="submit"
+            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 px-4 rounded text-xs transition-colors cursor-pointer border-0"
+          >
+            Validar Acesso
+          </button>
+        </form>
+
+        <div class="border-t border-slate-850 pt-4 text-center">
+          <span class="text-[10px] text-slate-500 font-mono tracking-widest uppercase">PROCESSO CRIPTOGRAFADO SSL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GATE 2: SECURED ADMIN PORTAL CONTAINER -->
+    <div id="admin-dashboard-panel" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-fade-in">
+      
+      <!-- Admin header -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#121212] text-white rounded-xl p-6 border border-slate-800/80">
+        <div>
+          <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 border border-emerald-500/15 px-2.5 py-0.5 rounded">
+            Painel Geral Autenticado
+          </span>
+          <h1 class="text-xl sm:text-2xl font-bold font-display mt-1.5">Área Administrativa</h1>
+          <p class="text-xs text-slate-400 mt-0.5 font-medium">Controle e configure todo o portal de vagas, blog de carreira, candidatos e segurança PIX.</p>
+        </div>
+
+        <button
+          onclick="handleAdminLogout()"
+          class="px-4 py-2 bg-[#1e1e1e] hover:bg-red-950/40 hover:text-red-300 hover:border-red-900 border border-slate-800 text-slate-300 font-bold text-xs rounded transition-colors cursor-pointer flex items-center space-x-1.5 self-stretch sm:self-auto justify-center"
+        >
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Sair do Painel</span>
+        </button>
+      </div>
+
+      <!-- Admin Nav Tabs -->
+      <div class="flex items-center space-x-2 overflow-x-auto pb-2 border-b border-slate-900 scrollbar-none">
+        <button
+          id="tab-vagas"
+          onclick="setActiveTab('vagas')"
+          class="flex items-center space-x-2 px-4 py-1.5 rounded text-xs font-bold transition-colors shrink-0 cursor-pointer border bg-[#121212] text-slate-400 border-slate-800 hover:bg-[#1c1c1c] hover:text-white"
+        >
+          <i data-lucide="briefcase" class="w-4 h-4"></i>
+          <span>Gerenciar Vagas</span>
+        </button>
+        <button
+          id="tab-blog"
+          onclick="setActiveTab('blog')"
+          class="flex items-center space-x-2 px-4 py-1.5 rounded text-xs font-bold transition-colors shrink-0 cursor-pointer border bg-[#121212] text-slate-400 border-slate-800 hover:bg-[#1c1c1c] hover:text-white"
+        >
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Gerenciar Publicações</span>
+        </button>
+        <button
+          id="tab-candidaturas"
+          onclick="setActiveTab('candidaturas')"
+          class="flex items-center space-x-2 px-4 py-1.5 rounded text-xs font-bold transition-colors shrink-0 cursor-pointer border bg-[#121212] text-slate-400 border-slate-800 hover:bg-[#1c1c1c] hover:text-white"
+        >
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Candidatos Inscritos</span>
+        </button>
+        <button
+          id="tab-config"
+          onclick="setActiveTab('config')"
+          class="flex items-center space-x-2 px-4 py-1.5 rounded text-xs font-bold transition-colors shrink-0 cursor-pointer border bg-[#121212] text-slate-400 border-slate-800 hover:bg-[#1c1c1c] hover:text-white"
+        >
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>Configurações Gerais</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: VAGAS LIST -->
+      <div id="view-vagas" class="hidden space-y-4">
+        
+        <!-- Bento-styled Stats Dashboard -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <!-- Card 1: Total Vagas -->
+          <div class="bg-[#121212] p-4 rounded-xl border border-slate-850 flex items-center space-x-3 shadow-xs">
+            <div class="p-2.5 rounded bg-emerald-500/10 text-emerald-400">
+              <i data-lucide="briefcase" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase font-bold tracking-wider text-slate-500">Total Vagas</span>
+              <span id="stats-total-vagas" class="text-base sm:text-lg font-extrabold text-white font-mono">0</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Total Inscrições -->
+          <div class="bg-[#121212] p-4 rounded-xl border border-slate-850 flex items-center space-x-3 shadow-xs">
+            <div class="p-2.5 rounded bg-blue-500/10 text-blue-400">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase font-bold tracking-wider text-slate-500">Inscrições</span>
+              <span id="stats-total-apps" class="text-base sm:text-lg font-extrabold text-white font-mono">0</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Vagas Ativas -->
+          <div class="bg-[#121212] p-4 rounded-xl border border-slate-850 flex items-center space-x-3 shadow-xs">
+            <div class="p-2.5 rounded bg-emerald-500/10 text-emerald-400">
+              <i data-lucide="check-circle" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase font-bold tracking-wider text-slate-500">Ativas</span>
+              <span id="stats-vagas-ativas" class="text-base sm:text-lg font-extrabold text-white font-mono">0</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Vagas Encerradas -->
+          <div class="bg-[#121212] p-4 rounded-xl border border-slate-850 flex items-center space-x-3 shadow-xs">
+            <div class="p-2.5 rounded bg-amber-500/10 text-amber-400">
+              <i data-lucide="x-circle" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase font-bold tracking-wider text-slate-500">Encerradas</span>
+              <span id="stats-vagas-encerradas" class="text-base sm:text-lg font-extrabold text-white font-mono">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Row: Popular Jobs Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Col 1: Mais Visualizadas -->
+          <div class="bg-[#121212] p-4 rounded-xl border border-slate-850 space-y-2.5">
+            <h3 class="text-[10px] font-bold text-white uppercase tracking-wider flex items-center space-x-1.5">
+              <i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Mais Acessadas (Visualizações)</span>
+            </h3>
+            <ul id="stats-most-viewed" class="space-y-1.5 text-xs divide-y divide-slate-850">
+              <!-- loaded dynamically -->
+            </ul>
+          </div>
+
+          <!-- Col 2: Mais Candidatadas -->
+          <div class="bg-[#121212] p-4 rounded-xl border border-slate-850 space-y-2.5">
+            <h3 class="text-[10px] font-bold text-white uppercase tracking-wider flex items-center space-x-1.5">
+              <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Com Mais Candidaturas</span>
+            </h3>
+            <ul id="stats-most-applied" class="space-y-1.5 text-xs divide-y divide-slate-850">
+              <!-- loaded dynamically -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Control Bar: Search, Filter, Sort -->
+        <div class="flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center bg-[#121212] border border-slate-850 p-4 rounded-xl">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500"></i>
+            <input
+              id="admin-jobs-search"
+              type="text"
+              oninput="loadJobsTable()"
+              placeholder="Pesquisa rápida por cargo, empresa, cidade ou estado..."
+              class="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+            />
+          </div>
+          
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center space-x-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 shrink-0">Status:</span>
+              <select
+                id="admin-jobs-filter-status"
+                onchange="loadJobsTable()"
+                class="px-2.5 py-1.5 rounded-lg border border-slate-800 text-xs text-white bg-[#0c0c0c] focus:outline-none focus:border-emerald-500"
+              >
+                <option value="all">Todas as Vagas</option>
+                <option value="active">Apenas Ativas</option>
+                <option value="expired">Apenas Encerradas</option>
+                <option value="archived">Apenas Arquivadas</option>
+                <option value="featured">Apenas Destaques</option>
+                <option value="pinned">Apenas Fixadas</option>
+              </select>
+            </div>
+
+            <div class="flex items-center space-x-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 shrink-0">Ordem:</span>
+              <select
+                id="admin-jobs-sort"
+                onchange="loadJobsTable()"
+                class="px-2.5 py-1.5 rounded-lg border border-slate-800 text-xs text-white bg-[#0c0c0c] focus:outline-none focus:border-emerald-500"
+              >
+                <option value="recent">Mais recentes</option>
+                <option value="views">Mais visualizadas</option>
+                <option value="applications">Mais candidaturas</option>
+                <option value="featured">Destaque</option>
+              </select>
+            </div>
+
+            <button
+              onclick="openJobForm()"
+              class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2 px-3.5 rounded-lg cursor-pointer flex items-center space-x-1.5 transition-colors border-0 shrink-0"
+            >
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Adicionar Vaga</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Vagas Exibidas (<span id="count-vagas">0</span>)</h2>
+        </div>
+
+        <div class="bg-[#121212] border border-slate-800 rounded-xl overflow-hidden shadow-xs">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#0c0c0c] border-b border-slate-800 font-bold text-slate-400 uppercase tracking-wider">
+                <tr>
+                  <th class="p-4">Cargo / Empresa</th>
+                  <th class="p-4">Localização</th>
+                  <th class="p-4">Salário / Regime</th>
+                  <th class="p-4">Inscritos / Quantidade</th>
+                  <th class="p-4">Status / Destaque</th>
+                  <th class="p-4 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="vagas-table-body" class="divide-y divide-slate-850 text-slate-300 font-medium">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1B: VAGA FORM -->
+      <div id="view-vagas-form" class="hidden bg-[#121212] rounded-xl p-6 border border-slate-800 shadow-xs space-y-6">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+          <h2 id="job-form-title" class="text-base font-bold text-white font-display">
+            Criar Nova Vaga de Emprego
+          </h2>
+          <button
+            onclick="cancelJobForm()"
+            class="p-1.5 rounded text-slate-400 hover:bg-[#1e1e1e] hover:text-white cursor-pointer bg-transparent border-0"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form id="job-crud-form" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <input type="hidden" id="job-id-field">
+          
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Título do Cargo *</label>
+            <input
+              id="job-title-field"
+              type="text"
+              required
+              class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+              placeholder="Ex: Desenvolvedor Front-end"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Empresa Contratante *</label>
+            <input
+              id="job-company-field"
+              type="text"
+              required
+              class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+              placeholder="Ex: Tech Solutions Ltda"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Cidade da Vaga *</label>
+            <input
+              id="job-city-field"
+              type="text"
+              required
+              class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+              placeholder="Ex: São Paulo"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Estado da Vaga (UF) *</label>
+            <input
+              id="job-state-field"
+              type="text"
+              required
+              maxLength="2"
+              class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c] uppercase"
+              placeholder="Ex: SP"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Salário Oferecido (Formatado) *</label>
+            <input
+              id="job-salary-field"
+              type="text"
+              required
+              class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+              placeholder="Ex: R$ 6.200,00 ou A Combinar"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Regime Contratual *</label>
+            <select
+              id="job-type-field"
+              class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+            >
+              <option value="CLT">CLT (Consolidação)</option>
+              <option value="PJ">PJ (Prestador de Serviço)</option>
+              <option value="Estágio">Estágio Acadêmico</option>
+              <option value="Freelancer">Freelancer / Autônomo</option>
+              <option value="Temporário">Contrato Temporário</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Taxa de Inscrição da Vaga (R$) *</label>
+            <input
+              id="job-fee-field"
+              type="number"
+              step="0.01"
+              required
+              class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+              placeholder="Ex: 14.90"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Data Limite de Inscrição *</label>
+            <input
+              id="job-enddate-field"
+              type="date"
+              required
+              class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Jornada e Horário de Trabalho</label>
+            <input
+              id="job-hours-field"
+              type="text"
+              class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+              placeholder="Ex: Segunda a Sexta, das 8h às 17h"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Vagas Disponíveis (Quantidade) *</label>
+            <input
+              id="job-vacancies-field"
+              type="number"
+              required
+              min="1"
+              class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+              placeholder="Ex: 2"
+            />
+          </div>
+
+          <div class="md:col-span-2 space-y-2">
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Imagem de Divulgação da Vaga</label>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 bg-[#0c0c0c] p-4 rounded border border-slate-850">
+              <div class="relative w-32 h-20 rounded border border-slate-800 bg-black overflow-hidden flex items-center justify-center shrink-0">
+                <img id="job-image-preview" src="" alt="Preview Vaga" class="w-full h-full object-cover hidden" />
+                <div id="job-image-placeholder" class="text-center p-2 text-slate-655 flex flex-col items-center">
+                  <i data-lucide="image" class="w-6 h-6 mb-1 text-slate-550"></i>
+                  <span class="text-[9px] font-bold">Sem imagem</span>
+                </div>
+              </div>
+              <div class="flex-1 space-y-2">
+                <div class="flex items-center space-x-2">
+                  <label class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold rounded cursor-pointer transition-all shadow-sm">
+                    Carregar Imagem
+                    <input
+                      type="file"
+                      accept="image/png, image/jpeg, image/webp"
+                      class="hidden"
+                      onchange="handleImageFileSelect(this, 'job-image-field', 'job-image-preview', 'job-image-placeholder', 1024 * 1024)"
+                    />
+                  </label>
+                  <button type="button" onclick="document.getElementById('job-image-field').value=''; document.getElementById('job-image-preview').src=''; document.getElementById('job-image-preview').classList.add('hidden'); document.getElementById('job-image-placeholder').classList.remove('hidden');" class="px-3.5 py-1.5 bg-[#141414] border border-slate-850 text-slate-450 hover:text-white text-[11px] font-bold rounded transition-all cursor-pointer">
+                    Remover
+                  </button>
+                </div>
+                <div class="text-[10px] text-slate-550 leading-relaxed font-medium">
+                  <p><strong class="text-slate-400">Dimensão recomendada:</strong> 1200 x 630 px</p>
+                  <p><strong class="text-slate-400">Formatos suportados:</strong> PNG, JPG, JPEG, WEBP</p>
+                  <p><strong class="text-slate-400">Limite do arquivo:</strong> 1 MB</p>
+                </div>
+              </div>
+            </div>
+            <input id="job-image-field" type="hidden" />
+          </div>
+
+          <div class="md:col-span-2 flex items-center space-x-6 bg-[#0c0c0c] p-4 rounded border border-slate-850">
+            <label class="flex items-center space-x-2.5 text-xs text-slate-300 font-semibold cursor-pointer">
+              <input id="job-featured-field" type="checkbox" class="rounded border-slate-800 text-emerald-600 focus:ring-emerald-500 bg-black" />
+              <span>Marcar como Vaga em Destaque (Estrela)</span>
+            </label>
+
+            <label class="flex items-center space-x-2.5 text-xs text-slate-300 font-semibold cursor-pointer">
+              <input id="job-pinned-field" type="checkbox" class="rounded border-slate-800 text-emerald-600 focus:ring-emerald-500 bg-black" />
+              <span>Fixar Vaga no Topo da Lista (Sempre Primeiro)</span>
+            </label>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Descrição Detalhada da Vaga *</label>
+            <textarea
+              id="job-desc-field"
+              required
+              rows="6"
+              class="w-full p-3.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c] leading-relaxed"
+              placeholder="Descreva as tarefas e responsabilidades principais..."
+            ></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Requisitos Obrigatórios * (Um por linha)</label>
+            <textarea
+              id="job-reqs-field"
+              required
+              rows="5"
+              class="w-full p-3.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c] font-mono text-[11px]"
+              placeholder="Ex: 3+ anos de experiência com React&#10;Inglês avançado"
+            ></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Benefícios Oferecidos * (Um por linha)</label>
+            <textarea
+              id="job-bens-field"
+              required
+              rows="5"
+              class="w-full p-3.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c] font-mono text-[11px]"
+              placeholder="Ex: Vale Alimentação&#10;Plano de Saúde Integral"
+            ></textarea>
+          </div>
+
+          <div class="md:col-span-2 pt-4 border-t border-slate-850 flex items-center justify-end space-x-2">
+            <button
+              type="button"
+              onclick="cancelJobForm()"
+              class="px-4 py-2 border border-slate-800 hover:bg-[#1a1a1a] text-slate-300 font-bold text-xs rounded bg-transparent cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded transition-colors border-0 cursor-pointer"
+            >
+              Salvar Vaga
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 2: BLOG LIST -->
+      <div id="view-blog" class="hidden space-y-4">
+        <div class="flex justify-between items-center">
+          <h2 class="text-base font-bold text-white font-display">Matérias Publicadas (<span id="count-blog">0</span>)</h2>
+          <button
+            onclick="openBlogForm()"
+            class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2 px-3.5 rounded cursor-pointer flex items-center space-x-1.5 transition-colors border-0"
+          >
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Adicionar Post</span>
+          </button>
+        </div>
+
+        <div class="bg-[#121212] border border-slate-800 rounded-xl overflow-hidden shadow-xs">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#0c0c0c] border-b border-slate-850 font-bold text-slate-400 uppercase tracking-wider">
+                <tr>
+                  <th class="p-4">Título do Post</th>
+                  <th class="p-4">Categoria</th>
+                  <th class="p-4">Data Publicação</th>
+                  <th class="p-4 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="blog-table-body" class="divide-y divide-slate-850 text-slate-300 font-medium">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2B: BLOG FORM -->
+      <div id="view-blog-form" class="hidden bg-[#121212] rounded-xl p-6 border border-slate-800 shadow-xs space-y-6">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+          <h2 id="blog-form-title" class="text-base font-bold text-white font-display">
+            Nova Publicação de Conteúdo
+          </h2>
+          <button
+            onclick="cancelBlogForm()"
+            class="p-1.5 rounded text-slate-400 hover:bg-[#1e1e1e] hover:text-white cursor-pointer bg-transparent border-0"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form id="blog-crud-form" class="space-y-4">
+          <input type="hidden" id="blog-id-field">
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Título da Publicação *</label>
+            <input
+              id="blog-title-field"
+              type="text"
+              required
+              class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+              placeholder="Ex: Como montar o currículo ideal para TI"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Capa da Matéria (Imagem)</label>
+              <div class="flex items-center space-x-3 bg-[#0c0c0c] p-3 rounded border border-slate-850">
+                <div class="relative w-16 h-12 rounded border border-slate-800 bg-black overflow-hidden flex items-center justify-center shrink-0">
+                  <img id="blog-image-preview" src="" alt="Preview Blog" class="w-full h-full object-cover hidden" />
+                  <div id="job-blog-placeholder" class="text-center p-1 text-slate-650 flex flex-col items-center">
+                    <i data-lucide="image" class="w-4 h-4 mb-0.5 text-slate-550"></i>
+                    <span class="text-[8px] font-bold">Sem capa</span>
+                  </div>
+                </div>
+                <div class="flex-1 space-y-1.5">
+                  <div class="flex items-center space-x-1.5">
+                    <label class="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold rounded cursor-pointer transition-all">
+                      Upload
+                      <input
+                        type="file"
+                        accept="image/png, image/jpeg, image/webp"
+                        class="hidden"
+                        onchange="handleImageFileSelect(this, 'blog-image-field', 'blog-image-preview', 'job-blog-placeholder', 1024 * 1024)"
+                      />
+                    </label>
+                    <button type="button" onclick="document.getElementById('blog-image-field').value=''; document.getElementById('blog-image-preview').src=''; document.getElementById('blog-image-preview').classList.add('hidden'); document.getElementById('job-blog-placeholder').classList.remove('hidden');" class="px-2 py-1 bg-[#141414] border border-slate-850 text-slate-400 hover:text-white text-[10px] font-bold rounded transition-all cursor-pointer">
+                      Limpar
+                    </button>
+                  </div>
+                  <div class="text-[8px] text-slate-550 leading-tight">
+                    <p>Recomendado: 1200 x 630 px | Máx: 1 MB</p>
+                  </div>
+                </div>
+              </div>
+              <input id="blog-image-field" type="hidden" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Categoria *</label>
+              <select
+                id="blog-category-field"
+                class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+              >
+                <option value="Notícias">Notícias de Emprego</option>
+                <option value="Processos Seletivos">Processos Seletivos</option>
+                <option value="Concursos">Concursos Públicos</option>
+                <option value="Cursos">Cursos e Formação</option>
+                <option value="Estágio">Oportunidades de Estágio</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Data da Publicação</label>
+            <input
+              id="blog-date-field"
+              type="date"
+              required
+              class="w-full px-3.5 py-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Texto Completo do Artigo * (Use duplo Enter para parágrafos)</label>
+            <textarea
+              id="blog-content-field"
+              required
+              rows="10"
+              class="w-full p-3.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c] font-medium leading-relaxed"
+              placeholder="Escreva todo o conteúdo aqui..."
+            ></textarea>
+          </div>
+
+          <div class="pt-4 border-t border-slate-850 flex items-center justify-end space-x-2">
+            <button
+              type="button"
+              onclick="cancelBlogForm()"
+              class="px-4 py-2 border border-slate-800 hover:bg-[#1a1a1a] text-slate-300 font-bold text-xs rounded bg-transparent cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded transition-colors border-0 cursor-pointer"
+            >
+              Salvar Publicação
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 3: APPLICATIONS LIST -->
+      <div id="view-candidaturas" class="hidden space-y-4">
+        <h2 class="text-base font-bold text-white font-display">Candidaturas Ativas (<span id="count-apps">0</span>)</h2>
+
+        <div class="bg-[#121212] border border-slate-800 rounded-xl overflow-hidden shadow-xs">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#0c0c0c] border-b border-slate-850 font-bold text-slate-400 uppercase tracking-wider">
+                <tr>
+                  <th class="p-4">Candidato / E-mail</th>
+                  <th class="p-4">Vaga Alvo</th>
+                  <th class="p-4">Cidade / Telefone</th>
+                  <th class="p-4">Documento / Currículo</th>
+                  <th class="p-4">Pagamento PIX</th>
+                  <th class="p-4 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="apps-table-body" class="divide-y divide-slate-850 text-slate-300 font-medium">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: CONFIGURATION PANEL (Sidebar Tabs / Dynamic) -->
+      <div id="view-config" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-6">
+        
+        <!-- Left Column: Settings Sidebar Navigation -->
+        <div class="lg:col-span-1 space-y-2 bg-[#121212] p-4 rounded-xl border border-slate-800/80 h-fit">
+          <div class="px-2 py-1 mb-3">
+            <h3 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Categorias de Ajustes</h3>
+          </div>
+          
+          <button type="button" onclick="setSettingSection('identidade')" id="btn-cfg-identidade" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
+            <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+            <span>Marca & Identidade</span>
+          </button>
+          
+          <button type="button" onclick="setSettingSection('cores')" id="btn-cfg-cores" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+            <i data-lucide="palette" class="w-4 h-4 shrink-0"></i>
+            <span>Paleta de Cores</span>
+          </button>
+          
+          <button type="button" onclick="setSettingSection('banner')" id="btn-cfg-banner" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+            <i data-lucide="image" class="w-4 h-4 shrink-0"></i>
+            <span>Banner Principal</span>
+          </button>
+          
+          <button type="button" onclick="setSettingSection('textos')" id="btn-cfg-textos" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+            <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+            <span>Textos & Mensagens</span>
+          </button>
+          
+          <button type="button" onclick="setSettingSection('contato')" id="btn-cfg-contato" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+            <i data-lucide="phone-call" class="w-4 h-4 shrink-0"></i>
+            <span>Canais de Contato</span>
+          </button>
+
+          <button type="button" onclick="setSettingSection('estatisticas')" id="btn-cfg-estatisticas" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+            <i data-lucide="bar-chart-2" class="w-4 h-4 shrink-0"></i>
+            <span>Métricas Fictícias</span>
+          </button>
+
+          <button type="button" onclick="setSettingSection('slides')" id="btn-cfg-slides" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+            <i data-lucide="sliders" class="w-4 h-4 shrink-0"></i>
+            <span>Carrossel de Slides</span>
+          </button>
+
+          <button type="button" onclick="setSettingSection('popups')" id="btn-cfg-popups" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+            <i data-lucide="bell" class="w-4 h-4 shrink-0"></i>
+            <span>Pop-ups & Notificações</span>
+          </button>
+          
+          <button type="button" onclick="setSettingSection('seguranca')" id="btn-cfg-seguranca" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+            <i data-lucide="lock" class="w-4 h-4 shrink-0"></i>
+            <span>Acesso & Segurança</span>
+          </button>
+
+          <div class="text-[9px] font-bold text-slate-500 uppercase tracking-widest pt-2 px-1 border-t border-slate-850/65 mt-2">Integrações</div>
+          <button type="button" onclick="setSettingSection('pagamento')" id="btn-cfg-pagamento" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+            <i data-lucide="credit-card" class="w-4 h-4 shrink-0"></i>
+            <span>Pagamento Externo</span>
+          </button>
+        </div>
+        
+        <!-- Right Column: Settings Content Pane -->
+        <div class="lg:col-span-3 space-y-6">
+          <div class="bg-[#121212] p-6 rounded-xl border border-slate-800/80 shadow-xs space-y-6">
+            
+            <form id="system-config-form" class="space-y-6">
+              
+              <!-- Section 1: Marca & Geral -->
+              <div id="cfg-section-identidade" class="space-y-5 animate-fade-in">
+                <div>
+                  <h3 class="text-sm font-bold text-white font-display flex items-center space-x-1.5">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Marca & Geral (Identidade)</span>
+                  </h3>
+                  <p class="text-[11px] text-slate-450 mt-1">Defina o nome, slogan comercial, descrições SEO e logotipos de exibição do portal de vagas.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                  <div class="md:col-span-1">
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Nome Simplificado</label>
+                    <input id="cfg-portal-name" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                  </div>
+                  <div class="md:col-span-2">
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Slogan do Portal</label>
+                    <input id="cfg-portal-slogan" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" placeholder="Ex: A maior e mais segura plataforma..." />
+                  </div>
+                  <div class="md:col-span-3">
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Descrição Comercial do Portal (Metatags)</label>
+                    <textarea id="cfg-portal-description" rows="2" class="w-full p-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" placeholder="Descrição completa..."></textarea>
+                  </div>
+                  
+                  <div class="md:col-span-3">
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Logotipo (Text/HTML) fallback</label>
+                    <input id="cfg-logo-text" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                  </div>
+
+                  <!-- LOGO UPLOAD -->
+                  <div class="md:col-span-3 space-y-2">
+                    <div class="flex justify-between items-center text-[11px] font-semibold text-slate-400">
+                      <span>Logotipo Oficial da Marca</span>
+                      <span class="text-slate-500 font-normal">Recomendado: 512 x 512 px (máx. 1MB, PNG/JPG/WEBP)</span>
+                    </div>
+                    <div class="flex items-center space-x-4 bg-[#0c0c0c] p-3 rounded border border-slate-800 overflow-hidden">
+                      <div class="w-24 h-16 bg-black border border-slate-850 rounded flex items-center justify-center shrink-0 relative overflow-visible">
+                        <img id="cfg-logo-img-preview" src="" class="w-full h-full object-contain hidden transition-transform duration-100" />
+                        <span id="cfg-logo-img-placeholder" class="text-[9px] text-slate-650 uppercase font-mono">Sem Logo</span>
+                      </div>
+                      <div class="flex-1">
+                        <label class="flex flex-col items-center justify-center border border-dashed border-slate-800 hover:border-emerald-500 rounded px-4 py-2 bg-black cursor-pointer transition-colors text-center">
+                          <i data-lucide="upload-cloud" class="w-4 h-4 text-slate-500 mb-0.5"></i>
+                          <span class="text-[10px] text-slate-400 font-bold">Enviar Logo</span>
+                          <input type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(this, 'cfg-logo-img', 'cfg-logo-img-preview', 'cfg-logo-img-placeholder', 1 * 1024 * 1024)" />
+                        </label>
+                        <input id="cfg-logo-img" type="hidden" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- LOGO SIZE CONTROLS -->
+                  <div class="md:col-span-3 space-y-2">
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Tamanho da Logo (<span id="logo-size-display">100%</span>)</label>
+                    <input id="cfg-logo-size" type="range" min="50" max="250" value="100" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer" oninput="updateLogoSizePreview(this.value)" />
+                    <div class="flex justify-between text-[9px] text-slate-500 font-medium px-1">
+                      <span>Pequena (50%)</span>
+                      <span>Padrão (100%)</span>
+                      <span>Grande (250%)</span>
+                    </div>
+                  </div>
+
+                  <!-- FAVICON UPLOAD -->
+                  <div class="md:col-span-3 space-y-2">
+                    <div class="flex justify-between items-center text-[11px] font-semibold text-slate-400">
+                      <span>Favicon do Navegador (Ícone da Aba)</span>
+                      <span class="text-slate-500 font-normal">Recomendado: 512 x 512 px (máx. 512KB, PNG/ICO)</span>
+                    </div>
+                    <div class="flex items-center space-x-4 bg-[#0c0c0c] p-3 rounded border border-slate-800">
+                      <div class="w-16 h-16 bg-black border border-slate-850 rounded flex items-center justify-center overflow-hidden shrink-0">
+                        <img id="cfg-favicon-img-preview" src="" class="w-full h-full object-contain hidden" />
+                        <span id="cfg-favicon-img-placeholder" class="text-[9px] text-slate-650 uppercase font-mono">Sem Icon</span>
+                      </div>
+                      <div class="flex-1">
+                        <label class="flex flex-col items-center justify-center border border-dashed border-slate-800 hover:border-emerald-500 rounded px-4 py-2 bg-black cursor-pointer transition-colors text-center">
+                          <i data-lucide="upload-cloud" class="w-4 h-4 text-slate-500 mb-0.5"></i>
+                          <span class="text-[10px] text-slate-400 font-bold">Enviar Favicon</span>
+                          <input type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(this, 'cfg-favicon-img', 'cfg-favicon-img-preview', 'cfg-favicon-img-placeholder', 512 * 1024)" />
+                        </label>
+                        <input id="cfg-favicon-img" type="hidden" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="md:col-span-3">
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Ícone Genérico Lucide (Se não houver Imagem)</label>
+                    <input id="cfg-logo-icon" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 2: Paleta de Cores Visuais -->
+              <div id="cfg-section-cores" class="space-y-5 hidden animate-fade-in">
+                <div>
+                  <h3 class="text-sm font-bold text-white font-display flex items-center space-x-1.5">
+                    <i data-lucide="palette" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Paleta de Cores Ativas (Cores)</span>
+                  </h3>
+                  <p class="text-[11px] text-slate-450 mt-1">Customize dinamicamente as variáveis de visualização cromática da plataforma de ponta a ponta.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Cor Primária (Hexadecimal)</label>
+                    <div class="flex space-x-2">
+                      <input id="cfg-primary-color" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                      <input id="cfg-primary-picker" type="color" oninput="document.getElementById('cfg-primary-color').value=this.value" class="w-8 h-8 rounded border border-slate-800 bg-transparent cursor-pointer" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Cor Secundária / Accent (Hex)</label>
+                    <div class="flex space-x-2">
+                      <input id="cfg-accent-color" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                      <input id="cfg-accent-picker" type="color" oninput="document.getElementById('cfg-accent-color').value=this.value" class="w-8 h-8 rounded border border-slate-800 bg-transparent cursor-pointer" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Cor dos Botões (Hex)</label>
+                    <div class="flex space-x-2">
+                      <input id="cfg-btn-color" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none bg-[#0c0c0c]" />
+                      <input id="cfg-btn-picker" type="color" oninput="document.getElementById('cfg-btn-color').value=this.value" class="w-8 h-8 rounded border border-slate-800 bg-transparent cursor-pointer" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Cor dos Títulos (Hex)</label>
+                    <div class="flex space-x-2">
+                      <input id="cfg-title-color" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none bg-[#0c0c0c]" />
+                      <input id="cfg-title-picker" type="color" oninput="document.getElementById('cfg-title-color').value=this.value" class="w-8 h-8 rounded border border-slate-800 bg-transparent cursor-pointer" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Cor dos Links (Hex)</label>
+                    <div class="flex space-x-2">
+                      <input id="cfg-link-color" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none bg-[#0c0c0c]" />
+                      <input id="cfg-link-picker" type="color" oninput="document.getElementById('cfg-link-color').value=this.value" class="w-8 h-8 rounded border border-slate-800 bg-transparent cursor-pointer" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Cor de Fundo do Rodapé (Hex)</label>
+                    <div class="flex space-x-2">
+                      <input id="cfg-footer-bg-color" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none bg-[#0c0c0c]" />
+                      <input id="cfg-footer-bg-picker" type="color" oninput="document.getElementById('cfg-footer-bg-color').value=this.value" class="w-8 h-8 rounded border border-slate-800 bg-transparent cursor-pointer" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 3: Banner & Cabeçalhos -->
+              <div id="cfg-section-banner" class="space-y-5 hidden animate-fade-in">
+                <div>
+                  <h3 class="text-sm font-bold text-white font-display flex items-center space-x-1.5">
+                    <i data-lucide="image" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Banner & Cabeçalhos (Banners)</span>
+                  </h3>
+                  <p class="text-[11px] text-slate-450 mt-1">Configure o título principal, o subtítulo descritivo e as imagens do banner do cabeçalho da homepage.</p>
+                </div>
+
+                <div class="space-y-4 pt-2">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Título do Banner Principal (Suporta HTML)</label>
+                    <input id="cfg-banner-title" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Subtítulo do Banner Principal</label>
+                    <input id="cfg-banner-subtitle" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                  </div>
+                  
+                  <!-- BANNER BACKGROUND UPLOAD -->
+                  <div class="space-y-2">
+                    <div class="flex justify-between items-center text-[11px] font-semibold text-slate-400">
+                      <span>Imagem de Fundo do Banner</span>
+                      <span class="text-slate-550 font-normal">Recomendado: 1920 x 600 px (máx. 2MB, PNG/JPG/WEBP)</span>
+                    </div>
+                    <div class="flex items-center space-x-4 bg-[#0c0c0c] p-3 rounded border border-slate-800">
+                      <div class="w-16 h-16 bg-black border border-slate-850 rounded flex items-center justify-center overflow-hidden shrink-0">
+                        <img id="cfg-banner-bg-preview" src="" class="w-full h-full object-cover hidden" />
+                        <span id="cfg-banner-bg-placeholder" class="text-[9px] text-slate-650 uppercase font-mono">Sem Fundo</span>
+                      </div>
+                      <div class="flex-1">
+                        <label class="flex flex-col items-center justify-center border border-dashed border-slate-800 hover:border-emerald-500 rounded px-4 py-2 bg-black cursor-pointer transition-colors text-center">
+                          <i data-lucide="upload-cloud" class="w-4 h-4 text-slate-500 mb-0.5"></i>
+                          <span class="text-[10px] text-slate-400 font-bold">Enviar Fundo</span>
+                          <input type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(this, 'cfg-banner-bg', 'cfg-banner-bg-preview', 'cfg-banner-bg-placeholder', 2 * 1024 * 1024)" />
+                        </label>
+                        <input id="cfg-banner-bg" type="hidden" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 4: Textos Institucionais -->
+              <div id="cfg-section-textos" class="space-y-5 hidden animate-fade-in">
+                <div>
+                  <h3 class="text-sm font-bold text-white font-display flex items-center space-x-1.5">
+                    <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Textos Promocionais & Mensagens (Textos)</span>
+                  </h3>
+                  <p class="text-[11px] text-slate-450 mt-1">Configure todas as mensagens e textos explicativos do portal exibidos para os visitantes.</p>
+                </div>
+
+                <div class="space-y-3 pt-2">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Mensagem de Boas-Vindas Principal</label>
+                    <input id="cfg-welcome-message" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" placeholder="Seja bem-vindo ao portal oficial..." />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Texto de Apresentação Homepage</label>
+                    <input id="cfg-homepage-text" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" placeholder="Simplificamos a conexão entre candidatos..." />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Texto de Apresentação Rodapé</label>
+                    <textarea id="cfg-footer-text" required rows="3" class="w-full p-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"></textarea>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-400 mb-1">CNPJ do Portal</label>
+                      <input id="cfg-footer-cnpj" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-400 mb-1">Texto de Direitos Autorais (Copyright)</label>
+                      <input id="cfg-footer-copyright" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 5: Informações de Contato -->
+              <div id="cfg-section-contato" class="space-y-5 hidden animate-fade-in">
+                <div>
+                  <h3 class="text-sm font-bold text-white font-display flex items-center space-x-1.5">
+                    <i data-lucide="phone-call" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Canais de Contato & Redes (Contato)</span>
+                  </h3>
+                  <p class="text-[11px] text-slate-450 mt-1">Configure as informações de suporte, endereço e redes sociais que aparecem nos rodapés e páginas de contato.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">E-mail de Suporte</label>
+                    <input id="cfg-email" type="email" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Telefone Principal / 0800</label>
+                    <input id="cfg-phone" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">WhatsApp de Contato</label>
+                    <input id="cfg-whatsapp" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" placeholder="Ex: (11) 98765-4321" />
+                  </div>
+                  <div class="md:col-span-2">
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Endereço Físico Completo</label>
+                    <input id="cfg-address" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Link do Facebook</label>
+                    <input id="cfg-social-fb" type="url" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Link do Instagram</label>
+                    <input id="cfg-social-ig" type="url" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                  </div>
+                </div>
+              </div>
+
+
+
+              </div>
+
+              <!-- Section 10: Pop-ups, Notificações & Avisos -->
+              <div id="cfg-section-popups" class="space-y-6 hidden animate-fade-in">
+                <div>
+                  <h3 class="text-sm font-bold text-white font-display flex items-center space-x-1.5">
+                    <i data-lucide="bell-ring" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Painel de Pop-ups, Notificações & Central de Avisos</span>
+                  </h3>
+                  <p class="text-[11px] text-slate-450 mt-1">Gerencie anúncios de destaque na tela, solicitações de notificações simuladas para reengajamento de candidatos, e banners de avisos por página.</p>
+                </div>
+
+                <!-- SUBSECTION 1: POP-UP DE ENTRADA -->
+                <div class="bg-[#0c0c0c] p-4 rounded-lg border border-slate-850 space-y-4">
+                  <div class="border-b border-slate-850 pb-2 flex justify-between items-center">
+                    <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center space-x-1.5">
+                      <i data-lucide="layout-template" class="w-3.5 h-3.5"></i>
+                      <span>Seção 1 - Pop-up de Entrada</span>
+                    </h4>
+                    <span class="text-[10px] text-slate-500 font-semibold">Exibido na entrada do site</span>
+                  </div>
+
+                  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Config Fields -->
+                    <div class="space-y-4">
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Ativar Pop-up</label>
+                          <select id="cfg-popup-enabled" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" onchange="updatePopupRealTimePreview()">
+                            <option value="true">Sim</option>
+                            <option value="false" selected>Não</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Título do Pop-up</label>
+                          <input id="cfg-popup-title" type="text" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" value="Novas Vagas Disponíveis!" oninput="updatePopupRealTimePreview()" />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">Mensagem do Pop-up (Permite textos longos)</label>
+                        <textarea id="cfg-popup-text" rows="3" class="w-full p-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" oninput="updatePopupRealTimePreview()">Aproveite o início da semana para enviar seu currículo. Temos mais de 45 novas vagas cadastradas com triagem imediata via PIX!</textarea>
+                      </div>
+
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Texto do Botão</label>
+                          <input id="cfg-popup-btn-text" type="text" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" value="Ver Vagas Agora" oninput="updatePopupRealTimePreview()" />
+                        </div>
+                        <div>
+                          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Link do Botão (Opcional)</label>
+                          <input id="cfg-popup-btn-link" type="text" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" value="vagas.html" oninput="updatePopupRealTimePreview()" />
+                        </div>
+                      </div>
+
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Cor do Botão (Hexadecimal)</label>
+                          <div class="flex space-x-1.5">
+                            <input id="cfg-popup-btn-color" type="text" class="w-2/3 px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" value="#10b981" oninput="document.getElementById('cfg-popup-btn-picker').value = this.value; updatePopupRealTimePreview();" />
+                            <input id="cfg-popup-btn-picker" type="color" class="w-1/3 h-[30px] p-0.5 rounded border border-slate-800 bg-[#0c0c0c] cursor-pointer" value="#10b981" oninput="document.getElementById('cfg-popup-btn-color').value = this.value; updatePopupRealTimePreview();" />
+                          </div>
+                        </div>
+                        <div>
+                          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Imagem do Pop-up</label>
+                          <div class="flex items-center space-x-2">
+                            <div class="relative w-10 h-10 rounded bg-slate-800 border border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
+                              <img id="cfg-popup-image-preview" src="" class="w-full h-full object-cover hidden" />
+                              <span id="cfg-popup-image-placeholder" class="text-[9px] text-slate-500 font-bold uppercase">PNG</span>
+                            </div>
+                            <label class="px-2.5 py-1.5 bg-[#121212] border border-slate-800 rounded text-[10px] font-bold text-slate-350 hover:text-white cursor-pointer transition-colors shrink-0">
+                              <i data-lucide="upload" class="w-3 h-3 inline mr-1 -mt-0.5"></i>
+                              Upload
+                              <input type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(this, 'cfg-popup-image', 'cfg-popup-image-preview', 'cfg-popup-image-placeholder', 1 * 1024 * 1024); setTimeout(updatePopupRealTimePreview, 300);" />
+                            </label>
+                            <input type="hidden" id="cfg-popup-image" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Live Preview Panel -->
+                    <div class="bg-[#121212] p-4 rounded border border-slate-850/60 flex flex-col items-center justify-center relative min-h-[220px]">
+                      <div class="absolute top-2 left-2 px-2 py-0.5 bg-emerald-500/10 text-emerald-400 text-[9px] font-extrabold uppercase rounded border border-emerald-500/25 select-none tracking-wider z-10">
+                        Visualização em Tempo Real
+                      </div>
+                      
+                      <!-- Simulated Popup -->
+                      <div class="w-full max-w-[280px] bg-[#161616] rounded-lg border border-slate-800 overflow-hidden shadow-2xl relative transition-all duration-300">
+                        <div class="absolute top-1.5 right-1.5 w-5 h-5 rounded bg-black/45 border border-slate-800 flex items-center justify-center text-slate-400 text-[10px] font-extrabold select-none cursor-not-allowed">
+                          ✕
+                        </div>
+                        <img id="preview-popup-img" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=600" class="w-full h-24 object-cover object-center border-b border-slate-850" />
+                        <div class="p-3 space-y-2">
+                          <h5 id="preview-popup-title" class="text-xs font-bold text-white leading-snug">Novas Vagas Disponíveis!</h5>
+                          <p id="preview-popup-text" class="text-[10px] text-slate-400 leading-relaxed font-medium line-clamp-3">Aproveite o início da semana para enviar seu currículo. Temos mais de 45 novas vagas cadastradas com triagem imediata via PIX!</p>
+                          <button type="button" id="preview-popup-btn" class="w-full py-1.5 px-3 rounded text-[10px] font-bold text-white border-0 cursor-not-allowed text-center transition-all bg-emerald-500">
+                            Ver Vagas Agora
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SUBSECTION 2: NOTIFICAÇÕES PUSH -->
+                <div class="bg-[#0c0c0c] p-4 rounded-lg border border-slate-850 space-y-4">
+                  <div class="border-b border-slate-850 pb-2 flex justify-between items-center">
+                    <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center space-x-1.5">
+                      <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+                      <span>Seção 2 - Notificações Push</span>
+                    </h4>
+                    <span class="text-[10px] text-slate-500 font-semibold">Inscrições e Disparos</span>
+                  </div>
+
+                  <!-- General Push Setup -->
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-3">
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Ativar Notificações</label>
+                          <select id="cfg-push-enabled" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]">
+                            <option value="true">Sim</option>
+                            <option value="false" selected>Não</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Título Padrão</label>
+                          <input id="cfg-push-title" type="text" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" value="Nova Oportunidade!" />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">Mensagem Padrão de Reengajamento</label>
+                        <textarea id="cfg-push-message" rows="2" class="w-full p-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]">Uma vaga compatível com seu perfil acabou de ser anunciada. Candidate-se agora!</textarea>
+                      </div>
+
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div>
+                          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Ícone Notificação</label>
+                          <div class="flex items-center space-x-2">
+                            <div class="relative w-8 h-8 rounded bg-slate-800 border border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
+                              <img id="cfg-push-icon-preview" src="" class="w-full h-full object-cover hidden" />
+                              <span id="cfg-push-icon-placeholder" class="text-[8px] text-slate-500 font-bold uppercase">ÍCONE</span>
+                            </div>
+                            <label class="px-2 py-1 bg-[#121212] border border-slate-800 rounded text-[9px] font-bold text-slate-350 hover:text-white cursor-pointer transition-colors">
+                              Upload
+                              <input type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(this, 'cfg-push-icon', 'cfg-push-icon-preview', 'cfg-push-icon-placeholder', 512 * 1024)" />
+                            </label>
+                            <input type="hidden" id="cfg-push-icon" />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Imagem Principal</label>
+                          <div class="flex items-center space-x-2">
+                            <div class="relative w-8 h-8 rounded bg-slate-800 border border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
+                              <img id="cfg-push-img-preview" src="" class="w-full h-full object-cover hidden" />
+                              <span id="cfg-push-img-placeholder" class="text-[8px] text-slate-500 font-bold uppercase">IMG</span>
+                            </div>
+                            <label class="px-2 py-1 bg-[#121212] border border-slate-800 rounded text-[9px] font-bold text-slate-350 hover:text-white cursor-pointer transition-colors">
+                              Upload
+                              <input type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(this, 'cfg-push-image', 'cfg-push-img-preview', 'cfg-push-img-placeholder', 1 * 1024 * 1024)" />
+                            </label>
+                            <input type="hidden" id="cfg-push-image" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Metrics & Live Trigger -->
+                    <div class="bg-[#121212] p-4 rounded border border-slate-850/60 space-y-3.5">
+                      <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="bg-[#0a0a0a] p-2.5 rounded border border-slate-850">
+                          <span class="block text-[10px] text-slate-500 font-bold uppercase tracking-wider">Inscritos Totais</span>
+                          <span id="cfg-push-subscribers" class="text-lg font-black text-emerald-400 font-mono">142</span>
+                        </div>
+                        <div class="bg-[#0a0a0a] p-2.5 rounded border border-slate-850">
+                          <span class="block text-[10px] text-slate-500 font-bold uppercase tracking-wider">Disparos Enviados</span>
+                          <span id="cfg-push-sent" class="text-lg font-black text-blue-400 font-mono">8</span>
+                        </div>
+                      </div>
+
+                      <!-- Manual Trigger form -->
+                      <div class="border-t border-slate-850/50 pt-3 space-y-2">
+                        <span class="block text-[11px] font-bold text-slate-300">🚀 Enviar Notificação Instantânea</span>
+                        <div class="space-y-1.5">
+                          <input type="text" id="trigger-push-title" placeholder="Título da Notificação" class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-[11px] text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                          <textarea id="trigger-push-message" rows="2" placeholder="Conteúdo da Mensagem..." class="w-full p-2 rounded border border-slate-800 text-[11px] text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"></textarea>
+                          <button type="button" onclick="triggerManualPushNotification()" class="w-full py-2 px-3 bg-emerald-500/10 hover:bg-emerald-500 text-emerald-400 hover:text-white border border-emerald-500/20 hover:border-transparent text-[11px] font-extrabold uppercase rounded transition-all cursor-pointer">
+                            Disparar Alerta Agora
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Notification History list -->
+                  <div class="border-t border-slate-850/60 pt-3 space-y-2">
+                    <span class="block text-[11px] font-bold text-slate-300 flex items-center space-x-1">
+                      <i data-lucide="history" class="w-3.5 h-3.5 text-slate-400"></i>
+                      <span>Histórico de Notificações Enviadas</span>
+                    </span>
+                    <div class="max-h-[160px] overflow-y-auto pr-1 border border-slate-850 rounded">
+                      <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                          <tr class="bg-[#121212] text-slate-400 border-b border-slate-850">
+                            <th class="p-2 text-[10px] font-bold uppercase">Data</th>
+                            <th class="p-2 text-[10px] font-bold uppercase">Título</th>
+                            <th class="p-2 text-[10px] font-bold uppercase">Mensagem</th>
+                            <th class="p-2 text-right text-[10px] font-bold uppercase">Ação</th>
+                          </tr>
+                        </thead>
+                        <tbody id="push-history-table-body" class="divide-y divide-slate-850/50 text-slate-300">
+                          <!-- Filled dynamically -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SUBSECTION 3: CENTRAL DE AVISOS -->
+                <div class="bg-[#0c0c0c] p-4 rounded-lg border border-slate-850 space-y-4">
+                  <div class="border-b border-slate-850 pb-2 flex justify-between items-center">
+                    <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center space-x-1.5">
+                      <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                      <span>Seção 3 - Central de Avisos Rápidos (Top Banner)</span>
+                    </h4>
+                    <span class="text-[10px] text-slate-500 font-semibold">Anúncios no topo da página</span>
+                  </div>
+
+                  <!-- Add notice form -->
+                  <div class="bg-[#121212] p-3 rounded border border-slate-850/60 space-y-3">
+                    <span class="block text-[11px] font-bold text-slate-300">➕ Cadastrar Novo Aviso de Destaque</span>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                      <div class="md:col-span-2">
+                        <label class="block text-[10px] font-semibold text-slate-450 mb-0.5">Texto do Aviso (Suporta emojis)</label>
+                        <input id="new-notice-text" type="text" placeholder="Ex: ⚠️ Atenção: Triagem oficial em andamento!" class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-[11px] text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                      </div>
+                      <div>
+                        <label class="block text-[10px] font-semibold text-slate-450 mb-0.5">Estilo / Cor</label>
+                        <select id="new-notice-type" class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-[11px] text-white bg-[#0c0c0c]">
+                          <option value="warning">Alerta (Laranja)</option>
+                          <option value="success">Sucesso (Verde)</option>
+                          <option value="danger">Perigo (Vermelho)</option>
+                          <option value="info">Informativo (Azul)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-[10px] font-semibold text-slate-450 mb-0.5">Onde Exibir</label>
+                        <select id="new-notice-location" class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-[11px] text-white bg-[#0c0c0c]">
+                          <option value="all">Todas as Páginas</option>
+                          <option value="home">Página Inicial</option>
+                          <option value="vagas">Página de Vagas</option>
+                          <option value="inscricoes">Página de Inscrições</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <div>
+                        <label class="block text-[10px] font-semibold text-slate-450 mb-0.5">Data de Início</label>
+                        <input id="new-notice-start" type="date" class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-[11px] text-white bg-[#0c0c0c] focus:outline-none" />
+                      </div>
+                      <div>
+                        <label class="block text-[10px] font-semibold text-slate-450 mb-0.5">Data de Encerramento</label>
+                        <input id="new-notice-end" type="date" class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-[11px] text-white bg-[#0c0c0c] focus:outline-none" />
+                      </div>
+                      <div class="flex items-end">
+                        <button type="button" onclick="submitQuickNotice()" class="w-full py-1.5 px-3 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold uppercase rounded transition-colors border-0 cursor-pointer h-[32px]">
+                          Adicionar Aviso
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Active Notices Table -->
+                  <div class="space-y-2">
+                    <span class="block text-[11px] font-bold text-slate-300">📋 Lista de Avisos de Destaque</span>
+                    <div class="overflow-x-auto border border-slate-850 rounded">
+                      <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                          <tr class="bg-[#121212] text-slate-400 border-b border-slate-850">
+                            <th class="p-2 text-[10px] font-bold uppercase">Texto do Aviso</th>
+                            <th class="p-2 text-[10px] font-bold uppercase">Local</th>
+                            <th class="p-2 text-[10px] font-bold uppercase">Estilo</th>
+                            <th class="p-2 text-[10px] font-bold uppercase">Início - Fim</th>
+                            <th class="p-2 text-right text-[10px] font-bold uppercase">Ação</th>
+                          </tr>
+                        </thead>
+                        <tbody id="notices-table-body" class="divide-y divide-slate-850/50 text-slate-300">
+                          <!-- Loaded dynamically -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 9: Credenciais Administrativas -->
+              <div id="cfg-section-seguranca" class="space-y-5 hidden animate-fade-in">
+                <div>
+                  <h3 class="text-sm font-bold text-white font-display flex items-center space-x-1.5">
+                    <i data-lucide="lock" class="w-4 h-4 text-red-400"></i>
+                    <span>Login & Senha Administrativa (Credenciais)</span>
+                  </h3>
+                  <p class="text-[11px] text-slate-450 mt-1">Configure o usuário de acesso e a chave PIN de segurança de login do portal administrativo.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Usuário Administrador (Login)</label>
+                    <input id="cfg-admin-username" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Nova Senha / PIN</label>
+                    <input id="cfg-admin-password" type="text" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 10: Página de Pagamento -->
+              <div id="cfg-section-pagamento" class="space-y-6 hidden animate-fade-in">
+                <div>
+                  <h3 class="text-sm font-bold text-white font-display flex items-center space-x-1.5">
+                    <i data-lucide="credit-card" class="w-4.5 h-4.5 text-emerald-400"></i>
+                    <span>Pagamento Externo</span>
+                  </h3>
+                  <p class="text-[11px] text-slate-450 mt-1">Configure o fluxo e a URL de pagamentos externos para a conclusão das inscrições.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Ativar Pagamento Externo</label>
+                    <select id="cfg-payment-enabled" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]">
+                      <option value="true">Sim (Usar Página Externa)</option>
+                      <option value="false">Não</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">URL da Página de Pagamento</label>
+                    <input id="cfg-payment-url" type="url" placeholder="https://..." class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
+                  </div>
+                </div>
+
+                <div class="bg-[#0c0c0c] p-4 rounded border border-slate-850/80 space-y-4">
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Aviso e Botões</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-[10px] text-slate-400 mb-1">Título do Aviso</label>
+                      <input id="cfg-payment-window-title" type="text" placeholder="Confirmação de Inscrição" class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#121212]" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] text-slate-400 mb-1">Texto de Aviso Antes do Pagamento</label>
+                      <input id="cfg-payment-orientation" type="text" placeholder="Sua inscrição somente será processada após a conclusão da etapa seguinte." class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#121212]" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] text-slate-400 mb-1">Texto do Botão Continuar</label>
+                      <input id="cfg-payment-btn-continue" type="text" placeholder="CONTINUAR PARA PAGAMENTO" class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#121212]" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-[#0c0c0c] p-4 rounded border border-slate-850/80 space-y-4">
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Dimensões do Modal</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-[10px] text-slate-400 mb-1">Largura do Modal (ex: 650px ou 90%)</label>
+                      <input id="cfg-payment-width" type="text" placeholder="650px" class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#121212]" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] text-slate-400 mb-1">Altura do Modal (ex: 550px ou 80vh)</label>
+                      <input id="cfg-payment-height" type="text" placeholder="550px" class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#121212]" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- General Submit button for forms inside system-config-form -->
+              <div id="cfg-submit-row" class="pt-5 border-t border-slate-850 flex justify-end">
+                <button
+                  type="submit"
+                  class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-3 px-6 rounded transition-colors cursor-pointer border-0"
+                >
+                  Gravar Todas as Configurações
+                </button>
+              </div>
+            </form>
+
+            <!-- Section 7: Estatísticas do Portal (Fictícias) - Outside main form to preserve separate submit handler -->
+            <div id="cfg-section-estatisticas" class="space-y-5 hidden animate-fade-in">
+              <div>
+                <h3 class="text-sm font-bold text-white font-display flex items-center space-x-1.5">
+                  <i data-lucide="bar-chart-2" class="w-4.5 h-4.5 text-emerald-400"></i>
+                  <span>Métricas Gerais Exibidas (Fictícias)</span>
+                </h3>
+                <p class="text-[11px] text-slate-450 mt-1">Ajuste os valores fictícios das métricas de impacto que aparecem na homepage para atrair e reter visitantes.</p>
+              </div>
+
+              <form id="stats-multiplier-form" class="space-y-4 pt-2">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Vagas de Emprego Divulgadas</label>
+                    <input id="stat-vagas" type="number" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c] font-mono" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Empresas Parceiras</label>
+                    <input id="stat-empresas" type="number" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c] font-mono" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Candidatos Inscritos</label>
+                    <input id="stat-candidatos" type="number" required class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c] font-mono" />
+                  </div>
+                </div>
+
+                <div class="pt-2 flex justify-end">
+                  <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-5 rounded text-xs transition-colors cursor-pointer border-0">
+                    Atualizar Estatísticas
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Section 8: Slides do Carrossel - Outside main form -->
+            <div id="cfg-section-slides" class="space-y-5 hidden animate-fade-in">
+              <div class="flex justify-between items-center">
+                <div>
+                  <h3 class="text-sm font-bold text-white font-display flex items-center space-x-1.5">
+                    <i data-lucide="sliders" class="w-4.5 h-4.5 text-emerald-400"></i>
+                    <span>Slides do Carrossel Principal</span>
+                  </h3>
+                  <p class="text-[11px] text-slate-450 mt-1">Gerencie, crie e ordene dinamicamente os slides com CTA que passam no topo da homepage.</p>
+                </div>
+                <button type="button" onclick="addNewSlideToManager()" class="flex items-center space-x-1 px-3 py-1.5 bg-[#1e1e1e] hover:bg-emerald-950/40 hover:text-emerald-300 border border-slate-800 text-slate-400 rounded transition-colors cursor-pointer">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span class="text-[10px] font-bold">Novo Slide</span>
+                </button>
+              </div>
+
+              <!-- List of dynamic slides -->
+              <div id="slides-list-container" class="space-y-4 max-h-[550px] overflow-y-auto pr-1">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Nav -->
+  <div id="footer-container"></div>
+
+  <!-- Shared App JS -->
+  <script src="js/fallback.js"></script>
+  <script type="module" src="js/app.js"></script>
+
+  <!-- Page Logic -->
+  <script>
+    let currentTab = 'vagas';
+    let currentSettingSection = 'identidade';
+
+    function setSettingSection(sectionId) {
+      currentSettingSection = sectionId;
+
+      // List of all sections
+      const sections = ['identidade', 'cores', 'banner', 'textos', 'contato', 'financeiro', 'estatisticas', 'slides', 'popups', 'seguranca', 'pagamento'];
+
+      sections.forEach(sec => {
+        const el = document.getElementById('cfg-section-' + sec);
+        if (el) {
+          el.classList.add('hidden');
+        }
+        
+        const btn = document.getElementById('btn-cfg-' + sec);
+        if (btn) {
+          // Reset button style to normal inactive style
+          btn.className = "w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white";
+        }
+      });
+
+      // Show active section
+      const activeEl = document.getElementById('cfg-section-' + sectionId);
+      if (activeEl) {
+        activeEl.classList.remove('hidden');
+      }
+
+      // Highlight active button
+      const activeBtn = document.getElementById('btn-cfg-' + sectionId);
+      if (activeBtn) {
+        activeBtn.className = "w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-emerald-500/10 text-emerald-400 border-emerald-500/30";
+      }
+
+      // Hide or show main form submit row based on whether active section is inside the main form
+      const mainFormSections = ['identidade', 'cores', 'banner', 'textos', 'contato', 'financeiro', 'popups', 'seguranca', 'pagamento'];
+      const submitRow = document.getElementById('cfg-submit-row');
+      if (submitRow) {
+        if (mainFormSections.includes(sectionId)) {
+          submitRow.classList.remove('hidden');
+        } else {
+          submitRow.classList.add('hidden');
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check admin auth state
+      const isAuth = localStorage.getItem('vagas_admin_logged_in') === 'true';
+      if (isAuth) {
+        showDashboard();
+      } else {
+        showLoginForm();
+      }
+
+      // Handle login submit
+      const loginForm = document.getElementById('admin-login-form');
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const user = document.getElementById('login-username').value.trim();
+        const pass = document.getElementById('login-password').value.trim();
+        const errorMsg = document.getElementById('login-error-msg');
+        
+        const config = getSystemConfig();
+        const correctUser = config.adminUsername || 'admin';
+        const correctPIN = config.adminPassword || 'admin';
+
+        if (user === correctUser && pass === correctPIN) {
+          localStorage.setItem('vagas_admin_logged_in', 'true');
+          errorMsg.classList.add('hidden');
+          showDashboard();
+          showToast('Painel administrativo acessado!', 'success');
+        } else {
+          errorMsg.innerText = 'Credenciais de segurança incorretas. Verifique seu login e PIN.';
+          errorMsg.classList.remove('hidden');
+        }
+      });
+
+      // Handle CRUD job submit
+      document.getElementById('job-crud-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        saveJobFromForm();
+      });
+
+      // Handle CRUD blog submit
+      document.getElementById('blog-crud-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        saveBlogPostFromForm();
+      });
+
+      // Handle Stats multipliers submit
+      document.getElementById('stats-multiplier-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        saveCustomStats();
+      });
+
+      // Handle Full configurations form submit
+      document.getElementById('system-config-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        saveSystemConfigParameters();
+      });
+    });
+
+    // --- GATE TOGGLERS ---
+    function showLoginForm() {
+      document.getElementById('admin-login-panel').classList.remove('hidden');
+      document.getElementById('admin-dashboard-panel').classList.add('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showDashboard() {
+      document.getElementById('admin-login-panel').classList.add('hidden');
+      document.getElementById('admin-dashboard-panel').classList.remove('hidden');
+      setActiveTab(currentTab);
+    }
+
+    function handleAdminLogout() {
+      localStorage.removeItem('vagas_admin_logged_in');
+      showLoginForm();
+      showToast('Sessão administrativa encerrada com segurança.', 'info');
+    }
+
+    // --- NAV TABS ---
+    function setActiveTab(tabId) {
+      currentTab = tabId;
+
+      // Reset forms state
+      document.getElementById('view-vagas-form').classList.add('hidden');
+      document.getElementById('view-blog-form').classList.add('hidden');
+
+      // Hide all tabs
+      document.getElementById('view-vagas').classList.add('hidden');
+      document.getElementById('view-blog').classList.add('hidden');
+      document.getElementById('view-candidaturas').classList.add('hidden');
+      document.getElementById('view-config').classList.add('hidden');
+
+      // Un-highlight buttons
+      const tabs = ['vagas', 'blog', 'candidaturas', 'config'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        btn.className = "flex items-center space-x-2 px-4 py-1.5 rounded text-xs font-bold transition-colors shrink-0 cursor-pointer border bg-[#121212] text-slate-400 border-slate-800 hover:bg-[#1c1c1c] hover:text-white";
+      });
+
+      // Show requested tab & highlight button
+      document.getElementById('view-' + tabId).classList.remove('hidden');
+      const activeBtn = document.getElementById('tab-' + tabId);
+      activeBtn.className = "flex items-center space-x-2 px-4 py-1.5 rounded text-xs font-bold transition-colors shrink-0 cursor-pointer border bg-emerald-600 text-white border-emerald-500 shadow-sm";
+
+      // Hydrate views
+      if (tabId === 'vagas') loadJobsTable();
+      if (tabId === 'blog') loadBlogTable();
+      if (tabId === 'candidaturas') loadApplicationsTable();
+      if (tabId === 'config') loadConfigView();
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    // --- TAB 1: JOB CRUD CONTROL & BENTO DASHBOARD ---
+    function loadAdminDashboardStats() {
+      const jobs = getJobs();
+      const apps = getApplications();
+      
+      const totalJobs = jobs.length;
+      const totalApps = apps.length;
+      const activeJobs = jobs.filter(j => !j.isArchived && j.status !== 'encerrada').length;
+      const closedJobs = jobs.filter(j => j.status === 'encerrada').length;
+
+      // Update basic cards
+      const elTotal = document.getElementById('stats-total-vagas');
+      if (elTotal) elTotal.innerText = totalJobs;
+      const elApps = document.getElementById('stats-total-apps');
+      if (elApps) elApps.innerText = totalApps;
+      const elActive = document.getElementById('stats-vagas-ativas');
+      if (elActive) elActive.innerText = activeJobs;
+      const elClosed = document.getElementById('stats-vagas-encerradas');
+      if (elClosed) elClosed.innerText = closedJobs;
+
+      // Top 3 Visualizadas
+      const topViewed = [...jobs].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 3);
+      const viewedContainer = document.getElementById('stats-most-viewed');
+      if (viewedContainer) {
+        if (topViewed.length > 0) {
+          viewedContainer.innerHTML = topViewed.map(j => `
+            <li class="py-2 flex justify-between items-center">
+              <div class="truncate pr-2">
+                <span class="font-bold text-slate-300 block truncate text-[11px]">${j.title}</span>
+                <span class="text-[9px] text-slate-550">${j.company}</span>
+              </div>
+              <span class="font-mono text-emerald-450 font-bold whitespace-nowrap text-[11px]">${j.views || 0} views</span>
+            </li>
+          `).join('');
+        } else {
+          viewedContainer.innerHTML = '<li class="py-2 text-slate-650 text-[11px]">Nenhuma vaga visualizada ainda.</li>';
+        }
+      }
+
+      // Top 3 Mais Candidatadas
+      const getAppsCount = (id) => apps.filter(a => a.jobId === id).length;
+      const topApplied = [...jobs].sort((a, b) => getAppsCount(b.id) - getAppsCount(a.id)).slice(0, 3);
+      const appliedContainer = document.getElementById('stats-most-applied');
+      if (appliedContainer) {
+        if (topApplied.length > 0) {
+          appliedContainer.innerHTML = topApplied.map(j => `
+            <li class="py-2 flex justify-between items-center">
+              <div class="truncate pr-2">
+                <span class="font-bold text-slate-300 block truncate text-[11px]">${j.title}</span>
+                <span class="text-[9px] text-slate-550">${j.company}</span>
+              </div>
+              <span class="font-mono text-blue-400 font-bold whitespace-nowrap text-[11px]">${getAppsCount(j.id)} inscritos</span>
+            </li>
+          `).join('');
+        } else {
+          appliedContainer.innerHTML = '<li class="py-2 text-slate-650 text-[11px]">Nenhuma inscrição registrada ainda.</li>';
+        }
+      }
+    }
+
+    function toggleJobFeature(jobId) {
+      const jobs = getJobs();
+      const index = jobs.findIndex(j => j.id === jobId);
+      if (index !== -1) {
+        jobs[index].isFeatured = !jobs[index].isFeatured;
+        saveJobs(jobs);
+        showToast(jobs[index].isFeatured ? 'Vaga destacada com sucesso!' : 'Destaque removido da vaga.', 'info');
+        loadJobsTable();
+      }
+    }
+
+    function toggleJobPin(jobId) {
+      const jobs = getJobs();
+      const index = jobs.findIndex(j => j.id === jobId);
+      if (index !== -1) {
+        jobs[index].isPinned = !jobs[index].isPinned;
+        saveJobs(jobs);
+        showToast(jobs[index].isPinned ? 'Vaga fixada no topo com sucesso!' : 'Vaga desafixada do topo.', 'info');
+        loadJobsTable();
+      }
+    }
+
+    function toggleJobArchive(jobId) {
+      const jobs = getJobs();
+      const index = jobs.findIndex(j => j.id === jobId);
+      if (index !== -1) {
+        jobs[index].isArchived = !jobs[index].isArchived;
+        saveJobs(jobs);
+        showToast(jobs[index].isArchived ? 'Vaga arquivada com sucesso!' : 'Vaga desarquivada com sucesso!', 'info');
+        loadJobsTable();
+      }
+    }
+
+    function toggleJobExpire(jobId) {
+      const jobs = getJobs();
+      const index = jobs.findIndex(j => j.id === jobId);
+      if (index !== -1) {
+        const isCurrentlyClosed = jobs[index].status === 'encerrada';
+        jobs[index].status = isCurrentlyClosed ? 'ativa' : 'encerrada';
+        saveJobs(jobs);
+        showToast(isCurrentlyClosed ? 'Inscrições para a vaga foram reativadas!' : 'Inscrições encerradas com sucesso!', 'info');
+        loadJobsTable();
+      }
+    }
+
+    function duplicateJob(jobId) {
+      const jobs = getJobs();
+      const job = jobs.find(j => j.id === jobId);
+      if (job) {
+        const clonedJob = {
+          ...job,
+          id: 'job-' + Date.now(),
+          title: job.title + ' (Cópia)',
+          createdAt: new Date().toISOString().split('T')[0],
+          views: 0
+        };
+        jobs.push(clonedJob);
+        saveJobs(jobs);
+        
+        // Update stats
+        const stats = getStats();
+        stats.totalJobs += 1;
+        saveStats(stats);
+
+        showToast('Vaga duplicada com sucesso!', 'success');
+        loadJobsTable();
+      }
+    }
+
+    function loadJobsTable() {
+      // Load and calculate stats first
+      loadAdminDashboardStats();
+
+      const jobs = getJobs();
+      
+      // Get search terms and filters
+      const searchInput = document.getElementById('admin-jobs-search');
+      const searchQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      
+      const filterSelect = document.getElementById('admin-jobs-filter-status');
+      const filterStatus = filterSelect ? filterSelect.value : 'all';
+
+      const sortSelect = document.getElementById('admin-jobs-sort');
+      const sortBy = sortSelect ? sortSelect.value : 'recent';
+
+      // 1. Filter jobs based on search query
+      let processedJobs = jobs.filter(job => {
+        const matchesSearch = searchQuery === '' || (
+          job.title.toLowerCase().includes(searchQuery) ||
+          job.company.toLowerCase().includes(searchQuery) ||
+          (job.city && job.city.toLowerCase().includes(searchQuery)) ||
+          (job.state && job.state.toLowerCase().includes(searchQuery))
+        );
+
+        let matchesStatus = true;
+        if (filterStatus === 'active') {
+          matchesStatus = !job.isArchived && job.status !== 'encerrada';
+        } else if (filterStatus === 'expired') {
+          matchesStatus = job.status === 'encerrada';
+        } else if (filterStatus === 'archived') {
+          matchesStatus = job.isArchived === true;
+        } else if (filterStatus === 'featured') {
+          matchesStatus = job.isFeatured === true;
+        } else if (filterStatus === 'pinned') {
+          matchesStatus = job.isPinned === true;
+        }
+
+        return matchesSearch && matchesStatus;
+      });
+
+      // 2. Sort jobs
+      const apps = getApplications();
+      const getAppsCount = (id) => apps.filter(a => a.jobId === id).length;
+
+      if (sortBy === 'recent') {
+        processedJobs.sort((a, b) => b.id.localeCompare(a.id));
+      } else if (sortBy === 'views') {
+        processedJobs.sort((a, b) => (b.views || 0) - (a.views || 0));
+      } else if (sortBy === 'applications') {
+        processedJobs.sort((a, b) => getAppsCount(b.id) - getAppsCount(a.id));
+      } else if (sortBy === 'featured') {
+        processedJobs.sort((a, b) => (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0));
+      }
+
+      // Update count
+      document.getElementById('count-vagas').innerText = processedJobs.length;
+
+      const body = document.getElementById('vagas-table-body');
+      if (processedJobs.length > 0) {
+        body.innerHTML = processedJobs.map(job => `
+          <tr class="hover:bg-[#1a1a1a]/55 border-b border-slate-900 ${job.isArchived ? 'opacity-50' : ''}">
+            <td class="p-4">
+              <span class="font-bold text-white text-xs sm:text-sm block font-display">${job.title}</span>
+              <span class="text-[10px] text-slate-500 font-semibold flex items-center space-x-1">
+                <span>${job.company}</span>
+                ${job.isArchived ? '<span class="text-red-400 bg-red-500/10 border border-red-500/20 px-1 rounded text-[8px] uppercase font-bold">Arquivada</span>' : ''}
+                ${job.status === 'encerrada' ? '<span class="text-amber-400 bg-amber-500/10 border border-amber-500/20 px-1 rounded text-[8px] uppercase font-bold">Encerrada</span>' : ''}
+              </span>
+            </td>
+            <td class="p-4">
+              <span class="text-slate-300 font-semibold">${job.city} - ${job.state}</span>
+            </td>
+            <td class="p-4">
+              <span class="block text-emerald-400 font-bold font-mono">${job.salary}</span>
+              <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-450 bg-emerald-500/10 border border-emerald-500/15 px-1.5 py-0.5 rounded">
+                ${job.contractType}
+              </span>
+            </td>
+            <td class="p-4 font-mono font-bold text-slate-200">
+              <span class="block">${getAppsCount(job.id)} candidatos</span>
+              <span class="text-[10px] text-slate-500 font-semibold">${job.vacanciesCount || 1} ${job.vacanciesCount > 1 ? 'vagas' : 'vaga'}</span>
+            </td>
+            <td class="p-4 text-xs font-semibold space-y-1">
+              <div class="flex flex-col space-y-1">
+                <button onclick="toggleJobFeature('${job.id}')" class="flex items-center space-x-1 text-left px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-[10px] ${job.isFeatured ? 'text-yellow-400 border border-yellow-500/20' : 'text-slate-500 border border-slate-800'} cursor-pointer bg-transparent" title="Alternar Destaque">
+                  <i data-lucide="star" class="w-3 h-3 ${job.isFeatured ? 'fill-yellow-400' : ''}"></i>
+                  <span>Destaque</span>
+                </button>
+                <button onclick="toggleJobPin('${job.id}')" class="flex items-center space-x-1 text-left px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-[10px] ${job.isPinned ? 'text-blue-400 border border-blue-500/20' : 'text-slate-500 border border-slate-800'} cursor-pointer bg-transparent" title="Alternar Fixar no Topo">
+                  <i data-lucide="pin" class="w-3 h-3 ${job.isPinned ? 'fill-blue-400' : ''}"></i>
+                  <span>Fixar Topo</span>
+                </button>
+              </div>
+            </td>
+            <td class="p-4 text-right">
+              <div class="flex items-center justify-end space-x-1">
+                <button
+                  onclick="toggleJobExpire('${job.id}')"
+                  class="p-1.5 bg-[#1e1e1e] border border-slate-800 text-slate-400 rounded hover:text-amber-400 hover:border-amber-500 transition-colors cursor-pointer bg-transparent"
+                  title="${job.status === 'encerrada' ? 'Reativar Inscrições' : 'Encerrar Inscrições'}"
+                >
+                  <i data-lucide="${job.status === 'encerrada' ? 'play-circle' : 'ban'}" class="w-3.5 h-3.5"></i>
+                </button>
+                <button
+                  onclick="toggleJobArchive('${job.id}')"
+                  class="p-1.5 bg-[#1e1e1e] border border-slate-800 text-slate-400 rounded hover:text-blue-400 hover:border-blue-500 transition-colors cursor-pointer bg-transparent"
+                  title="${job.isArchived ? 'Desarquivar Vaga' : 'Arquivar Vaga'}"
+                >
+                  <i data-lucide="${job.isArchived ? 'archive-restore' : 'archive'}" class="w-3.5 h-3.5"></i>
+                </button>
+                <button
+                  onclick="duplicateJob('${job.id}')"
+                  class="p-1.5 bg-[#1e1e1e] border border-slate-800 text-slate-400 rounded hover:text-purple-400 hover:border-purple-500 transition-colors cursor-pointer bg-transparent"
+                  title="Duplicar Vaga"
+                >
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+                <button
+                  onclick="openJobForm('${job.id}')"
+                  class="p-1.5 bg-[#1e1e1e] border border-slate-800 text-slate-400 rounded hover:text-emerald-400 hover:border-emerald-500 cursor-pointer bg-transparent"
+                  title="Editar Vaga"
+                >
+                  <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                </button>
+                <button
+                  onclick="deleteJob('${job.id}')"
+                  class="p-1.5 bg-[#1e1e1e] border border-slate-800 text-slate-400 rounded hover:text-red-400 hover:border-red-500/30 cursor-pointer bg-transparent"
+                  title="Excluir Vaga"
+                >
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      } else {
+        body.innerHTML = `
+          <tr>
+            <td colspan="6" class="p-8 text-center text-slate-500 font-medium">Nenhuma vaga atende aos filtros aplicados.</td>
+          </tr>
+        `;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getJobApplicationsCount(jobId) {
+      return getApplications().filter(a => a.jobId === jobId).length;
+    }
+
+    function openJobForm(jobId = null) {
+      document.getElementById('view-vagas').classList.add('hidden');
+      document.getElementById('view-vagas-form').classList.remove('hidden');
+
+      if (jobId) {
+        document.getElementById('job-form-title').innerText = 'Editar Detalhes da Vaga';
+        const job = getJobs().find(j => j.id === jobId);
+        if (job) {
+          document.getElementById('job-id-field').value = job.id;
+          document.getElementById('job-title-field').value = job.title;
+          document.getElementById('job-company-field').value = job.company;
+          document.getElementById('job-city-field').value = job.city;
+          document.getElementById('job-state-field').value = job.state;
+          document.getElementById('job-salary-field').value = job.salary;
+          document.getElementById('job-type-field').value = job.contractType;
+          document.getElementById('job-fee-field').value = job.applicationFee;
+          document.getElementById('job-enddate-field').value = job.endDate;
+          document.getElementById('job-hours-field').value = job.workHours || 'Segunda a Sexta, das 8h às 17h';
+          document.getElementById('job-desc-field').value = job.description;
+          document.getElementById('job-vacancies-field').value = job.vacanciesCount || 1;
+          
+          document.getElementById('job-image-field').value = job.image || '';
+          if (job.image) {
+            document.getElementById('job-image-preview').src = job.image;
+            document.getElementById('job-image-preview').classList.remove('hidden');
+            document.getElementById('job-image-placeholder').classList.add('hidden');
+          } else {
+            document.getElementById('job-image-preview').classList.add('hidden');
+            document.getElementById('job-image-placeholder').classList.remove('hidden');
+          }
+
+          document.getElementById('job-featured-field').checked = job.isFeatured === true;
+          document.getElementById('job-pinned-field').checked = job.isPinned === true;
+          document.getElementById('job-reqs-field').value = job.requirements ? job.requirements.join('\n') : '';
+          document.getElementById('job-bens-field').value = job.benefits ? job.benefits.join('\n') : '';
+        }
+      } else {
+        document.getElementById('job-form-title').innerText = 'Criar Nova Vaga de Emprego';
+        const config = getSystemConfig();
+        
+        document.getElementById('job-id-field').value = '';
+        document.getElementById('job-title-field').value = '';
+        document.getElementById('job-company-field').value = '';
+        document.getElementById('job-city-field').value = '';
+        document.getElementById('job-state-field').value = '';
+        document.getElementById('job-salary-field').value = '';
+        document.getElementById('job-type-field').value = 'CLT';
+        document.getElementById('job-fee-field').value = config.globalFee || 14.90;
+        document.getElementById('job-enddate-field').value = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+        document.getElementById('job-hours-field').value = 'Segunda a Sexta, das 8h às 17h';
+        document.getElementById('job-vacancies-field').value = 1;
+        
+        const defaultImg = 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=600';
+        document.getElementById('job-image-field').value = defaultImg;
+        document.getElementById('job-image-preview').src = defaultImg;
+        document.getElementById('job-image-preview').classList.remove('hidden');
+        document.getElementById('job-image-placeholder').classList.add('hidden');
+
+        document.getElementById('job-featured-field').checked = false;
+        document.getElementById('job-pinned-field').checked = false;
+        document.getElementById('job-desc-field').value = '';
+        document.getElementById('job-reqs-field').value = '';
+        document.getElementById('job-bens-field').value = '';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function cancelJobForm() {
+      document.getElementById('view-vagas-form').classList.add('hidden');
+      document.getElementById('view-vagas').classList.remove('hidden');
+      loadJobsTable();
+    }
+
+    function saveJobFromForm() {
+      const id = document.getElementById('job-id-field').value;
+      const title = document.getElementById('job-title-field').value.trim();
+      const company = document.getElementById('job-company-field').value.trim();
+      const city = document.getElementById('job-city-field').value.trim();
+      const state = document.getElementById('job-state-field').value.trim().toUpperCase();
+      const salary = document.getElementById('job-salary-field').value.trim();
+      const contractType = document.getElementById('job-type-field').value;
+      const fee = parseFloat(document.getElementById('job-fee-field').value) || 10;
+      const endDate = document.getElementById('job-enddate-field').value;
+      const workHours = document.getElementById('job-hours-field').value.trim();
+      const vacanciesCount = parseInt(document.getElementById('job-vacancies-field').value) || 1;
+      const image = document.getElementById('job-image-field').value.trim();
+      const isFeatured = document.getElementById('job-featured-field').checked;
+      const isPinned = document.getElementById('job-pinned-field').checked;
+      const desc = document.getElementById('job-desc-field').value.trim();
+      const reqsText = document.getElementById('job-reqs-field').value;
+      const bensText = document.getElementById('job-bens-field').value;
+
+      const requirements = reqsText.split('\n').map(r => r.trim()).filter(r => r !== '');
+      const benefits = bensText.split('\n').map(b => b.trim()).filter(b => b !== '');
+
+      const jobs = getJobs();
+
+      if (id) {
+        // Edit existing
+        const index = jobs.findIndex(j => j.id === id);
+        if (index !== -1) {
+          jobs[index] = {
+            ...jobs[index],
+            title,
+            company,
+            city,
+            state,
+            salary,
+            contractType,
+            applicationFee: fee,
+            endDate,
+            workHours,
+            vacanciesCount,
+            image,
+            isFeatured,
+            isPinned,
+            description: desc,
+            requirements,
+            benefits
+          };
+          saveJobs(jobs);
+          showToast('Vaga atualizada com sucesso!', 'success');
+        }
+      } else {
+        // Add new
+        const newJob = {
+          id: 'job-' + Date.now(),
+          title,
+          company,
+          city,
+          state,
+          salary,
+          contractType,
+          applicationFee: fee,
+          endDate,
+          workHours,
+          vacanciesCount,
+          image,
+          isFeatured,
+          isPinned,
+          description: desc,
+          requirements,
+          benefits,
+          views: 0,
+          createdAt: new Date().toISOString().split('T')[0]
+        };
+        jobs.unshift(newJob);
+        saveJobs(jobs);
+
+        // Update stats
+        const stats = getStats();
+        stats.totalJobs += 1;
+        saveStats(stats);
+
+        showToast('Vaga adicionada com sucesso!', 'success');
+      }
+
+      cancelJobForm();
+    }
+
+    function deleteJob(id) {
+      if (confirm('Tem certeza de que deseja excluir esta vaga?')) {
+        const jobs = getJobs().filter(j => j.id !== id);
+        saveJobs(jobs);
+
+        const stats = getStats();
+        stats.totalJobs = Math.max(0, stats.totalJobs - 1);
+        saveStats(stats);
+
+        loadJobsTable();
+        showToast('Vaga removida com sucesso.', 'info');
+      }
+    }
+
+    // --- TAB 2: BLOG CRUD CONTROL ---
+    function loadBlogTable() {
+      const posts = getPosts();
+      document.getElementById('count-blog').innerText = posts.length;
+
+      const body = document.getElementById('blog-table-body');
+      if (posts.length > 0) {
+        body.innerHTML = posts.map(post => `
+          <tr class="hover:bg-[#1a1a1a]/55">
+            <td class="p-4 flex items-center space-x-3">
+              <img
+                src="${post.image}"
+                alt="${post.title}"
+                class="w-10 h-10 rounded object-cover shrink-0 opacity-80"
+              />
+              <span class="font-bold text-white text-xs sm:text-sm line-clamp-1">${post.title}</span>
+            </td>
+            <td class="p-4">
+              <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/15 px-2 py-0.5 rounded uppercase tracking-wider">
+                ${post.category}
+              </span>
+            </td>
+            <td class="p-4 text-slate-400 font-semibold">
+              <span>${new Date(post.date).toLocaleDateString('pt-BR')}</span>
+            </td>
+            <td class="p-4 text-right">
+              <div class="flex items-center justify-end space-x-1">
+                <button
+                  onclick="openBlogForm('${post.id}')"
+                  class="p-1.5 bg-[#1e1e1e] border border-slate-800 text-slate-400 rounded hover:text-emerald-400 hover:border-emerald-500 cursor-pointer bg-transparent"
+                  title="Editar Post"
+                >
+                  <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                </button>
+                <button
+                  onclick="deleteBlogPost('${post.id}')"
+                  class="p-1.5 bg-[#1e1e1e] border border-slate-800 text-slate-400 rounded hover:text-red-400 hover:border-red-500/30 cursor-pointer bg-transparent"
+                  title="Excluir Post"
+                >
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      } else {
+        body.innerHTML = `
+          <tr>
+            <td colspan="4" class="p-8 text-center text-slate-500 font-medium">Nenhum post no blog divulgado no momento.</td>
+          </tr>
+        `;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openBlogForm(postId = null) {
+      document.getElementById('view-blog').classList.add('hidden');
+      document.getElementById('view-blog-form').classList.remove('hidden');
+
+      if (postId) {
+        document.getElementById('blog-form-title').innerText = 'Editar Detalhes do Artigo';
+        const post = getPosts().find(p => p.id === postId);
+        if (post) {
+          document.getElementById('blog-id-field').value = post.id;
+          document.getElementById('blog-title-field').value = post.title;
+          
+          document.getElementById('blog-image-field').value = post.image || '';
+          if (post.image) {
+            document.getElementById('blog-image-preview').src = post.image;
+            document.getElementById('blog-image-preview').classList.remove('hidden');
+            const placeholder = document.getElementById('job-blog-placeholder');
+            if (placeholder) placeholder.classList.add('hidden');
+          } else {
+            document.getElementById('blog-image-preview').classList.add('hidden');
+            const placeholder = document.getElementById('job-blog-placeholder');
+            if (placeholder) placeholder.classList.remove('hidden');
+          }
+
+          document.getElementById('blog-category-field').value = post.category;
+          document.getElementById('blog-date-field').value = post.date;
+          document.getElementById('blog-content-field').value = post.content;
+        }
+      } else {
+        document.getElementById('blog-form-title').innerText = 'Nova Publicação de Conteúdo';
+        document.getElementById('blog-id-field').value = '';
+        document.getElementById('blog-title-field').value = '';
+        
+        const defaultImg = 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&q=80&w=800';
+        document.getElementById('blog-image-field').value = defaultImg;
+        document.getElementById('blog-image-preview').src = defaultImg;
+        document.getElementById('blog-image-preview').classList.remove('hidden');
+        const placeholder = document.getElementById('job-blog-placeholder');
+        if (placeholder) placeholder.classList.add('hidden');
+
+        document.getElementById('blog-category-field').value = 'Notícias';
+        document.getElementById('blog-date-field').value = new Date().toISOString().split('T')[0];
+        document.getElementById('blog-content-field').value = '';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function cancelBlogForm() {
+      document.getElementById('view-blog-form').classList.add('hidden');
+      document.getElementById('view-blog').classList.remove('hidden');
+      loadBlogTable();
+    }
+
+    function saveBlogPostFromForm() {
+      const id = document.getElementById('blog-id-field').value;
+      const title = document.getElementById('blog-title-field').value.trim();
+      const image = document.getElementById('blog-image-field').value.trim();
+      const category = document.getElementById('blog-category-field').value;
+      const date = document.getElementById('blog-date-field').value;
+      const content = document.getElementById('blog-content-field').value.trim();
+
+      const posts = getPosts();
+
+      if (id) {
+        // Edit
+        const index = posts.findIndex(p => p.id === id);
+        if (index !== -1) {
+          posts[index] = {
+            ...posts[index],
+            title,
+            image,
+            category,
+            date,
+            content
+          };
+          savePosts(posts);
+          showToast('Publicação atualizada com sucesso!', 'success');
+        }
+      } else {
+        // Create
+        const newPost = {
+          id: 'post-' + Date.now(),
+          title,
+          image,
+          category,
+          date,
+          content
+        };
+        posts.unshift(newPost);
+        savePosts(posts);
+        showToast('Publicação criada com sucesso!', 'success');
+      }
+
+      cancelBlogForm();
+    }
+
+    function deleteBlogPost(id) {
+      if (confirm('Tem certeza de que deseja excluir este artigo?')) {
+        const posts = getPosts().filter(p => p.id !== id);
+        savePosts(posts);
+        loadBlogTable();
+        showToast('Artigo removido com sucesso.', 'info');
+      }
+    }
+
+    // --- TAB 3: CANDIDATURAS PIPELINE ---
+    function loadApplicationsTable() {
+      const apps = getApplications();
+      document.getElementById('count-apps').innerText = apps.length;
+
+      const body = document.getElementById('apps-table-body');
+      if (apps.length > 0) {
+        body.innerHTML = apps.map(app => `
+          <tr class="hover:bg-[#1a1a1a]/55">
+            <td class="p-4">
+              <span class="font-bold text-white text-xs sm:text-sm block">${app.candidateName}</span>
+              <span class="text-[10px] text-slate-500 font-semibold">${app.candidateEmail}</span>
+            </td>
+            <td class="p-4">
+              <span class="font-bold text-slate-200 block max-w-xs truncate font-display">${app.jobTitle}</span>
+              <span class="text-[10px] text-slate-500 font-semibold">${app.jobCompany}</span>
+            </td>
+            <td class="p-4">
+              <span class="block text-slate-200">${app.candidateCity} - ${app.candidateState}</span>
+              <span class="text-[10px] text-slate-500 font-mono font-semibold">${app.candidatePhone}</span>
+            </td>
+            <td class="p-4">
+              <span class="block font-mono text-[10px] text-slate-500 font-semibold">${app.candidateCpf}</span>
+              <button
+                onclick="simulateCVDownload('${app.cvFileName}')"
+                class="text-[10px] text-emerald-450 hover:text-emerald-300 font-semibold underline block max-w-[120px] truncate text-left bg-transparent border-0 cursor-pointer"
+                title="${app.cvFileName}"
+              >
+                📄 ${app.cvFileName}
+              </button>
+            </td>
+            <td class="p-4">
+              <button
+                onclick="toggleAppStatus('${app.id}')"
+                class="px-2.5 py-1 text-[10px] font-bold rounded uppercase tracking-wider cursor-pointer border bg-transparent ${
+                  app.status === 'INSCRIÇÃO CONFIRMADA' || app.status === 'Pago' || app.status === 'Aprovado'
+                    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20'
+                    : 'bg-amber-500/10 text-amber-400 border-amber-500/20 hover:bg-amber-500/20'
+                }"
+              >
+                ${app.status === 'INSCRIÇÃO CONFIRMADA' || app.status === 'Pago' || app.status === 'Aprovado' ? 'Inscrição Confirmada' : 'Pendente'}
+              </button>
+            </td>
+            <td class="p-4 text-right">
+              <button
+                onclick="deleteApplication('${app.id}')"
+                class="p-1.5 bg-[#1e1e1e] border border-slate-800 text-slate-400 rounded hover:text-red-400 hover:border-red-500/30 cursor-pointer bg-transparent"
+                title="Remover Candidatura"
+              >
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      } else {
+        body.innerHTML = `
+          <tr>
+            <td colspan="6" class="p-12 text-center text-slate-500 text-xs font-semibold">Nenhuma candidatura registrada no momento.</td>
+          </tr>
+        `;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function simulateCVDownload(filename) {
+      showToast('Download do currículo fictício concluído: ' + filename, 'success');
+    }
+
+    function toggleAppStatus(id) {
+      const apps = getApplications();
+      const index = apps.findIndex(a => a.id === id);
+      if (index !== -1) {
+        const currentStatus = apps[index].status;
+        if (currentStatus === 'INSCRIÇÃO CONFIRMADA' || currentStatus === 'Pago' || currentStatus === 'Aprovado') {
+          apps[index].status = 'PENDENTE';
+        } else {
+          apps[index].status = 'INSCRIÇÃO CONFIRMADA';
+        }
+        saveApplications(apps);
+        loadApplicationsTable();
+        showToast('Status da candidatura atualizado com sucesso!', 'success');
+      }
+    }
+
+    function deleteApplication(id) {
+      if (confirm('Tem certeza de que deseja excluir esta candidatura?')) {
+        const apps = getApplications().filter(a => a.id !== id);
+        saveApplications(apps);
+
+        const stats = getStats();
+        stats.totalCandidates = Math.max(0, stats.totalCandidates - 1);
+        saveStats(stats);
+
+        loadApplicationsTable();
+        showToast('Candidatura removida com sucesso.', 'info');
+      }
+    }
+
+    // --- TAB 4: SYSTEM CONFIGS AND MULTIPLIERS ---
+    function handleImageFileSelect(inputElement, targetInputId, previewImgId, placeholderId, sizeLimit) {
+      const file = inputElement.files[0];
+      if (!file) return;
+
+      if (file.size > sizeLimit) {
+        showToast(`O arquivo é muito grande! Limite de ${Math.round(sizeLimit / 1024)} KB excedido.`, 'error');
+        inputElement.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const base64Data = e.target.result;
+        document.getElementById(targetInputId).value = base64Data;
+        
+        const img = document.getElementById(previewImgId);
+        if (img) {
+          img.src = base64Data;
+          img.classList.remove('hidden');
+        }
+        
+        const placeholder = document.getElementById(placeholderId);
+        if (placeholder) placeholder.classList.add('hidden');
+        
+        showToast('Imagem carregada e pronta para salvar!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadConfigView() {
+      // 1. Load Stats
+      const stats = getStats();
+      document.getElementById('stat-vagas').value = stats.totalJobs;
+      document.getElementById('stat-empresas').value = stats.totalCompanies;
+      document.getElementById('stat-candidatos').value = stats.totalCandidates;
+
+      // 2. Load General Configurations
+      const config = getSystemConfig();
+      document.getElementById('cfg-portal-name').value = config.portalName || '';
+      document.getElementById('cfg-portal-slogan').value = config.portalSlogan || '';
+      document.getElementById('cfg-portal-description').value = config.portalDescription || '';
+      document.getElementById('cfg-logo-icon').value = config.logoIcon || 'briefcase';
+      document.getElementById('cfg-logo-text').value = config.logoText || '';
+      
+      // Load Logo Image & Preview
+      document.getElementById('cfg-logo-img').value = config.logoImg || '';
+      document.getElementById('cfg-logo-size').value = config.logoSize || 100;
+      document.getElementById('logo-size-display').innerText = (config.logoSize || 100) + '%';
+      
+      if (config.logoImg) {
+        document.getElementById('cfg-logo-img-preview').src = config.logoImg;
+        document.getElementById('cfg-logo-img-preview').classList.remove('hidden');
+        document.getElementById('cfg-logo-img-placeholder').classList.add('hidden');
+      } else {
+        document.getElementById('cfg-logo-img-preview').classList.add('hidden');
+        document.getElementById('cfg-logo-img-placeholder').classList.remove('hidden');
+      }
+
+      // Load Favicon Image & Preview
+      document.getElementById('cfg-favicon-img').value = config.faviconImg || '';
+      if (config.faviconImg) {
+        document.getElementById('cfg-favicon-img-preview').src = config.faviconImg;
+        document.getElementById('cfg-favicon-img-preview').classList.remove('hidden');
+        document.getElementById('cfg-favicon-img-placeholder').classList.add('hidden');
+      } else {
+        document.getElementById('cfg-favicon-img-preview').classList.add('hidden');
+        document.getElementById('cfg-favicon-img-placeholder').classList.remove('hidden');
+      }
+
+      document.getElementById('cfg-banner-title').value = config.bannerTitle || '';
+      document.getElementById('cfg-banner-subtitle').value = config.bannerSubtitle || '';
+      
+      // Load Banner BG Image & Preview
+      document.getElementById('cfg-banner-bg').value = config.bannerBg || '';
+      if (config.bannerBg) {
+        document.getElementById('cfg-banner-bg-preview').src = config.bannerBg;
+        document.getElementById('cfg-banner-bg-preview').classList.remove('hidden');
+        document.getElementById('cfg-banner-bg-placeholder').classList.add('hidden');
+      } else {
+        document.getElementById('cfg-banner-bg-preview').classList.add('hidden');
+        document.getElementById('cfg-banner-bg-placeholder').classList.remove('hidden');
+      }
+
+      // Load Colors & Pickers
+      document.getElementById('cfg-primary-color').value = config.primaryColor || '#059669';
+      document.getElementById('cfg-primary-picker').value = config.primaryColor || '#059669';
+      document.getElementById('cfg-accent-color').value = config.accentColor || '#10b981';
+      document.getElementById('cfg-accent-picker').value = config.accentColor || '#10b981';
+      
+      document.getElementById('cfg-btn-color').value = config.btnColor || '#059669';
+      document.getElementById('cfg-btn-picker').value = config.btnColor || '#059669';
+      document.getElementById('cfg-title-color').value = config.titleColor || '#ffffff';
+      document.getElementById('cfg-title-picker').value = config.titleColor || '#ffffff';
+      document.getElementById('cfg-link-color').value = config.linkColor || '#10b981';
+      document.getElementById('cfg-link-picker').value = config.linkColor || '#10b981';
+      document.getElementById('cfg-footer-bg-color').value = config.footerBgColor || '#0c0c0c';
+      document.getElementById('cfg-footer-bg-picker').value = config.footerBgColor || '#0c0c0c';
+
+      // Welcome Texts
+      document.getElementById('cfg-welcome-message').value = config.welcomeMessage || '';
+      document.getElementById('cfg-homepage-text').value = config.homepageText || '';
+
+      // Load Pix QR & Preview
+      const pixKeyInput = document.getElementById('cfg-pix-key');
+      if (pixKeyInput) {
+        pixKeyInput.value = config.pixKey || '';
+        document.getElementById('cfg-global-fee').value = config.globalFee || 14.90;
+        document.getElementById('cfg-pix-qr-img').value = config.pixQrCodeImg || '';
+        if (config.pixQrCodeImg) {
+          document.getElementById('cfg-pix-qr-img-preview').src = config.pixQrCodeImg;
+          document.getElementById('cfg-pix-qr-img-preview').classList.remove('hidden');
+          document.getElementById('cfg-pix-qr-img-placeholder').classList.add('hidden');
+        } else {
+          document.getElementById('cfg-pix-qr-img-preview').classList.add('hidden');
+          document.getElementById('cfg-pix-qr-img-placeholder').classList.remove('hidden');
+        }
+        document.getElementById('cfg-pix-qr-text').value = config.pixQrText || '';
+        document.getElementById('cfg-candidate-orient').value = config.candidateOrientationText || '';
+        document.getElementById('cfg-candidate-success-msg').value = config.candidateMessageSuccess || '';
+      }
+      document.getElementById('cfg-footer-text').value = config.footerText || '';
+      document.getElementById('cfg-footer-cnpj').value = config.footerCnpj || '';
+      document.getElementById('cfg-footer-copyright').value = config.footerCopyright || '';
+      
+      // Contact Details
+      document.getElementById('cfg-email').value = config.email || '';
+      document.getElementById('cfg-phone').value = config.phone || '';
+      document.getElementById('cfg-whatsapp').value = config.whatsapp || '';
+      document.getElementById('cfg-address').value = config.address || '';
+      document.getElementById('cfg-social-fb').value = config.socialFacebook || '';
+      document.getElementById('cfg-social-ig').value = config.socialInstagram || '';
+      
+      // Admin Credentials
+      document.getElementById('cfg-admin-username').value = config.adminUsername || 'admin';
+      document.getElementById('cfg-admin-password').value = config.adminPassword || 'admin';
+
+      // Popups, Push Notifications, and Notices Configuration Loading
+      document.getElementById('cfg-popup-enabled').value = String(config.popupEnabled || 'false');
+      document.getElementById('cfg-popup-title').value = config.popupTitle || 'Novas Vagas Disponíveis!';
+      document.getElementById('cfg-popup-text').value = config.popupText || 'Aproveite o início da semana para enviar seu currículo. Temos mais de 45 novas vagas cadastradas com triagem imediata via PIX!';
+      document.getElementById('cfg-popup-btn-text').value = config.popupBtnText || 'Ver Vagas Agora';
+      document.getElementById('cfg-popup-btn-link').value = config.popupBtnLink || 'vagas.html';
+      document.getElementById('cfg-popup-btn-color').value = config.popupBtnColor || '#10b981';
+      document.getElementById('cfg-popup-btn-picker').value = config.popupBtnColor || '#10b981';
+      
+      document.getElementById('cfg-popup-image').value = config.popupImage || '';
+      const popImg = document.getElementById('cfg-popup-image-preview');
+      const popImgPlaceholder = document.getElementById('cfg-popup-image-placeholder');
+      if (config.popupImage) {
+        popImg.src = config.popupImage;
+        popImg.classList.remove('hidden');
+        popImgPlaceholder.classList.add('hidden');
+      } else {
+        popImg.classList.add('hidden');
+        popImgPlaceholder.classList.remove('hidden');
+      }
+
+      document.getElementById('cfg-push-enabled').value = String(config.pushEnabled !== undefined ? config.pushEnabled : 'true');
+      document.getElementById('cfg-push-title').value = config.pushDefaultTitle || 'Nova Vaga Cadastrada!';
+      document.getElementById('cfg-push-message').value = config.pushDefaultMessage || 'Uma vaga compatível com seu perfil acabou de ser anunciada. Candidate-se agora!';
+      
+      document.getElementById('cfg-push-icon').value = config.pushIcon || '';
+      const pushIconPreview = document.getElementById('cfg-push-icon-preview');
+      const pushIconPlaceholder = document.getElementById('cfg-push-icon-placeholder');
+      if (config.pushIcon) {
+        pushIconPreview.src = config.pushIcon;
+        pushIconPreview.classList.remove('hidden');
+        pushIconPlaceholder.classList.add('hidden');
+      } else {
+        pushIconPreview.classList.add('hidden');
+        pushIconPlaceholder.classList.remove('hidden');
+      }
+
+      document.getElementById('cfg-push-image').value = config.pushImage || '';
+      const pushImgPreview = document.getElementById('cfg-push-img-preview');
+      const pushImgPlaceholder = document.getElementById('cfg-push-img-placeholder');
+      if (config.pushImage) {
+        pushImgPreview.src = config.pushImage;
+        pushImgPreview.classList.remove('hidden');
+        pushImgPlaceholder.classList.add('hidden');
+      } else {
+        pushImgPreview.classList.add('hidden');
+        pushImgPlaceholder.classList.remove('hidden');
+      }
+
+      document.getElementById('cfg-push-subscribers').innerText = config.pushSubscribersCount || 142;
+      document.getElementById('cfg-push-sent').innerText = config.pushSentCount || 8;
+
+      // Load push history list and notices list
+      if (typeof loadPushNotificationHistory === 'function') loadPushNotificationHistory();
+      if (typeof loadNoticesList === 'function') loadNoticesList();
+      if (typeof updatePopupRealTimePreview === 'function') updatePopupRealTimePreview();
+
+      // Pagamento Externo Configuration Loading
+      if (document.getElementById('cfg-payment-enabled')) {
+        document.getElementById('cfg-payment-enabled').value = String(config.paymentIntegrationEnabled !== undefined ? config.paymentIntegrationEnabled : 'false');
+        document.getElementById('cfg-payment-url').value = config.paymentUrl || '';
+        document.getElementById('cfg-payment-width').value = config.paymentWidth || '650px';
+        document.getElementById('cfg-payment-height').value = config.paymentHeight || '550px';
+        document.getElementById('cfg-payment-window-title').value = config.paymentWindowTitle || 'Confirmação de Inscrição';
+        document.getElementById('cfg-payment-orientation').value = config.paymentOrientationText || 'Sua inscrição somente será processada após a conclusão da etapa seguinte.';
+        document.getElementById('cfg-payment-btn-continue').value = config.paymentBtnContinueText || 'CONTINUAR PARA PAGAMENTO';
+      }
+
+      // 3. Load dynamic slideshow manager list
+      loadSlidesManagerList();
+
+      // 4. Initialize active settings section
+      setSettingSection(currentSettingSection || 'identidade');
+    }
+
+    function saveCustomStats() {
+      const totalJobs = parseInt(document.getElementById('stat-vagas').value) || 0;
+      const totalCompanies = parseInt(document.getElementById('stat-empresas').value) || 0;
+      const totalCandidates = parseInt(document.getElementById('stat-candidatos').value) || 0;
+
+      const stats = { totalJobs, totalCompanies, totalCandidates };
+      saveStats(stats);
+
+      showToast('Estatísticas do portal atualizadas!', 'success');
+    }
+
+    function saveSystemConfigParameters() {
+      const config = getSystemConfig();
+
+      config.portalName = document.getElementById('cfg-portal-name').value.trim();
+      config.portalSlogan = document.getElementById('cfg-portal-slogan').value.trim();
+      config.portalDescription = document.getElementById('cfg-portal-description').value.trim();
+      config.logoIcon = document.getElementById('cfg-logo-icon').value.trim();
+      config.logoText = document.getElementById('cfg-logo-text').value.trim();
+      config.logoImg = document.getElementById('cfg-logo-img').value.trim();
+      config.logoSize = parseInt(document.getElementById('cfg-logo-size').value, 10) || 100;
+      config.faviconImg = document.getElementById('cfg-favicon-img').value.trim();
+      config.bannerTitle = document.getElementById('cfg-banner-title').value.trim();
+      config.bannerSubtitle = document.getElementById('cfg-banner-subtitle').value.trim();
+      config.bannerBg = document.getElementById('cfg-banner-bg').value.trim();
+      
+      config.primaryColor = document.getElementById('cfg-primary-color').value.trim();
+      config.accentColor = document.getElementById('cfg-accent-color').value.trim();
+      config.btnColor = document.getElementById('cfg-btn-color').value.trim();
+      config.titleColor = document.getElementById('cfg-title-color').value.trim();
+      config.linkColor = document.getElementById('cfg-link-color').value.trim();
+      config.footerBgColor = document.getElementById('cfg-footer-bg-color').value.trim();
+
+      config.welcomeMessage = document.getElementById('cfg-welcome-message').value.trim();
+      config.homepageText = document.getElementById('cfg-homepage-text').value.trim();
+
+      if (document.getElementById('cfg-pix-key')) {
+        config.pixKey = document.getElementById('cfg-pix-key').value.trim();
+        config.globalFee = parseFloat(document.getElementById('cfg-global-fee').value) || 14.90;
+        config.pixQrCodeImg = document.getElementById('cfg-pix-qr-img').value.trim();
+        config.pixQrText = document.getElementById('cfg-pix-qr-text').value.trim();
+        config.candidateOrientationText = document.getElementById('cfg-candidate-orient').value.trim();
+        config.candidateMessageSuccess = document.getElementById('cfg-candidate-success-msg').value.trim();
+      }
+      config.footerText = document.getElementById('cfg-footer-text').value.trim();
+      config.footerCnpj = document.getElementById('cfg-footer-cnpj').value.trim();
+      config.footerCopyright = document.getElementById('cfg-footer-copyright').value.trim();
+      
+      config.email = document.getElementById('cfg-email').value.trim();
+      config.phone = document.getElementById('cfg-phone').value.trim();
+      config.whatsapp = document.getElementById('cfg-whatsapp').value.trim();
+      config.address = document.getElementById('cfg-address').value.trim();
+      config.socialFacebook = document.getElementById('cfg-social-fb').value.trim();
+      config.socialInstagram = document.getElementById('cfg-social-ig').value.trim();
+      
+      config.adminUsername = document.getElementById('cfg-admin-username').value.trim();
+      config.adminPassword = document.getElementById('cfg-admin-password').value.trim();
+
+      // Popups and Push Notifications config fields saving
+      config.popupEnabled = document.getElementById('cfg-popup-enabled').value === 'true';
+      config.popupTitle = document.getElementById('cfg-popup-title').value.trim();
+      config.popupText = document.getElementById('cfg-popup-text').value.trim();
+      config.popupBtnText = document.getElementById('cfg-popup-btn-text').value.trim();
+      config.popupBtnLink = document.getElementById('cfg-popup-btn-link').value.trim();
+      config.popupBtnColor = document.getElementById('cfg-popup-btn-color').value.trim();
+      config.popupImage = document.getElementById('cfg-popup-image').value.trim();
+
+      config.pushEnabled = document.getElementById('cfg-push-enabled').value === 'true';
+      config.pushDefaultTitle = document.getElementById('cfg-push-title').value.trim();
+      config.pushDefaultMessage = document.getElementById('cfg-push-message').value.trim();
+      config.pushIcon = document.getElementById('cfg-push-icon').value.trim();
+      config.pushImage = document.getElementById('cfg-push-image').value.trim();
+
+      // Pagamento Externo saving
+      if (document.getElementById('cfg-payment-enabled')) {
+        config.paymentIntegrationEnabled = document.getElementById('cfg-payment-enabled').value === 'true';
+        config.paymentUrl = document.getElementById('cfg-payment-url').value.trim();
+        config.paymentWindowTitle = document.getElementById('cfg-payment-window-title').value.trim();
+        config.paymentOrientationText = document.getElementById('cfg-payment-orientation').value.trim();
+        config.paymentBtnContinueText = document.getElementById('cfg-payment-btn-continue').value.trim();
+        config.paymentWidth = document.getElementById('cfg-payment-width').value.trim();
+        config.paymentHeight = document.getElementById('cfg-payment-height').value.trim();
+      }
+
+      saveSystemConfig(config);
+      showToast('Configurações salvas e aplicadas em tempo real!', 'success');
+      loadConfigView();
+    }
+
+    // --- CARROSSEL SLIDES MANAGER IN CONFIG TAB ---
+    function loadSlidesManagerList() {
+      const config = getSystemConfig();
+      const slides = config.slides || [];
+      const container = document.getElementById('slides-list-container');
+
+      if (slides.length > 0) {
+        container.innerHTML = slides.map((slide, idx) => `
+          <div class="bg-[#0c0c0c] p-3 rounded border border-slate-850 space-y-2.5">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-slate-400">Slide #${idx + 1}</span>
+              <button onclick="deleteSlide(${idx})" class="p-1 text-slate-500 hover:text-red-400 rounded transition-colors cursor-pointer bg-transparent border-0" title="Excluir Slide">
+                <i data-lucide="trash" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="space-y-1.5 text-xs">
+              <input type="text" onchange="updateSlideProperty(${idx}, 'title', this.value)" value="${slide.title}" placeholder="Título principal" class="w-full px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none focus:border-emerald-500" />
+              <input type="text" onchange="updateSlideProperty(${idx}, 'subtitle', this.value)" value="${slide.subtitle}" placeholder="Subtítulo" class="w-full px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none focus:border-emerald-500" />
+              <input type="url" onchange="updateSlideProperty(${idx}, 'image', this.value)" value="${slide.image}" placeholder="URL da Imagem de fundo" class="w-full px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none focus:border-emerald-500" />
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" onchange="updateSlideProperty(${idx}, 'ctaText', this.value)" value="${slide.ctaText || 'Ver Vagas'}" placeholder="Texto do botão" class="px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none" />
+                <input type="text" onchange="updateSlideProperty(${idx}, 'ctaLink', this.value)" value="${slide.ctaLink || 'vagas.html'}" placeholder="Link do botão" class="px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        container.innerHTML = `<p class="text-[11px] text-slate-550 text-center py-4">Nenhum slide cadastrado no carrossel.</p>`;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function addNewSlideToManager() {
+      const config = getSystemConfig();
+      if (!config.slides) config.slides = [];
+      
+      const newSlide = {
+        id: 'slide-' + Date.now(),
+        title: 'Novo Slide de Oportunidades',
+        subtitle: 'Inscreva-se hoje nas melhores empresas com taxas de intermediação reduzidas.',
+        image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1200',
+        ctaText: 'Inscreva-se Já',
+        ctaLink: 'vagas.html'
+      };
+
+      config.slides.push(newSlide);
+      saveSystemConfig(config);
+      showToast('Novo slide adicionado na fila!', 'success');
+      loadSlidesManagerList();
+    }
+
+    function updateSlideProperty(idx, property, value) {
+      const config = getSystemConfig();
+      if (config.slides && config.slides[idx]) {
+        config.slides[idx][property] = value;
+        saveSystemConfig(config);
+        showToast('Slide atualizado localmente.', 'info');
+      }
+    }
+
+    function deleteSlide(idx) {
+      if (confirm('Deseja realmente excluir este slide do carrossel?')) {
+        const config = getSystemConfig();
+        if (config.slides) {
+          config.slides.splice(idx, 1);
+          saveSystemConfig(config);
+          showToast('Slide excluído com sucesso.', 'info');
+          loadSlidesManagerList();
+        }
+      }
+    }
+
+    function updateLogoSizePreview(val) {
+      document.getElementById('logo-size-display').innerText = val + '%';
+      const previewImg = document.getElementById('cfg-logo-img-preview');
+      if (previewImg) {
+        // Apply the same scale logic as the frontend
+        previewImg.style.transform = `scale(${val / 100})`;
+      }
+    }
+
+    // --- POP-UPS, NOTIFICAÇÕES & CENTRAL DE AVISOS SETTINGS ADMIN logic ---
+    
+    function updatePopupRealTimePreview() {
+      const title = document.getElementById('cfg-popup-title').value;
+      const text = document.getElementById('cfg-popup-text').value;
+      const btnText = document.getElementById('cfg-popup-btn-text').value;
+      const btnColor = document.getElementById('cfg-popup-btn-color').value;
+      const image = document.getElementById('cfg-popup-image').value;
+
+      document.getElementById('preview-popup-title').innerText = title || 'Sem título';
+      document.getElementById('preview-popup-text').innerHTML = (text || 'Sem mensagem').replace(/\n/g, '<br>');
+      
+      const btn = document.getElementById('preview-popup-btn');
+      if (btnText) {
+        btn.innerText = btnText;
+        btn.style.backgroundColor = btnColor || '#10b981';
+        btn.classList.remove('hidden');
+      } else {
+        btn.classList.add('hidden');
+      }
+
+      const img = document.getElementById('preview-popup-img');
+      if (image) {
+        img.src = image;
+        img.classList.remove('hidden');
+      } else {
+        img.classList.add('hidden');
+      }
+    }
+
+    function loadPushNotificationHistory() {
+      const config = getSystemConfig();
+      const history = config.pushHistory || [];
+      const tbody = document.getElementById('push-history-table-body');
+      
+      if (!tbody) return;
+
+      if (history.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="p-4 text-center text-slate-500 font-semibold text-[11px]">Nenhum disparo enviado no histórico.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      const reversedHistory = [...history].reverse();
+
+      tbody.innerHTML = reversedHistory.map((item) => `
+        <tr class="hover:bg-white/2 bg-[#0d0d0d] transition-colors border-b border-slate-850/40">
+          <td class="p-2 text-[10px] font-mono text-slate-450">${item.date || '-'}</td>
+          <td class="p-2 text-[11px] font-bold text-white max-w-[120px] truncate" title="${item.title}">${item.title}</td>
+          <td class="p-2 text-[10px] text-slate-350 max-w-[180px] truncate" title="${item.message}">${item.message}</td>
+          <td class="p-2 text-right">
+            <button type="button" onclick="deletePushHistoryItem('${item.id}')" class="p-1 text-slate-500 hover:text-red-400 rounded transition-colors cursor-pointer bg-transparent border-0" title="Excluir do Histórico">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function triggerManualPushNotification() {
+      const titleInput = document.getElementById('trigger-push-title');
+      const msgInput = document.getElementById('trigger-push-message');
+
+      const title = titleInput.value.trim();
+      const message = msgInput.value.trim();
+
+      if (!title || !message) {
+        showToast('Por favor, preencha o título e a mensagem para enviar o alerta.', 'error');
+        return;
+      }
+
+      const config = getSystemConfig();
+      if (!config.pushHistory) config.pushHistory = [];
+
+      const newPush = {
+        id: 'push-' + Date.now(),
+        title,
+        message,
+        date: new Date().toISOString().replace('T', ' ').substring(0, 16)
+      };
+
+      config.pushHistory.push(newPush);
+      config.pushSentCount = (config.pushSentCount || 0) + 1;
+
+      saveSystemConfig(config);
+      showToast('🚀 Notificação disparada com sucesso!', 'success');
+
+      titleInput.value = '';
+      msgInput.value = '';
+
+      document.getElementById('cfg-push-sent').innerText = config.pushSentCount;
+      loadPushNotificationHistory();
+
+      if (typeof showSimulatedPushAlert === 'function') {
+        showSimulatedPushAlert(newPush, config);
+      }
+    }
+
+    function deletePushHistoryItem(id) {
+      if (confirm('Deseja realmente remover esta notificação do histórico de disparos?')) {
+        const config = getSystemConfig();
+        if (config.pushHistory) {
+          config.pushHistory = config.pushHistory.filter(item => item.id !== id);
+          saveSystemConfig(config);
+          showToast('Registro de disparo removido do histórico.', 'info');
+          loadPushNotificationHistory();
+        }
+      }
+    }
+
+    function submitQuickNotice() {
+      const textInput = document.getElementById('new-notice-text');
+      const typeSelect = document.getElementById('new-notice-type');
+      const locationSelect = document.getElementById('new-notice-location');
+      const startInput = document.getElementById('new-notice-start');
+      const endInput = document.getElementById('new-notice-end');
+
+      const text = textInput.value.trim();
+      const type = typeSelect.value;
+      const location = locationSelect.value;
+      const startDate = startInput.value;
+      const endDate = endInput.value;
+
+      if (!text) {
+        showToast('Por favor, digite o texto do aviso.', 'error');
+        return;
+      }
+
+      const config = getSystemConfig();
+      if (!config.notices) config.notices = [];
+
+      const newNotice = {
+        id: 'notice-' + Date.now(),
+        text,
+        type,
+        location,
+        startDate: startDate || '',
+        endDate: endDate || '',
+        isActive: true
+      };
+
+      config.notices.push(newNotice);
+      saveSystemConfig(config);
+      showToast('Aviso cadastrado e ativado com sucesso!', 'success');
+
+      textInput.value = '';
+      startInput.value = '';
+      endInput.value = '';
+
+      loadNoticesList();
+    }
+
+    function deleteQuickNotice(id) {
+      if (confirm('Tem certeza de que deseja remover este aviso de destaque?')) {
+        const config = getSystemConfig();
+        if (config.notices) {
+          config.notices = config.notices.filter(item => item.id !== id);
+          saveSystemConfig(config);
+          showToast('Aviso removido com sucesso!', 'info');
+          loadNoticesList();
+        }
+      }
+    }
+
+    function loadNoticesList() {
+      const config = getSystemConfig();
+      const notices = config.notices || [];
+      const tbody = document.getElementById('notices-table-body');
+
+      if (!tbody) return;
+
+      if (notices.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="p-4 text-center text-slate-500 font-semibold text-[11px]">Nenhum aviso de destaque cadastrado.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = notices.map((notice) => {
+        let typeBadge = '';
+        if (notice.type === 'warning') typeBadge = '<span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 text-[9px] font-bold">Alerta</span>';
+        if (notice.type === 'success') typeBadge = '<span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[9px] font-bold">Sucesso</span>';
+        if (notice.type === 'danger') typeBadge = '<span class="px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 text-[9px] font-bold">Perigo</span>';
+        if (notice.type === 'info') typeBadge = '<span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 text-[9px] font-bold">Info</span>';
+
+        let locText = '';
+        if (notice.location === 'all') locText = 'Todas as Páginas';
+        if (notice.location === 'home') locText = 'Página Inicial';
+        if (notice.location === 'vagas') locText = 'Página de Vagas';
+        if (notice.location === 'inscricoes') locText = 'Página de Inscrições';
+
+        const datesText = (notice.startDate || notice.endDate) ? 
+          `<span class="font-mono text-[9px]">${notice.startDate || 'S/D'} até ${notice.endDate || 'S/D'}</span>` : 
+          '<span class="text-slate-500 text-[10px]">Indeterminado</span>';
+
+        return `
+          <tr class="hover:bg-white/2 bg-[#0d0d0d] transition-colors border-b border-slate-850/40">
+            <td class="p-2 text-[11px] font-semibold text-slate-200 max-w-[200px] truncate" title="${notice.text}">${notice.text}</td>
+            <td class="p-2 text-[11px] font-medium text-slate-400">${locText}</td>
+            <td class="p-2">${typeBadge}</td>
+            <td class="p-2 text-slate-400">${datesText}</td>
+            <td class="p-2 text-right">
+              <button type="button" onclick="deleteQuickNotice('${notice.id}')" class="p-1 text-slate-500 hover:text-red-400 rounded transition-colors cursor-pointer bg-transparent border-0" title="Excluir Aviso">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    // --- PÁGINA DE PAGAMENTO PREVIEW LOGIC ---
+    function updatePaymentRealTimePreview() {
+      if (!document.getElementById('p-preview-orientation-text')) return;
+
+      const orientation = document.getElementById('cfg-payment-orientation').value;
+      const cancelText = document.getElementById('cfg-payment-btn-cancel').value;
+      const continueText = document.getElementById('cfg-payment-btn-continue').value;
+      const beforeText = document.getElementById('cfg-payment-text-before').value;
+      const afterText = document.getElementById('cfg-payment-text-after').value;
+      const warningText = document.getElementById('cfg-payment-warning-msg').value;
+      const url = document.getElementById('cfg-payment-url') ? document.getElementById('cfg-payment-url').value : '';
+      const intName = document.getElementById('cfg-payment-ext-name').value;
+      const modalBg = document.getElementById('cfg-payment-modal-bg').value;
+
+      document.getElementById('p-preview-orientation-text').innerText = orientation || 'Para homologar sua candidatura, realize o pagamento da taxa de processamento na página parceira segura.';
+      document.getElementById('p-preview-cancel-btn').innerText = cancelText || 'Cancelar Processo';
+      document.getElementById('p-preview-continue-btn').innerText = continueText || 'Prosseguir para Pagamento';
+      document.getElementById('p-preview-before-text').innerText = beforeText || 'Estamos preparando o seu ambiente de pagamento altamente seguro. Por favor, aguarde alguns segundos.';
+      document.getElementById('p-preview-after-text').innerText = afterText || 'Seu pagamento foi iniciado! Após concluir a transação, você será redirecionado de volta para o acompanhamento da vaga.';
+      document.getElementById('p-preview-warning').innerText = warningText || '⚠️ Atenção: Não feche a janela até confirmar o envio do currículo no nosso sistema.';
+      const previewBrowserUrl = document.getElementById('p-preview-browser-url');
+      if (previewBrowserUrl) previewBrowserUrl.innerText = url || 'https://...';
+      document.getElementById('p-preview-integration-name').innerText = (intName || 'INTEGRAÇÃO VAGASPIX').toUpperCase();
+      
+      const previewCard = document.getElementById('payment-preview-card');
+      if (previewCard && modalBg) {
+        previewCard.style.backgroundColor = modalBg;
+      }
+    }
+
+    function previewPaymentIntegration() {
+      // Save temp config to fields
+      updatePaymentRealTimePreview();
+
+      // Show step 1
+      document.getElementById('p-preview-step-1').classList.remove('hidden');
+      document.getElementById('p-preview-step-2').classList.add('hidden');
+
+      // Reset transitions
+      document.getElementById('p-preview-loader').classList.remove('hidden');
+      document.getElementById('p-preview-browser-header').classList.add('hidden');
+      document.getElementById('p-preview-instruction-after').classList.add('hidden');
+      document.getElementById('p-preview-iframe-wrapper').classList.add('hidden');
+
+      // Show modal
+      document.getElementById('payment-preview-modal').classList.remove('hidden');
+      
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function closePaymentPreviewModal() {
+      document.getElementById('payment-preview-modal').classList.add('hidden');
+    }
+
+    function proceedToPaymentPreviewGateway() {
+      // Hide step 1, show step 2
+      document.getElementById('p-preview-step-1').classList.add('hidden');
+      document.getElementById('p-preview-step-2').classList.remove('hidden');
+
+      // Show loading transition first
+      document.getElementById('p-preview-loader').classList.remove('hidden');
+      document.getElementById('p-preview-browser-header').classList.add('hidden');
+      document.getElementById('p-preview-instruction-after').classList.add('hidden');
+      document.getElementById('p-preview-iframe-wrapper').classList.add('hidden');
+
+      // Wait 1.2 seconds, then show simulated gateway
+      setTimeout(() => {
+        document.getElementById('p-preview-loader').classList.add('hidden');
+        document.getElementById('p-preview-browser-header').classList.remove('hidden');
+        document.getElementById('p-preview-instruction-after').classList.remove('hidden');
+        document.getElementById('p-preview-iframe-wrapper').classList.remove('hidden');
+        
+        if (window.lucide) {
+          lucide.createIcons();
+        }
+      }, 1200);
+    }
+
+    function simulatePaymentSuccessDemo() {
+      showToast('🎉 Simulação: Pagamento recebido com sucesso!', 'success');
+      setTimeout(() => {
+        showToast('Currículo homologado e enviado para a vaga de Analista Financeiro Pleno!', 'info');
+        closePaymentPreviewModal();
+      }, 1500);
+    }
+
+    // Expose functions globally to ensure HTML triggers work perfectly
+    window.updatePopupRealTimePreview = updatePopupRealTimePreview;
+    window.loadPushNotificationHistory = loadPushNotificationHistory;
+    window.triggerManualPushNotification = triggerManualPushNotification;
+    window.deletePushHistoryItem = deletePushHistoryItem;
+    window.submitQuickNotice = submitQuickNotice;
+    window.deleteQuickNotice = deleteQuickNotice;
+    window.loadNoticesList = loadNoticesList;
+  </script>
+</body>
+</html>

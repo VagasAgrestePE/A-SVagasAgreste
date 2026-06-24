@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termos de Uso - VagasPIX</title>
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-[#080808] text-slate-100 flex flex-col justify-between font-sans">
+
+  <!-- Header Nav -->
+  <div id="navbar-container"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-fade-in">
+      
+      <div class="space-y-3">
+        <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded border border-emerald-500/15">
+          Termos de Contrato
+        </span>
+        <h1 class="text-3xl font-bold font-display tracking-tight text-white">
+          Termos e Condições de Uso
+        </h1>
+        <p class="text-xs text-slate-400 font-semibold">
+          Última atualização: 23 de Junho de 2026
+        </p>
+      </div>
+
+      <div class="bg-[#121212] rounded p-6 sm:p-10 border border-slate-800 space-y-6 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <section class="space-y-2">
+          <h2 class="text-base font-bold text-white font-display">1. Aceitação dos Termos</h2>
+          <p>
+            Ao acessar e se candidatar a vagas de emprego através do portal VagasPIX, você concorda e se submete aos presentes Termos de Condições de Uso e às diretrizes operacionais de liquidação estabelecidas.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-base font-bold text-white font-display">2. Dinâmica de Pagamento e Taxas de Inscrição</h2>
+          <p>
+            A taxa de inscrição cobrada por vaga destina-se à intermediação segura e custos operacionais de manutenção de servidor. A inscrição fictícia demonstrada nas páginas simula as validações bancárias de forma lúdica no banco de dados local.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-base font-bold text-white font-display">3. Responsabilidades do Usuário</h2>
+          <p>
+            O candidato é integralmente responsável pela veracidade dos dados pessoais informados (CPF, Telefone e E-mail) e do conteúdo de qualificação profissional anexado em seu currículo (PDF), isentando o portal por eventuais reprovações decorrentes de dados inverídicos.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-base font-bold text-white font-display">4. Modificações no Serviço</h2>
+          <p>
+            O VagasPIX reserva-se o direito de atualizar e alterar unilateralmente qualquer aspecto da plataforma, tabelas de taxas e termos operacionais, visando otimizar a segurança contra fraudes no mercado corporativo de recrutamento.
+          </p>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Nav -->
+  <div id="footer-container"></div>
+
+  <!-- Shared App JS -->
+  <script src="js/fallback.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

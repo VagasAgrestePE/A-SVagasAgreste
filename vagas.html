@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vagas Disponíveis - VagasPIX</title>
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-[#080808] text-slate-100 flex flex-col justify-between font-sans">
+
+  <!-- Header Nav -->
+  <div id="navbar-container"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 animate-fade-in">
+      
+      <!-- Header and Counters -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-900 pb-6">
+        <div>
+          <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 border border-emerald-500/15 px-2.5 py-0.5 rounded">
+            Painel de Oportunidades
+          </span>
+          <h1 id="page-title" class="text-2xl sm:text-3xl font-bold text-white font-display mt-2">
+            Vagas de Emprego Disponíveis
+          </h1>
+          <p class="text-xs text-slate-500 mt-1">
+            Exibindo <strong id="count-filtered" class="text-slate-300 font-semibold">0</strong> de <strong id="count-total" class="text-slate-300 font-semibold">0</strong> vagas cadastradas no portal.
+          </p>
+        </div>
+
+        <!-- Sort select -->
+        <div class="flex items-center space-x-2 w-full sm:w-auto shrink-0">
+          <i data-lucide="arrow-up-down" class="w-4 h-4 text-slate-500 shrink-0"></i>
+          <select
+            id="filter-sort"
+            class="w-full sm:w-auto bg-[#121212] border border-slate-800 text-slate-300 text-xs font-bold py-2 px-3 rounded focus:outline-none focus:border-emerald-500"
+          >
+            <option value="recent">Mais Recentes</option>
+            <option value="views">Mais Visualizadas</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Main Grid: Filters Sidebar + Jobs Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        
+        <!-- Filters Sidebar -->
+        <aside class="lg:col-span-1 bg-[#121212] p-6 rounded border border-slate-800/80 shadow-xs h-fit space-y-6">
+          <div class="flex justify-between items-center pb-4 border-b border-slate-800/60">
+            <h3 class="font-bold text-white text-sm flex items-center space-x-2 font-display">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-400"></i>
+              <span>Filtros Integrados</span>
+            </h3>
+            <button
+              id="btn-clear-filters"
+              class="text-[11px] font-bold text-slate-500 hover:text-emerald-400 transition-colors flex items-center space-x-1 cursor-pointer bg-transparent border-0"
+            >
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+              <span>Limpar</span>
+            </button>
+          </div>
+
+          <!-- Text Search -->
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Palavra-chave</label>
+            <div class="relative">
+              <i data-lucide="search" class="absolute left-3 top-2.5 w-4 h-4 text-slate-500"></i>
+              <input
+                id="filter-query"
+                type="text"
+                placeholder="Cargo, empresa..."
+                class="w-full pl-9 pr-3 py-2 rounded border border-slate-800 text-xs bg-[#0c0c0c] text-white focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+          </div>
+
+          <!-- Location Search -->
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Localização</label>
+            <div class="relative">
+              <i data-lucide="map-pin" class="absolute left-3 top-2.5 w-4 h-4 text-slate-500"></i>
+              <input
+                id="filter-location"
+                type="text"
+                placeholder="Cidade ou Estado..."
+                class="w-full pl-9 pr-3 py-2 rounded border border-slate-800 text-xs bg-[#0c0c0c] text-white focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+          </div>
+
+          <!-- Contract Type Filter -->
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Contratação</label>
+            <div class="space-y-1.5">
+              <label class="flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">
+                <input type="radio" name="contract-type" value="all" checked class="rounded-full border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-[#0c0c0c]">
+                <span>Todos os tipos</span>
+              </label>
+              <label class="flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">
+                <input type="radio" name="contract-type" value="CLT" class="rounded-full border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-[#0c0c0c]">
+                <span>CLT</span>
+              </label>
+              <label class="flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">
+                <input type="radio" name="contract-type" value="PJ" class="rounded-full border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-[#0c0c0c]">
+                <span>PJ</span>
+              </label>
+              <label class="flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">
+                <input type="radio" name="contract-type" value="Estágio" class="rounded-full border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-[#0c0c0c]">
+                <span>Estágio</span>
+              </label>
+              <label class="flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">
+                <input type="radio" name="contract-type" value="Freelancer" class="rounded-full border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-[#0c0c0c]">
+                <span>Freelancer</span>
+              </label>
+              <label class="flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">
+                <input type="radio" name="contract-type" value="Temporário" class="rounded-full border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-[#0c0c0c]">
+                <span>Temporário</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Salary Filter -->
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Faixa Salarial</label>
+            <div class="space-y-1.5">
+              <label class="flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">
+                <input type="radio" name="salary-range" value="all" checked class="rounded-full border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-[#0c0c0c]">
+                <span>Qualquer valor</span>
+              </label>
+              <label class="flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">
+                <input type="radio" name="salary-range" value="under-3" class="rounded-full border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-[#0c0c0c]">
+                <span>Abaixo de R$ 3.000,00</span>
+              </label>
+              <label class="flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">
+                <input type="radio" name="salary-range" value="3-7" class="rounded-full border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-[#0c0c0c]">
+                <span>R$ 3.000,00 a R$ 7.000,00</span>
+              </label>
+              <label class="flex items-center space-x-2 text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">
+                <input type="radio" name="salary-range" value="above-7" class="rounded-full border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-[#0c0c0c]">
+                <span>Acima de R$ 7.000,00</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Favorites filter toggle -->
+          <div class="pt-4 border-t border-slate-800/60 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-400">Ver Favoritos</span>
+            <button
+              id="filter-favorites-toggle"
+              type="button"
+              class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-slate-800"
+            >
+              <span
+                id="filter-favorites-knob"
+                class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out translate-x-0"
+              ></span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Jobs List -->
+        <section class="lg:col-span-3 space-y-4">
+          <div id="jobs-cards-container" class="space-y-4">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Nav -->
+  <div id="footer-container"></div>
+
+  <!-- Shared App JS -->
+  <script src="js/fallback.js"></script>
+  <script type="module" src="js/app.js"></script>
+
+  <!-- Page Logic -->
+  <script>
+    let filterQuery = '';
+    let filterLocation = '';
+    let filterContractType = 'all';
+    let filterSalaryRange = 'all';
+    let showOnlyFavorites = false;
+    let sortBy = 'recent';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Parse Query parameters
+      const params = new URLSearchParams(window.location.search);
+      filterQuery = params.get('query') || '';
+      filterLocation = params.get('location') || '';
+      showOnlyFavorites = params.get('favorites') === 'true';
+
+      // Set input values
+      document.getElementById('filter-query').value = filterQuery;
+      document.getElementById('filter-location').value = filterLocation;
+      
+      if (showOnlyFavorites) {
+        toggleFavoritesToggleStyle(true);
+      }
+
+      // Add input events
+      document.getElementById('filter-query').addEventListener('input', (e) => {
+        filterQuery = e.target.value;
+        renderFilteredJobs();
+      });
+
+      document.getElementById('filter-location').addEventListener('input', (e) => {
+        filterLocation = e.target.value;
+        renderFilteredJobs();
+      });
+
+      document.getElementById('filter-sort').addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        renderFilteredJobs();
+      });
+
+      // Contract type radios
+      const contractTypeRadios = document.getElementsByName('contract-type');
+      contractTypeRadios.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          filterContractType = e.target.value;
+          renderFilteredJobs();
+        });
+      });
+
+      // Salary radios
+      const salaryRangeRadios = document.getElementsByName('salary-range');
+      salaryRangeRadios.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          filterSalaryRange = e.target.value;
+          renderFilteredJobs();
+        });
+      });
+
+      // Clear button
+      document.getElementById('btn-clear-filters').addEventListener('click', () => {
+        filterQuery = '';
+        filterLocation = '';
+        filterContractType = 'all';
+        filterSalaryRange = 'all';
+        showOnlyFavorites = false;
+        sortBy = 'recent';
+
+        document.getElementById('filter-query').value = '';
+        document.getElementById('filter-location').value = '';
+        document.getElementById('filter-sort').value = 'recent';
+        
+        document.querySelector('input[name="contract-type"][value="all"]').checked = true;
+        document.querySelector('input[name="salary-range"][value="all"]').checked = true;
+        
+        toggleFavoritesToggleStyle(false);
+        renderFilteredJobs();
+      });
+
+      // Favorites toggle button
+      document.getElementById('filter-favorites-toggle').addEventListener('click', () => {
+        showOnlyFavorites = !showOnlyFavorites;
+        toggleFavoritesToggleStyle(showOnlyFavorites);
+        renderFilteredJobs();
+      });
+
+      renderFilteredJobs();
+    });
+
+    function toggleFavoritesToggleStyle(active) {
+      const btn = document.getElementById('filter-favorites-toggle');
+      const knob = document.getElementById('filter-favorites-knob');
+      if (active) {
+        btn.classList.replace('bg-slate-800', 'bg-emerald-600');
+        knob.classList.replace('translate-x-0', 'translate-x-4');
+        document.getElementById('page-title').innerText = 'Minhas Vagas Favoritas';
+      } else {
+        btn.classList.replace('bg-emerald-600', 'bg-slate-800');
+        knob.classList.replace('translate-x-4', 'translate-x-0');
+        document.getElementById('page-title').innerText = 'Vagas de Emprego Disponíveis';
+      }
+    }
+
+    function parseSalaryValue(salaryStr) {
+      const numbers = salaryStr.replace(/[^\d]/g, '');
+      return numbers ? parseInt(numbers, 10) / 100 : 0;
+    }
+
+    function renderFilteredJobs() {
+      const jobs = getJobs();
+      const favs = getFavorites();
+
+      const filtered = jobs.filter(job => {
+        const matchesQuery = filterQuery ? (
+          job.title.toLowerCase().includes(filterQuery.toLowerCase()) ||
+          job.company.toLowerCase().includes(filterQuery.toLowerCase()) ||
+          job.description.toLowerCase().includes(filterQuery.toLowerCase())
+        ) : true;
+
+        const matchesLocation = filterLocation ? (
+          job.city.toLowerCase().includes(filterLocation.toLowerCase()) ||
+          job.state.toLowerCase().includes(filterLocation.toLowerCase())
+        ) : true;
+
+        const matchesType = filterContractType === 'all' ? true : job.contractType === filterContractType;
+
+        const matchesFavorites = showOnlyFavorites ? favs.includes(job.id) : true;
+
+        let matchesSalary = true;
+        if (filterSalaryRange !== 'all') {
+          const salVal = parseSalaryValue(job.salary);
+          if (filterSalaryRange === 'under-3') {
+            matchesSalary = salVal < 3000;
+          } else if (filterSalaryRange === '3-7') {
+            matchesSalary = salVal >= 3000 && salVal <= 7000;
+          } else if (filterSalaryRange === 'above-7') {
+            matchesSalary = salVal > 7000;
+          }
+        }
+
+        return matchesQuery && matchesLocation && matchesType && matchesFavorites && matchesSalary;
+      });
+
+      // Sort
+      const sorted = [...filtered].sort((a, b) => {
+        if (sortBy === 'recent') {
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        } else {
+          return b.views - a.views;
+        }
+      });
+
+      // Render Counters
+      document.getElementById('count-filtered').innerText = sorted.length;
+      document.getElementById('count-total').innerText = jobs.length;
+
+      const container = document.getElementById('jobs-cards-container');
+      if (sorted.length > 0) {
+        container.innerHTML = sorted.map(job => {
+          const isFav = favs.includes(job.id);
+          const pubDate = new Date(job.createdAt).toLocaleDateString('pt-BR');
+          return `
+            <div
+              onclick="window.location.href='vaga.html?id=${job.id}'"
+              class="bg-[#121212] border border-slate-800/80 hover:border-slate-700/80 rounded p-5 shadow-xs transition-all flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 cursor-pointer relative group"
+            >
+              <div class="space-y-2 max-w-xl">
+                <div class="flex flex-wrap gap-2 items-center">
+                  <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/15 px-2 py-0.5 rounded uppercase tracking-wider">
+                    ${job.contractType}
+                  </span>
+                  <span class="text-[10px] text-slate-500 font-semibold">
+                    Publicado em ${pubDate}
+                  </span>
+                </div>
+
+                <div>
+                  <h2 class="text-base font-bold text-white group-hover:text-emerald-400 transition-colors font-display">
+                    ${job.title}
+                  </h2>
+                  <p class="text-xs font-semibold text-slate-400 mt-0.5">${job.company}</p>
+                </div>
+
+                <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 font-semibold">
+                  <div class="flex items-center">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 mr-1 text-slate-600"></i>
+                    <span>${job.city} - ${job.state}</span>
+                  </div>
+                  <div class="flex items-center">
+                    <i data-lucide="briefcase" class="w-3.5 h-3.5 mr-1 text-slate-600"></i>
+                    <span>Taxa de inscrição: R$ ${job.applicationFee.toFixed(2).replace('.', ',')}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Actions Column -->
+              <div class="flex sm:flex-col items-end justify-between w-full sm:w-auto shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-800/60">
+                <button
+                  onclick="handleFavorite(event, '${job.id}')"
+                  class="p-1.5 text-slate-500 hover:text-red-400 hover:bg-slate-850 rounded transition-colors cursor-pointer mr-2 sm:mr-0 sm:mb-2 bg-transparent border-0"
+                  title="Salvar Vaga"
+                >
+                  <i data-lucide="bookmark" class="w-4.5 h-4.5 ${isFav ? 'fill-red-500 text-red-500' : ''}"></i>
+                </button>
+
+                <div class="text-right">
+                  <p class="text-[9px] text-slate-500 font-extrabold uppercase tracking-wider">Salário Fixo</p>
+                  <p class="text-sm font-bold text-emerald-400 font-mono">${job.salary}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        container.innerHTML = `
+          <div class="bg-[#121212] rounded border border-slate-800 p-12 text-center space-y-4">
+            <i data-lucide="search" class="w-12 h-12 text-slate-600 mx-auto"></i>
+            <div>
+              <h3 class="font-bold text-white text-base font-display">Nenhuma vaga encontrada</h3>
+              <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Não encontramos oportunidades correspondentes aos seus filtros. Tente reduzir as restrições ou mudar a palavra-chave.</p>
+            </div>
+            <button
+              onclick="document.getElementById('btn-clear-filters').click()"
+              class="bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 border border-emerald-500/15 font-bold text-xs py-2 px-4 rounded transition-colors cursor-pointer"
+            >
+              Limpar Todos os Filtros
+            </button>
+          </div>
+        `;
+      }
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function handleFavorite(e, jobId) {
+      e.stopPropagation();
+      e.preventDefault();
+      const isAdded = toggleFavorite(jobId);
+      if (isAdded) {
+        showToast('Vaga salva com sucesso!', 'success');
+      } else {
+        showToast('Vaga removida dos seus salvos.', 'info');
+      }
+      renderFilteredJobs();
+    }
+  </script>
+</body>
+</html>

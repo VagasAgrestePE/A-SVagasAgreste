@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog & Carreira - VagasPIX</title>
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-[#080808] text-slate-100 flex flex-col justify-between font-sans">
+
+  <!-- Header Nav -->
+  <div id="navbar-container"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 animate-fade-in">
+      
+      <!-- Blog header banner -->
+      <div class="bg-gradient-to-br from-[#0c0c0c] via-[#080808] to-[#10b981]/10 rounded p-8 sm:p-12 text-white relative overflow-hidden border border-slate-900">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-500 via-transparent to-transparent"></div>
+        <div class="max-w-2xl relative z-10 space-y-3">
+          <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded border border-emerald-500/15">
+            Dicas & Tendências
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-bold font-display tracking-tight leading-tight">
+            Blog do Mercado de Trabalho
+          </h1>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-xl font-medium">
+            Acompanhe análises, dicas de especialistas sobre entrevistas, roteiro de estudos para concursos federais, cursos profissionalizantes e tendências corporativas.
+          </p>
+        </div>
+      </div>
+
+      <!-- Categories Horizontal Scroll -->
+      <div id="blog-categories" class="flex items-center space-x-2 overflow-x-auto pb-2 scrollbar-none border-b border-slate-900">
+        <!-- Loaded dynamically -->
+      </div>
+
+      <!-- Grid List -->
+      <div id="blog-posts-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Nav -->
+  <div id="footer-container"></div>
+
+  <!-- Shared App JS -->
+  <script src="js/fallback.js"></script>
+  <script type="module" src="js/app.js"></script>
+
+  <!-- Page Logic -->
+  <script>
+    let currentCategory = 'all';
+
+    const categories = [
+      { id: 'all', label: 'Todos os Artigos' },
+      { id: 'Notícias', label: 'Notícias de Emprego' },
+      { id: 'Processos Seletivos', label: 'Processos Seletivos' },
+      { id: 'Concursos', label: 'Concursos Públicos' },
+      { id: 'Cursos', label: 'Cursos e Formação' },
+      { id: 'Estágio', label: 'Oportunidades de Estágio' },
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      renderBlogPosts();
+    });
+
+    function renderCategories() {
+      const container = document.getElementById('blog-categories');
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat.id === currentCategory;
+        return `
+          <button
+            onclick="setCategory('${cat.id}')"
+            class="px-4 py-1.5 text-xs font-bold rounded transition-all shrink-0 cursor-pointer border ${
+              isActive
+                ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
+                : 'bg-[#121212] text-slate-400 border-slate-800 hover:bg-[#1a1a1a] hover:text-white'
+            }"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(catId) {
+      currentCategory = catId;
+      renderCategories();
+      renderBlogPosts();
+    }
+
+    function renderBlogPosts() {
+      const posts = getPosts();
+      
+      const filtered = currentCategory === 'all'
+        ? posts
+        : posts.filter(post => post.category === currentCategory);
+
+      const grid = document.getElementById('blog-posts-grid');
+
+      if (filtered.length > 0) {
+        grid.innerHTML = filtered.map(post => {
+          const formattedDate = new Date(post.date).toLocaleDateString('pt-BR');
+          // Strip out markdown formatting syntax for clean text preview
+          const cleanText = post.content.replace(/[#*`_]/g, '');
+
+          return `
+            <article
+              onclick="window.location.href='post.html?id=${post.id}'"
+              class="bg-[#121212] border border-slate-800/80 hover:border-slate-700/80 rounded overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col h-full cursor-pointer group"
+            >
+              <!-- Cover Image -->
+              <div class="h-48 overflow-hidden bg-[#0c0c0c] relative border-b border-slate-850">
+                <img
+                  src="${post.image}"
+                  alt="${post.title}"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-80"
+                />
+                <span class="absolute top-3 left-3 text-[10px] font-bold text-emerald-400 bg-[#0c0c0c]/90 border border-emerald-500/15 px-2.5 py-0.5 rounded uppercase tracking-wider backdrop-blur-xs">
+                  ${post.category}
+                </span>
+              </div>
+
+              <!-- Content -->
+              <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                  <div class="flex items-center text-[10px] text-slate-500 font-semibold space-x-3">
+                    <span class="flex items-center">
+                      <i data-lucide="calendar" class="w-3.5 h-3.5 mr-1"></i>
+                      ${formattedDate}
+                    </span>
+                    <span class="flex items-center">
+                      <i data-lucide="user" class="w-3.5 h-3.5 mr-1"></i>
+                      Redação VagasPIX
+                    </span>
+                  </div>
+
+                  <h2 class="text-base font-bold text-white line-clamp-2 font-display group-hover:text-emerald-400 transition-colors">
+                    ${post.title}
+                  </h2>
+
+                  <p class="text-slate-400 text-xs line-clamp-3 leading-relaxed font-medium">
+                    ${cleanText}
+                  </p>
+                </div>
+
+                <div class="border-t border-slate-800/60 pt-4 flex justify-between items-center text-xs font-bold text-emerald-400 group-hover:text-emerald-300">
+                  <span>Ler Artigo Completo</span>
+                  <i data-lucide="chevron-right" class="w-4 h-4 translate-x-0 group-hover:translate-x-1 transition-transform"></i>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } else {
+        grid.innerHTML = `
+          <div class="col-span-3 bg-[#121212] rounded border border-slate-800 p-12 text-center text-slate-500 font-medium">
+            Nenhum artigo publicado nesta categoria no momento.
+          </div>
+        `;
+      }
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+  </script>
+</body>
+</html>

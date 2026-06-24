@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "Job": {
+      "title": "Job",
+      "description": "Represents an employment opportunity posted on the portal",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "company": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "salary": { "type": "string" },
+        "contractType": { "type": "string" },
+        "description": { "type": "string" },
+        "requirements": { "type": "array" },
+        "benefits": { "type": "array" },
+        "workHours": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "endDate": { "type": "string" },
+        "applicationFee": { "type": "number" },
+        "views": { "type": "integer" },
+        "isFeatured": { "type": "boolean" },
+        "isPinned": { "type": "boolean" },
+        "image": { "type": "string" },
+        "vacanciesCount": { "type": "integer" }
+      },
+      "required": ["id", "title", "company", "contractType", "salary"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Represents a career guidance or news article on the blog",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "image": { "type": "string" },
+        "category": { "type": "string" },
+        "date": { "type": "string" },
+        "content": { "type": "string" }
+      },
+      "required": ["id", "title", "content"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Represents a candidate application for a specific job",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "jobId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "jobCompany": { "type": "string" },
+        "candidateName": { "type": "string" },
+        "candidateCpf": { "type": "string" },
+        "candidatePhone": { "type": "string" },
+        "candidateEmail": { "type": "string" },
+        "candidateCity": { "type": "string" },
+        "candidateState": { "type": "string" },
+        "cvFileName": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "jobId", "candidateName", "candidateEmail"]
+    },
+    "AppStats": {
+      "title": "AppStats",
+      "description": "Metrics tracker for jobs, partner companies, and candidates",
+      "type": "object",
+      "properties": {
+        "totalJobs": { "type": "integer" },
+        "totalCompanies": { "type": "integer" },
+        "totalCandidates": { "type": "integer" }
+      },
+      "required": ["totalJobs", "totalCompanies", "totalCandidates"]
+    },
+    "SystemConfig": {
+      "title": "SystemConfig",
+      "description": "Portal branding, colors, fees, and text settings",
+      "type": "object",
+      "properties": {
+        "portalName": { "type": "string" },
+        "logoIcon": { "type": "string" },
+        "logoText": { "type": "string" },
+        "primaryColor": { "type": "string" },
+        "accentColor": { "type": "string" },
+        "adminPassword": { "type": "string" },
+        "bannerTitle": { "type": "string" },
+        "bannerSubtitle": { "type": "string" },
+        "bannerBg": { "type": "string" },
+        "slides": { "type": "array" },
+        "footerText": { "type": "string" },
+        "footerCnpj": { "type": "string" },
+        "footerCopyright": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "socialFacebook": { "type": "string" },
+        "socialInstagram": { "type": "string" },
+        "socialLinkedin": { "type": "string" },
+        "socialTwitter": { "type": "string" },
+        "globalFee": { "type": "number" },
+        "pixKey": { "type": "string" },
+        "pixQrText": { "type": "string" },
+        "pixQrCodeImg": { "type": "string" },
+        "candidateMessageSuccess": { "type": "string" },
+        "candidateOrientationText": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/Job" },
+      "description": "Collection of all open job positions"
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Collection of all blog posts and career tips"
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Collection of candidate job applications"
+    },
+    "/config/system": {
+      "schema": { "$ref": "#/entities/SystemConfig" },
+      "description": "Single document representing global site settings"
+    },
+    "/config/stats": {
+      "schema": { "$ref": "#/entities/AppStats" },
+      "description": "Single document tracking the portal statistics"
+    }
+  }
+}
