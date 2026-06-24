@@ -692,6 +692,10 @@
       document.getElementById('modal-pix-orientation').innerText = config.candidateOrientationText || 'Escaneie o QR Code abaixo para efetivar a inscrição.';
       document.getElementById('modal-qr-code-img').src = config.pixQrCodeImg || 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(config.pixQrText || '');
       document.getElementById('modal-pix-key-span').innerText = config.pixKey || 'pix@empresa.com.br';
+      
+      // Step 3 success message
+      const successMsg = document.querySelector('#modal-step-3 p');
+      if (successMsg) successMsg.innerHTML = (config.candidateMessageSuccess || 'Seu currículo foi enviado com sucesso! Fique atento ao seu e-mail e telefone para as próximas etapas do processo seletivo.').replace(/\n/g, '<br>');
 
       // Reset modal dimensions
       const card = document.getElementById('pix-modal-card');

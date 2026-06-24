@@ -88,6 +88,12 @@
 
       <!-- SLIDER / CARROSSEL EM DESTAQUE -->
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Carousel Header (Configurable) -->
+        <div id="carousel-header" class="mb-8 space-y-2 hidden">
+          <h2 id="carousel-section-title" class="font-bold font-display tracking-tight leading-tight"></h2>
+          <p id="carousel-section-subtitle" class="text-slate-400 text-xs sm:text-sm font-medium"></p>
+        </div>
+
         <div class="relative bg-[#121212] rounded-xl overflow-hidden border border-slate-800/80 shadow-2xl h-[280px] sm:h-[350px]">
           <!-- Slides Wrapper -->
           <div id="carousel-slides" class="w-full h-full relative">
@@ -265,9 +271,28 @@
       document.getElementById('stat-candidates').innerText = stats.totalCandidates;
 
       // Slideshow Setup
-      slidesData = config.slides || [];
+      const carouselHeader = document.getElementById('carousel-header');
+      if (config.carouselTitleActive) {
+        carouselHeader.classList.remove('hidden');
+        const cTitle = document.getElementById('carousel-section-title');
+        const cSubtitle = document.getElementById('carousel-section-subtitle');
+        
+        cTitle.innerText = config.carouselSectionTitle || '';
+        cSubtitle.innerText = config.carouselSectionSubtitle || '';
+        
+        // Alignment
+        carouselHeader.className = `mb-8 space-y-2 ${config.carouselTextAlign === 'center' ? 'text-center' : config.carouselTextAlign === 'right' ? 'text-right' : 'text-left'}`;
+        
+        // Style
+        cTitle.style.color = config.carouselTextColor || '#ffffff';
+        cTitle.className = `font-bold font-display tracking-tight leading-tight ${config.carouselFontSize || 'text-2xl'}`;
+      } else {
+        carouselHeader.classList.add('hidden');
+      }
+
+      slidesData = (config.slides || []).filter(s => s.isActive !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
       renderSlides();
-      startSlideshowAutoToggle();
+      startSlideshowAutoToggle(config.carouselTransitionTime || 6000);
 
       // Blog Widget Setup
       renderBlogWidget();
@@ -329,12 +354,14 @@
       renderSlides();
     }
 
-    function startSlideshowAutoToggle() {
-      setInterval(() => {
+    let slideshowInterval;
+    function startSlideshowAutoToggle(duration) {
+      if (slideshowInterval) clearInterval(slideshowInterval);
+      slideshowInterval = setInterval(() => {
         if (slidesData.length > 1) {
           nextSlide();
         }
-      }, 6000);
+      }, duration || 6000);
     }
 
     // --- BLOG WIDGET ---

@@ -234,11 +234,11 @@ Compilamos as melhores dicas de supervisores de recursos humanos das principais 
 
 // --- DYNAMIC SYSTEM CONFIGURATION & THEMING ---
 const DEFAULT_CONFIG = {
-  portalName: 'VagasPIX',
-  portalSlogan: 'A maior e mais segura plataforma de intermediação de vagas.',
-  portalDescription: 'Plataforma líder em recrutamento transparente e contratação ágil com PIX garantido.',
+  portalName: 'VagasAGreste',
+  portalSlogan: 'A maior e mais segura plataforma de intermediação de vagas no Agreste.',
+  portalDescription: 'Plataforma líder em recrutamento transparente e contratação ágil no Agreste com PIX garantido.',
   logoIcon: 'briefcase',
-  logoText: 'Vagas<span class="text-emerald-500">PIX</span>',
+  logoText: 'Vagas<span class="text-emerald-500">AGreste</span>',
   logoImg: '',
   logoSize: 100,
   faviconImg: '',
@@ -255,6 +255,13 @@ const DEFAULT_CONFIG = {
   bannerBg: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1600',
   homepageText: 'Simplificamos a conexão entre candidatos e empresas qualificadas em todo o país.',
   welcomeMessage: 'Seja bem-vindo ao portal oficial VagasPIX!',
+  carouselSectionTitle: 'Empresas Parceiras',
+  carouselSectionSubtitle: 'Confira as empresas que estão contratando agora através de nossa plataforma.',
+  carouselTitleActive: true,
+  carouselTextAlign: 'center',
+  carouselTextColor: '#ffffff',
+  carouselFontSize: 'text-2xl',
+  carouselTransitionTime: 6000,
   slides: [
     {
       id: 'slide-1',
@@ -883,12 +890,43 @@ initializeFirebaseAndSync();
 
 // --- NAV BAR & FOOTER INJECTIONS ---
 document.addEventListener('DOMContentLoaded', () => {
+  const config = getSystemConfig();
+  updateGlobalBranding(config);
   injectNavbar();
   injectFooter();
   setupMobileMenu();
   updateNavbarFavoritesBadge();
   initPopupsAndNotifications();
 });
+
+function updateGlobalBranding(config) {
+  const name = config.portalName || 'VagasPIX';
+  const slogan = config.portalSlogan || '';
+  
+  // Update Document Title (Page Name - Portal Name)
+  const currentTitle = document.title;
+  if (currentTitle.includes('VagasPIX')) {
+    document.title = currentTitle.replace('VagasPIX', name);
+  } else if (!currentTitle.includes(name)) {
+    document.title = `${currentTitle} - ${name}`;
+  }
+
+  // Update Hero elements if they exist
+  const heroTitle = document.getElementById('hero-title');
+  if (heroTitle && !heroTitle.innerHTML.trim()) {
+    heroTitle.innerHTML = config.bannerTitle || `Seu próximo emprego está a um <span class="text-emerald-400 bg-[#121212]/80 px-3 py-1 rounded border border-emerald-500/20 shadow-lg font-mono">PIX</span> de distância`;
+  }
+  
+  const heroSubtitle = document.getElementById('hero-subtitle');
+  if (heroSubtitle && !heroSubtitle.innerHTML.trim()) {
+    heroSubtitle.innerHTML = config.bannerSubtitle || 'A maior e mais segura plataforma de recrutamento e divulgação com intermediação garantida via PIX.';
+  }
+
+  const heroSection = document.getElementById('hero-banner');
+  if (heroSection && config.bannerBg) {
+    heroSection.style.backgroundImage = `url('${config.bannerBg}')`;
+  }
+}
 
 function injectNavbar() {
   const container = document.getElementById('navbar-container');
@@ -950,7 +988,8 @@ function injectNavbar() {
           </a>
 
           <!-- Admin Portal CTA (Discreet Link) -->
-          <a href="admin.html" class="flex items-center space-x-1 ml-2 text-[10px] text-slate-600 hover:text-slate-400 uppercase tracking-widest font-mono transition-colors pl-2 border-l border-slate-800" title="Acesso Administrativo">
+          <!-- Admin Portal CTA (Discreet Link) -->
+          <a href="admin.html" class="flex items-center space-x-1 ml-2 text-[10px] text-slate-900/0 hover:text-slate-400 uppercase tracking-widest font-mono transition-colors pl-2 border-l border-slate-800" title="Acesso Administrativo">
             <span>ADM</span>
           </a>
         </div>
@@ -988,7 +1027,7 @@ function injectNavbar() {
         <span>Contato</span>
       </a>
       <div class="border-t border-slate-800 my-2 pt-2"></div>
-      <a href="admin.html" class="w-full text-left flex items-center space-x-2 px-4 py-3 rounded text-xs font-mono text-slate-500 hover:text-slate-300">
+      <a href="admin.html" class="w-full text-left flex items-center space-x-2 px-4 py-3 rounded text-xs font-mono text-slate-900/0 hover:text-slate-300">
         <span>Acesso ADM</span>
       </a>
     </div>
@@ -1102,7 +1141,7 @@ function injectFooter() {
             <li><a href="index.html" class="hover:text-emerald-400 transition-colors">Início</a></li>
             <li><a href="vagas.html" class="hover:text-emerald-400 transition-colors">Buscar Vagas</a></li>
             <li><a href="blog.html" class="hover:text-emerald-400 transition-colors">Blog de Carreira</a></li>
-            <li><a href="admin.html" class="hover:text-emerald-400 transition-colors text-slate-500">Painel Administrativo</a></li>
+            <li><a href="admin.html" class="hover:text-emerald-400 transition-colors text-slate-900/0">Painel Administrativo</a></li>
           </ul>
         </div>
 

@@ -747,6 +747,11 @@
             <span>Acesso & Segurança</span>
           </button>
 
+          <button type="button" onclick="setSettingSection('pix')" id="btn-cfg-pix" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+            <i data-lucide="qr-code" class="w-4 h-4 shrink-0"></i>
+            <span>Pagamento PIX</span>
+          </button>
+
           <div class="text-[9px] font-bold text-slate-500 uppercase tracking-widest pt-2 px-1 border-t border-slate-850/65 mt-2">Integrações</div>
           <button type="button" onclick="setSettingSection('pagamento')" id="btn-cfg-pagamento" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
             <i data-lucide="credit-card" class="w-4 h-4 shrink-0"></i>
@@ -1349,6 +1354,119 @@
                 </div>
               </div>
 
+              <!-- Section PIX: Pagamento PIX Direto -->
+              <div id="cfg-section-pix" class="space-y-6 hidden animate-fade-in">
+                <div>
+                  <h3 class="text-sm font-bold text-white font-display flex items-center space-x-1.5">
+                    <i data-lucide="qr-code" class="w-4.5 h-4.5 text-emerald-400"></i>
+                    <span>Configuração PIX Direto</span>
+                  </h3>
+                  <p class="text-[11px] text-slate-450 mt-1">Configure os dados de recebimento via PIX para as inscrições do portal.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <!-- Form Fields -->
+                  <div class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">Chave PIX (E-mail, CPF, Aleatória)</label>
+                        <input id="cfg-pix-key" type="text" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" oninput="updatePixPreview()" />
+                      </div>
+                      <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">Taxa de Inscrição Global (R$)</label>
+                        <input id="cfg-global-fee" type="number" step="0.01" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c] font-mono" oninput="updatePixPreview()" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-400 mb-1">Conteúdo do QR Code (Copia e Cola)</label>
+                      <textarea id="cfg-pix-qr-text" rows="2" class="w-full p-2 rounded border border-slate-800 text-[10px] text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c] font-mono" oninput="updatePixPreview()"></textarea>
+                    </div>
+
+                    <!-- QR CODE IMAGE UPLOAD -->
+                    <div class="space-y-2">
+                      <div class="flex justify-between items-center text-[11px] font-semibold text-slate-400">
+                        <span>Imagem do QR Code Estático</span>
+                        <span class="text-slate-550 font-normal">Máx. 512KB (PNG/JPG)</span>
+                      </div>
+                      <div class="flex items-center space-x-4 bg-[#0c0c0c] p-3 rounded border border-slate-800">
+                        <div class="w-16 h-16 bg-white border border-slate-200 rounded flex items-center justify-center overflow-hidden shrink-0">
+                          <img id="cfg-pix-qr-img-preview" src="" class="w-full h-full object-contain hidden" />
+                          <span id="cfg-pix-qr-img-placeholder" class="text-[9px] text-slate-400 uppercase font-mono">Sem QR</span>
+                        </div>
+                        <div class="flex-1">
+                          <label class="flex flex-col items-center justify-center border border-dashed border-slate-800 hover:border-emerald-500 rounded px-4 py-2 bg-black cursor-pointer transition-colors text-center">
+                            <i data-lucide="upload-cloud" class="w-4 h-4 text-slate-500 mb-0.5"></i>
+                            <span class="text-[10px] text-slate-400 font-bold">Enviar QR Code</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(this, 'cfg-pix-qr-img', 'cfg-pix-qr-img-preview', 'cfg-pix-qr-img-placeholder', 512 * 1024); setTimeout(updatePixPreview, 100);" />
+                          </label>
+                          <input id="cfg-pix-qr-img" type="hidden" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-400 mb-1">Texto de Orientação ao Candidato</label>
+                      <textarea id="cfg-candidate-orient" rows="2" class="w-full p-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" oninput="updatePixPreview()"></textarea>
+                    </div>
+
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-400 mb-1">Mensagem de Sucesso (Após Inscrição)</label>
+                      <textarea id="cfg-candidate-success-msg" rows="2" class="w-full p-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"></textarea>
+                    </div>
+                  </div>
+
+                  <!-- Real-time Preview Pane -->
+                  <div class="space-y-3">
+                    <span class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest text-center">Prévia do Modal de Pagamento</span>
+                    <div class="bg-black/40 rounded-xl border border-slate-800 p-6 flex flex-col items-center space-y-4 shadow-2xl relative overflow-hidden">
+                      <div class="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
+                      
+                      <div class="bg-emerald-500/10 border border-emerald-500/15 rounded inline-flex items-center space-x-2 text-emerald-400 text-[10px] font-medium px-2.5 py-1">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0 text-emerald-400"></i>
+                        <span id="preview-pix-orientation">Escaneie o QR Code abaixo para efetivar a inscrição.</span>
+                      </div>
+
+                      <div class="bg-[#0c0c0c] rounded p-3 border border-slate-800 w-full text-center">
+                        <p class="text-slate-500 text-[9px] font-semibold uppercase tracking-wider">Valor Cobrado</p>
+                        <p id="preview-fee-text" class="text-2xl font-bold text-white mt-0.5 font-display font-mono">
+                          R$ 0,00
+                        </p>
+                        <div class="mt-1 text-[9px] text-slate-500 font-medium">
+                          Taxa de inscrição única para a vaga
+                        </div>
+                      </div>
+
+                      <div class="flex justify-center">
+                        <div class="p-2 bg-white border border-slate-200 rounded">
+                          <img id="preview-qr-img" src="" alt="QR Code PIX" class="w-32 h-32 object-contain" />
+                          <div id="preview-qr-placeholder" class="w-32 h-32 flex items-center justify-center bg-slate-100 text-slate-300 text-[8px] font-mono uppercase">Sem QR Code</div>
+                        </div>
+                      </div>
+
+                      <div class="w-full space-y-1.5">
+                        <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wider text-center">Chave Copie e Cole</label>
+                        <div class="flex items-center space-x-2 bg-[#0c0c0c] border border-slate-800 rounded p-2 max-w-xs mx-auto">
+                          <span id="preview-pix-key" class="text-[10px] text-slate-300 truncate flex-1 text-left font-mono">
+                            -
+                          </span>
+                          <div class="p-1.5 bg-[#121212] border border-slate-800 text-slate-400 rounded">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="w-full pt-2">
+                        <div class="w-full bg-emerald-600 text-white font-bold py-2 rounded text-[10px] flex items-center justify-center space-x-1.5 opacity-80">
+                          <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                          <span>Simular Confirmação do PIX</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <!-- Section 10: Página de Pagamento -->
               <div id="cfg-section-pagamento" class="space-y-6 hidden animate-fade-in">
                 <div>
@@ -1467,6 +1585,66 @@
                 </button>
               </div>
 
+              <!-- Carousel Header Settings -->
+              <div class="bg-[#121212]/60 p-4 rounded-xl border border-slate-800 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Configuração do Cabeçalho da Seção</h4>
+                  <div class="flex items-center space-x-2">
+                    <span class="text-[10px] font-bold text-slate-500">Ativar Título</span>
+                    <select id="cfg-carousel-title-active" class="bg-[#0c0c0c] border border-slate-800 text-white text-[10px] px-2 py-1 rounded">
+                      <option value="true">Sim</option>
+                      <option value="false">Não</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Título da Seção</label>
+                    <input id="cfg-carousel-section-title" type="text" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white bg-[#0c0c0c] focus:border-emerald-500 outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Subtítulo da Seção</label>
+                    <input id="cfg-carousel-section-subtitle" type="text" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white bg-[#0c0c0c] focus:border-emerald-500 outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Alinhamento</label>
+                    <select id="cfg-carousel-text-align" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white bg-[#0c0c0c] focus:border-emerald-500 outline-none">
+                      <option value="left">Esquerda</option>
+                      <option value="center">Centralizado</option>
+                      <option value="right">Direita</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Cor do Texto</label>
+                    <input id="cfg-carousel-text-color" type="color" class="w-full h-8 px-1 py-0.5 rounded border border-slate-800 bg-[#0c0c0c] cursor-pointer" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Tamanho da Fonte</label>
+                    <select id="cfg-carousel-font-size" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white bg-[#0c0c0c] focus:border-emerald-500 outline-none">
+                      <option value="text-lg">Pequeno</option>
+                      <option value="text-xl">Médio</option>
+                      <option value="text-2xl">Grande</option>
+                      <option value="text-3xl">Extra Grande</option>
+                      <option value="text-4xl">Gigante</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Tempo de Transição (ms)</label>
+                    <input id="cfg-carousel-transition-time" type="number" step="500" min="1000" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white bg-[#0c0c0c] focus:border-emerald-500 outline-none font-mono" />
+                  </div>
+                </div>
+                
+                <div class="flex justify-end">
+                  <button type="button" onclick="saveCarouselHeaderSettings()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold py-1.5 px-4 rounded transition-colors border-0">
+                    Salvar Cabeçalho do Carrossel
+                  </button>
+                </div>
+              </div>
+
               <!-- List of dynamic slides -->
               <div id="slides-list-container" class="space-y-4 max-h-[550px] overflow-y-auto pr-1">
                 <!-- Loaded dynamically -->
@@ -1496,7 +1674,7 @@
       currentSettingSection = sectionId;
 
       // List of all sections
-      const sections = ['identidade', 'cores', 'banner', 'textos', 'contato', 'financeiro', 'estatisticas', 'slides', 'popups', 'seguranca', 'pagamento'];
+      const sections = ['identidade', 'cores', 'banner', 'textos', 'contato', 'financeiro', 'estatisticas', 'slides', 'popups', 'seguranca', 'pagamento', 'pix'];
 
       sections.forEach(sec => {
         const el = document.getElementById('cfg-section-' + sec);
@@ -1524,7 +1702,7 @@
       }
 
       // Hide or show main form submit row based on whether active section is inside the main form
-      const mainFormSections = ['identidade', 'cores', 'banner', 'textos', 'contato', 'financeiro', 'popups', 'seguranca', 'pagamento'];
+      const mainFormSections = ['identidade', 'cores', 'banner', 'textos', 'contato', 'financeiro', 'popups', 'seguranca', 'pagamento', 'pix'];
       const submitRow = document.getElementById('cfg-submit-row');
       if (submitRow) {
         if (mainFormSections.includes(sectionId)) {
@@ -1533,6 +1711,9 @@
           submitRow.classList.add('hidden');
         }
       }
+
+      // Real-time preview triggers
+      if (sectionId === 'pix') updatePixPreview();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -2461,6 +2642,15 @@
       document.getElementById('cfg-welcome-message').value = config.welcomeMessage || '';
       document.getElementById('cfg-homepage-text').value = config.homepageText || '';
 
+      // Carousel Header Settings
+      document.getElementById('cfg-carousel-section-title').value = config.carouselSectionTitle || '';
+      document.getElementById('cfg-carousel-section-subtitle').value = config.carouselSectionSubtitle || '';
+      document.getElementById('cfg-carousel-title-active').value = String(config.carouselTitleActive !== false);
+      document.getElementById('cfg-carousel-text-align').value = config.carouselTextAlign || 'center';
+      document.getElementById('cfg-carousel-text-color').value = config.carouselTextColor || '#ffffff';
+      document.getElementById('cfg-carousel-font-size').value = config.carouselFontSize || 'text-2xl';
+      document.getElementById('cfg-carousel-transition-time').value = config.carouselTransitionTime || 6000;
+
       // Load Pix QR & Preview
       const pixKeyInput = document.getElementById('cfg-pix-key');
       if (pixKeyInput) {
@@ -2494,6 +2684,9 @@
       // Admin Credentials
       document.getElementById('cfg-admin-username').value = config.adminUsername || 'admin';
       document.getElementById('cfg-admin-password').value = config.adminPassword || 'admin';
+
+      // Update previews
+      updatePixPreview();
 
       // Popups, Push Notifications, and Notices Configuration Loading
       document.getElementById('cfg-popup-enabled').value = String(config.popupEnabled || 'false');
@@ -2581,6 +2774,20 @@
       showToast('Estatísticas do portal atualizadas!', 'success');
     }
 
+    function saveCarouselHeaderSettings() {
+      const config = getSystemConfig();
+      config.carouselSectionTitle = document.getElementById('cfg-carousel-section-title').value.trim();
+      config.carouselSectionSubtitle = document.getElementById('cfg-carousel-section-subtitle').value.trim();
+      config.carouselTitleActive = document.getElementById('cfg-carousel-title-active').value === 'true';
+      config.carouselTextAlign = document.getElementById('cfg-carousel-text-align').value;
+      config.carouselTextColor = document.getElementById('cfg-carousel-text-color').value;
+      config.carouselFontSize = document.getElementById('cfg-carousel-font-size').value;
+      config.carouselTransitionTime = parseInt(document.getElementById('cfg-carousel-transition-time').value, 10) || 6000;
+      
+      saveSystemConfig(config);
+      showToast('Cabeçalho do carrossel atualizado!', 'success');
+    }
+
     function saveSystemConfigParameters() {
       const config = getSystemConfig();
 
@@ -2664,45 +2871,114 @@
       const config = getSystemConfig();
       const slides = config.slides || [];
       const container = document.getElementById('slides-list-container');
+      
+      // Sort for manager too
+      const sortedSlides = [...slides].sort((a, b) => (a.order || 0) - (b.order || 0));
 
-      if (slides.length > 0) {
-        container.innerHTML = slides.map((slide, idx) => `
-          <div class="bg-[#0c0c0c] p-3 rounded border border-slate-850 space-y-2.5">
+      if (sortedSlides.length > 0) {
+        container.innerHTML = sortedSlides.map((slide, idx) => {
+          const originalIdx = slides.findIndex(s => s.id === slide.id);
+          return `
+          <div class="bg-[#0c0c0c] p-4 rounded border border-slate-850 space-y-3 relative group">
             <div class="flex justify-between items-center text-xs">
-              <span class="font-bold text-slate-400">Slide #${idx + 1}</span>
-              <button onclick="deleteSlide(${idx})" class="p-1 text-slate-500 hover:text-red-400 rounded transition-colors cursor-pointer bg-transparent border-0" title="Excluir Slide">
-                <i data-lucide="trash" class="w-3.5 h-3.5"></i>
-              </button>
+              <div class="flex items-center space-x-2">
+                <span class="w-5 h-5 rounded bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold text-[10px]">${slide.order || 0}</span>
+                <span class="font-bold text-slate-400">Slide: ${slide.title || 'Sem título'}</span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <select onchange="updateSlideProperty(${originalIdx}, 'isActive', this.value === 'true')" class="bg-[#121212] border border-slate-800 text-white text-[9px] px-1.5 py-0.5 rounded outline-none">
+                  <option value="true" ${slide.isActive !== false ? 'selected' : ''}>Ativo</option>
+                  <option value="false" ${slide.isActive === false ? 'selected' : ''}>Inativo</option>
+                </select>
+                <button onclick="deleteSlide(${originalIdx})" class="p-1 text-slate-500 hover:text-red-400 rounded transition-colors cursor-pointer bg-transparent border-0" title="Excluir Slide">
+                  <i data-lucide="trash" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
             </div>
 
-            <div class="space-y-1.5 text-xs">
-              <input type="text" onchange="updateSlideProperty(${idx}, 'title', this.value)" value="${slide.title}" placeholder="Título principal" class="w-full px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none focus:border-emerald-500" />
-              <input type="text" onchange="updateSlideProperty(${idx}, 'subtitle', this.value)" value="${slide.subtitle}" placeholder="Subtítulo" class="w-full px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none focus:border-emerald-500" />
-              <input type="url" onchange="updateSlideProperty(${idx}, 'image', this.value)" value="${slide.image}" placeholder="URL da Imagem de fundo" class="w-full px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none focus:border-emerald-500" />
-              <div class="grid grid-cols-2 gap-2">
-                <input type="text" onchange="updateSlideProperty(${idx}, 'ctaText', this.value)" value="${slide.ctaText || 'Ver Vagas'}" placeholder="Texto do botão" class="px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none" />
-                <input type="text" onchange="updateSlideProperty(${idx}, 'ctaLink', this.value)" value="${slide.ctaLink || 'vagas.html'}" placeholder="Link do botão" class="px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none" />
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <!-- Image Section -->
+              <div class="space-y-2">
+                <div class="w-full h-24 bg-slate-900 rounded border border-slate-800 flex items-center justify-center overflow-hidden relative">
+                  <img id="slide-img-preview-${slide.id}" src="${slide.image}" class="w-full h-full object-cover" />
+                  <label class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center cursor-pointer transition-opacity">
+                    <i data-lucide="upload" class="w-5 h-5 text-white mb-1"></i>
+                    <span class="text-[9px] text-white font-bold uppercase">Trocar Imagem</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="handleSlideImageUpload(this, ${originalIdx}, 'slide-img-preview-${slide.id}')" />
+                  </label>
+                </div>
+                <div class="flex flex-col space-y-1">
+                  <label class="text-[9px] font-bold text-slate-550 uppercase tracking-widest">Ordem de Exibição</label>
+                  <input type="number" onchange="updateSlideProperty(${originalIdx}, 'order', parseInt(this.value, 10))" value="${slide.order || 0}" class="w-full px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none" />
+                </div>
+              </div>
+
+              <!-- Content Section -->
+              <div class="md:col-span-2 space-y-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div class="space-y-1">
+                    <label class="text-[9px] font-bold text-slate-550 uppercase tracking-widest">Título Principal</label>
+                    <input type="text" onchange="updateSlideProperty(${originalIdx}, 'title', this.value)" value="${slide.title}" class="w-full px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none focus:border-emerald-500" />
+                  </div>
+                  <div class="space-y-1">
+                    <label class="text-[9px] font-bold text-slate-550 uppercase tracking-widest">Subtítulo / Descrição</label>
+                    <input type="text" onchange="updateSlideProperty(${originalIdx}, 'subtitle', this.value)" value="${slide.subtitle}" class="w-full px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none focus:border-emerald-500" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div class="space-y-1">
+                    <label class="text-[9px] font-bold text-slate-550 uppercase tracking-widest">Texto do Botão (CTA)</label>
+                    <input type="text" onchange="updateSlideProperty(${originalIdx}, 'ctaText', this.value)" value="${slide.ctaText || 'Ver Vagas'}" class="w-full px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none" />
+                  </div>
+                  <div class="space-y-1">
+                    <label class="text-[9px] font-bold text-slate-550 uppercase tracking-widest">Link de Destino</label>
+                    <input type="text" onchange="updateSlideProperty(${originalIdx}, 'ctaLink', this.value)" value="${slide.ctaLink || 'vagas.html'}" class="w-full px-2 py-1 rounded border border-slate-800 text-[11px] text-white bg-[#121212] focus:outline-none" />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        `).join('');
+        `; }).join('');
       } else {
         container.innerHTML = `<p class="text-[11px] text-slate-550 text-center py-4">Nenhum slide cadastrado no carrossel.</p>`;
       }
       if (window.lucide) lucide.createIcons();
     }
 
+    function handleSlideImageUpload(input, slideIdx, previewId) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        if (file.size > 1024 * 1024) { // 1MB limit for slides
+          showToast('Imagem muito grande. Limite de 1MB.', 'danger');
+          return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const base64 = e.target.result;
+          document.getElementById(previewId).src = base64;
+          updateSlideProperty(slideIdx, 'image', base64);
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
     function addNewSlideToManager() {
       const config = getSystemConfig();
       if (!config.slides) config.slides = [];
       
+      const nextOrder = config.slides.length > 0 ? Math.max(...config.slides.map(s => s.order || 0)) + 1 : 1;
+
       const newSlide = {
         id: 'slide-' + Date.now(),
-        title: 'Novo Slide de Oportunidades',
-        subtitle: 'Inscreva-se hoje nas melhores empresas com taxas de intermediação reduzidas.',
+        title: 'Novo Slide',
+        subtitle: 'Descrição do novo slide de oportunidades.',
         image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1200',
-        ctaText: 'Inscreva-se Já',
-        ctaLink: 'vagas.html'
+        ctaText: 'Ver Detalhes',
+        ctaLink: 'vagas.html',
+        order: nextOrder,
+        isActive: true
       };
 
       config.slides.push(newSlide);
@@ -2738,6 +3014,40 @@
       if (previewImg) {
         // Apply the same scale logic as the frontend
         previewImg.style.transform = `scale(${val / 100})`;
+      }
+    }
+
+    function updatePixPreview() {
+      const key = document.getElementById('cfg-pix-key').value || 'pix@empresa.com.br';
+      const fee = document.getElementById('cfg-global-fee').value || '14.90';
+      const orient = document.getElementById('cfg-candidate-orient').value || 'Escaneie o QR Code abaixo para efetivar a inscrição.';
+      const qrImg = document.getElementById('cfg-pix-qr-img').value;
+      const qrText = document.getElementById('cfg-pix-qr-text').value;
+
+      const pKey = document.getElementById('preview-pix-key');
+      const pFee = document.getElementById('preview-fee-text');
+      const pOrient = document.getElementById('preview-pix-orientation');
+
+      if (pKey) pKey.innerText = key;
+      if (pFee) pFee.innerText = `R$ ${parseFloat(fee).toFixed(2).replace('.', ',')}`;
+      if (pOrient) pOrient.innerText = orient;
+
+      const previewImg = document.getElementById('preview-qr-img');
+      const placeholder = document.getElementById('preview-qr-placeholder');
+
+      if (previewImg && placeholder) {
+        if (qrImg) {
+          previewImg.src = qrImg;
+          previewImg.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+        } else if (qrText) {
+          previewImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(qrText)}`;
+          previewImg.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+        } else {
+          previewImg.classList.add('hidden');
+          placeholder.classList.remove('hidden');
+        }
       }
     }
 
