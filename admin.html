@@ -84,58 +84,60 @@
     <div id="admin-dashboard-panel" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-fade-in">
       
       <!-- Admin header -->
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#121212] text-white rounded-xl p-6 border border-slate-800/80">
-        <div>
-          <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 border border-emerald-500/15 px-2.5 py-0.5 rounded">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#121212] text-white rounded-xl p-5 sm:p-6 border border-slate-800/80">
+        <div class="space-y-1">
+          <span class="text-[9px] sm:text-[10px] font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 border border-emerald-500/15 px-2.5 py-0.5 rounded inline-block">
             Painel Geral Autenticado
           </span>
-          <h1 class="text-xl sm:text-2xl font-bold font-display mt-1.5">Área Administrativa</h1>
-          <p class="text-xs text-slate-400 mt-0.5 font-medium">Controle e configure todo o portal de vagas, blog de carreira, candidatos e segurança PIX.</p>
+          <h1 class="text-lg sm:text-2xl font-bold font-display mt-1">Área Administrativa</h1>
+          <p class="text-[10px] sm:text-xs text-slate-450 font-medium leading-relaxed">Controle e configure todo o portal de vagas, blog de carreira, candidatos e segurança.</p>
         </div>
 
         <button
           onclick="handleAdminLogout()"
-          class="px-4 py-2 bg-[#1e1e1e] hover:bg-red-950/40 hover:text-red-300 hover:border-red-900 border border-slate-800 text-slate-300 font-bold text-xs rounded transition-colors cursor-pointer flex items-center space-x-1.5 self-stretch sm:self-auto justify-center"
+          class="px-4 py-2 bg-[#1e1e1e] hover:bg-red-950/40 hover:text-red-300 hover:border-red-900 border border-slate-800 text-slate-300 font-bold text-xs rounded-lg transition-all cursor-pointer flex items-center space-x-2 self-stretch sm:self-auto justify-center"
         >
           <i data-lucide="log-out" class="w-4 h-4"></i>
-          <span>Sair do Painel</span>
+          <span>Sair</span>
         </button>
       </div>
 
-      <!-- Admin Nav Tabs -->
-      <div class="flex items-center space-x-2 overflow-x-auto pb-2 border-b border-slate-900 scrollbar-none">
-        <button
-          id="tab-vagas"
-          onclick="setActiveTab('vagas')"
-          class="flex items-center space-x-2 px-4 py-1.5 rounded text-xs font-bold transition-colors shrink-0 cursor-pointer border bg-[#121212] text-slate-400 border-slate-800 hover:bg-[#1c1c1c] hover:text-white"
-        >
-          <i data-lucide="briefcase" class="w-4 h-4"></i>
-          <span>Gerenciar Vagas</span>
-        </button>
-        <button
-          id="tab-blog"
-          onclick="setActiveTab('blog')"
-          class="flex items-center space-x-2 px-4 py-1.5 rounded text-xs font-bold transition-colors shrink-0 cursor-pointer border bg-[#121212] text-slate-400 border-slate-800 hover:bg-[#1c1c1c] hover:text-white"
-        >
-          <i data-lucide="file-text" class="w-4 h-4"></i>
-          <span>Gerenciar Publicações</span>
-        </button>
-        <button
-          id="tab-candidaturas"
-          onclick="setActiveTab('candidaturas')"
-          class="flex items-center space-x-2 px-4 py-1.5 rounded text-xs font-bold transition-colors shrink-0 cursor-pointer border bg-[#121212] text-slate-400 border-slate-800 hover:bg-[#1c1c1c] hover:text-white"
-        >
-          <i data-lucide="users" class="w-4 h-4"></i>
-          <span>Candidatos Inscritos</span>
-        </button>
-        <button
-          id="tab-config"
-          onclick="setActiveTab('config')"
-          class="flex items-center space-x-2 px-4 py-1.5 rounded text-xs font-bold transition-colors shrink-0 cursor-pointer border bg-[#121212] text-slate-400 border-slate-800 hover:bg-[#1c1c1c] hover:text-white"
-        >
-          <i data-lucide="settings" class="w-4 h-4"></i>
-          <span>Configurações Gerais</span>
-        </button>
+      <!-- Admin Nav Tabs (Optimized for Mobile with Horizontal Scroll and App-like feel) -->
+      <div class="flex items-center space-x-2 overflow-x-auto pb-4 pt-1 px-1 -mx-4 sm:mx-0 sm:px-0 scrollbar-none snap-x sticky top-16 z-40 bg-[#080808]/80 backdrop-blur-md">
+        <div class="flex items-center space-x-2 px-4 sm:px-0">
+          <button
+            id="tab-vagas"
+            onclick="setActiveTab('vagas')"
+            class="flex items-center space-x-2 px-4 py-3 sm:py-2 rounded-xl sm:rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer border bg-[#121212] text-slate-400 border-slate-800 snap-start active:scale-95"
+          >
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <span>Vagas</span>
+          </button>
+          <button
+            id="tab-blog"
+            onclick="setActiveTab('blog')"
+            class="flex items-center space-x-2 px-4 py-3 sm:py-2 rounded-xl sm:rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer border bg-[#121212] text-slate-400 border-slate-800 snap-start active:scale-95"
+          >
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>Blog</span>
+          </button>
+          <button
+            id="tab-candidaturas"
+            onclick="setActiveTab('candidaturas')"
+            class="flex items-center space-x-2 px-4 py-3 sm:py-2 rounded-xl sm:rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer border bg-[#121212] text-slate-400 border-slate-800 snap-start active:scale-95"
+          >
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span>Candidatos</span>
+          </button>
+          <button
+            id="tab-config"
+            onclick="setActiveTab('config')"
+            class="flex items-center space-x-2 px-4 py-3 sm:py-2 rounded-xl sm:rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer border bg-[#121212] text-slate-400 border-slate-800 snap-start active:scale-95"
+          >
+            <i data-lucide="settings" class="w-4 h-4"></i>
+            <span>Ajustes</span>
+          </button>
+        </div>
       </div>
 
       <!-- TAB 1: VAGAS LIST -->
@@ -687,81 +689,79 @@
               </thead>
               <tbody id="apps-table-body" class="divide-y divide-slate-850 text-slate-300 font-medium">
                 <!-- Dynamically loaded -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 4: CONFIGURATION PANEL (Sidebar Tabs / Dynamic) -->
+               <!-- TAB 4: CONFIGURATION PANEL (Sidebar Tabs / Dynamic) -->
       <div id="view-config" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-6">
         
-        <!-- Left Column: Settings Sidebar Navigation -->
-        <div class="lg:col-span-1 space-y-2 bg-[#121212] p-4 rounded-xl border border-slate-800/80 h-fit">
-          <div class="px-2 py-1 mb-3">
+        <!-- Left Column: Settings Sidebar Navigation (App-like scroller on mobile) -->
+        <div class="lg:col-span-1 space-y-2 bg-[#121212] p-4 rounded-xl border border-slate-800/80 h-fit overflow-x-auto lg:overflow-visible flex flex-row lg:flex-col items-center lg:items-stretch space-x-2 lg:space-x-0 scrollbar-none snap-x">
+          <div class="px-2 py-1 mb-3 hidden lg:block">
             <h3 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Categorias de Ajustes</h3>
           </div>
           
-          <button type="button" onclick="setSettingSection('identidade')" id="btn-cfg-identidade" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
+          <button type="button" onclick="setSettingSection('identidade')" id="btn-cfg-identidade" class="flex-1 lg:w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[11px] lg:text-xs font-bold text-left transition-all cursor-pointer border border-transparent whitespace-nowrap active:scale-95 shrink-0 snap-start">
             <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
-            <span>Marca & Identidade</span>
+            <span>Identidade</span>
           </button>
           
-          <button type="button" onclick="setSettingSection('cores')" id="btn-cfg-cores" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+          <button type="button" onclick="setSettingSection('cores')" id="btn-cfg-cores" class="flex-1 lg:w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[11px] lg:text-xs font-bold text-left transition-all cursor-pointer border border-transparent whitespace-nowrap active:scale-95 shrink-0 snap-start">
             <i data-lucide="palette" class="w-4 h-4 shrink-0"></i>
-            <span>Paleta de Cores</span>
+            <span>Cores</span>
           </button>
           
-          <button type="button" onclick="setSettingSection('banner')" id="btn-cfg-banner" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+          <button type="button" onclick="setSettingSection('banner')" id="btn-cfg-banner" class="flex-1 lg:w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[11px] lg:text-xs font-bold text-left transition-all cursor-pointer border border-transparent whitespace-nowrap active:scale-95 shrink-0 snap-start">
             <i data-lucide="image" class="w-4 h-4 shrink-0"></i>
-            <span>Banner Principal</span>
+            <span>Banner</span>
           </button>
           
-          <button type="button" onclick="setSettingSection('textos')" id="btn-cfg-textos" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+          <button type="button" onclick="setSettingSection('textos')" id="btn-cfg-textos" class="flex-1 lg:w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[11px] lg:text-xs font-bold text-left transition-all cursor-pointer border border-transparent whitespace-nowrap active:scale-95 shrink-0 snap-start">
             <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
-            <span>Textos & Mensagens</span>
+            <span>Mensagens</span>
           </button>
           
-          <button type="button" onclick="setSettingSection('contato')" id="btn-cfg-contato" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+          <button type="button" onclick="setSettingSection('contato')" id="btn-cfg-contato" class="flex-1 lg:w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[11px] lg:text-xs font-bold text-left transition-all cursor-pointer border border-transparent whitespace-nowrap active:scale-95 shrink-0 snap-start">
             <i data-lucide="phone-call" class="w-4 h-4 shrink-0"></i>
-            <span>Canais de Contato</span>
+            <span>Contato</span>
           </button>
 
-          <button type="button" onclick="setSettingSection('estatisticas')" id="btn-cfg-estatisticas" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+          <button type="button" onclick="setSettingSection('estatisticas')" id="btn-cfg-estatisticas" class="flex-1 lg:w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[11px] lg:text-xs font-bold text-left transition-all cursor-pointer border border-transparent whitespace-nowrap active:scale-95 shrink-0 snap-start">
             <i data-lucide="bar-chart-2" class="w-4 h-4 shrink-0"></i>
-            <span>Métricas Fictícias</span>
+            <span>Métricas</span>
           </button>
 
-          <button type="button" onclick="setSettingSection('slides')" id="btn-cfg-slides" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+          <button type="button" onclick="setSettingSection('slides')" id="btn-cfg-slides" class="flex-1 lg:w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[11px] lg:text-xs font-bold text-left transition-all cursor-pointer border border-transparent whitespace-nowrap active:scale-95 shrink-0 snap-start">
             <i data-lucide="sliders" class="w-4 h-4 shrink-0"></i>
-            <span>Carrossel de Slides</span>
+            <span>Carrossel</span>
           </button>
 
-          <button type="button" onclick="setSettingSection('popups')" id="btn-cfg-popups" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+          <button type="button" onclick="setSettingSection('popups')" id="btn-cfg-popups" class="flex-1 lg:w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[11px] lg:text-xs font-bold text-left transition-all cursor-pointer border border-transparent whitespace-nowrap active:scale-95 shrink-0 snap-start">
             <i data-lucide="bell" class="w-4 h-4 shrink-0"></i>
-            <span>Pop-ups & Notificações</span>
+            <span>Notificações</span>
           </button>
           
-          <button type="button" onclick="setSettingSection('seguranca')" id="btn-cfg-seguranca" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+          <button type="button" onclick="setSettingSection('seguranca')" id="btn-cfg-seguranca" class="flex-1 lg:w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[11px] lg:text-xs font-bold text-left transition-all cursor-pointer border border-transparent whitespace-nowrap active:scale-95 shrink-0 snap-start">
             <i data-lucide="lock" class="w-4 h-4 shrink-0"></i>
-            <span>Acesso & Segurança</span>
+            <span>Segurança</span>
           </button>
 
-          <button type="button" onclick="setSettingSection('pix')" id="btn-cfg-pix" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
+          <button type="button" onclick="setSettingSection('pix')" id="btn-cfg-pix" class="flex-1 lg:w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[11px] lg:text-xs font-bold text-left transition-all cursor-pointer border border-transparent whitespace-nowrap active:scale-95 shrink-0 snap-start">
             <i data-lucide="qr-code" class="w-4 h-4 shrink-0"></i>
-            <span>Pagamento PIX</span>
+            <span>PIX</span>
+          </button>
+          
+          <button type="button" onclick="setSettingSection('pagamento')" id="btn-cfg-pagamento" class="flex-1 lg:w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[11px] lg:text-xs font-bold text-left transition-all cursor-pointer border border-transparent whitespace-nowrap active:scale-95 shrink-0 snap-start">
+            <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+            <span>Pagamento</span>
           </button>
 
-          <div class="text-[9px] font-bold text-slate-500 uppercase tracking-widest pt-2 px-1 border-t border-slate-850/65 mt-2">Integrações</div>
-          <button type="button" onclick="setSettingSection('pagamento')" id="btn-cfg-pagamento" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded text-xs font-bold text-left transition-all cursor-pointer border border-transparent bg-[#121212]/40 text-slate-400 hover:bg-[#1a1a1a] hover:text-white">
-            <i data-lucide="credit-card" class="w-4 h-4 shrink-0"></i>
-            <span>Pagamento Externo</span>
+          <button type="button" onclick="setSettingSection('seo')" id="btn-cfg-seo" class="flex-1 lg:w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[11px] lg:text-xs font-bold text-left transition-all cursor-pointer border border-transparent whitespace-nowrap active:scale-95 shrink-0 snap-start lg:bg-transparent text-slate-400 lg:hover:bg-[#1a1a1a]">
+            <i data-lucide="globe" class="w-4 h-4 shrink-0"></i>
+            <span>SEO</span>
           </button>
         </div>
         
         <!-- Right Column: Settings Content Pane -->
         <div class="lg:col-span-3 space-y-6">
-          <div class="bg-[#121212] p-6 rounded-xl border border-slate-800/80 shadow-xs space-y-6">
+          <div class="bg-[#121212] p-4 sm:p-6 rounded-xl border border-slate-800/80 shadow-xs space-y-6">
             
             <form id="system-config-form" class="space-y-6">
               
@@ -1407,7 +1407,7 @@
 
                     <div>
                       <label class="block text-[11px] font-semibold text-slate-400 mb-1">Texto de Orientação ao Candidato</label>
-                      <textarea id="cfg-candidate-orient" rows="2" class="w-full p-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" oninput="updatePixPreview()"></textarea>
+                      <textarea id="cfg-candidate-orient" rows="2" class="w-full p-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"></textarea>
                     </div>
 
                     <div>
@@ -1415,110 +1415,125 @@
                       <textarea id="cfg-candidate-success-msg" rows="2" class="w-full p-2 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]"></textarea>
                     </div>
                   </div>
-
-                  <!-- Real-time Preview Pane -->
-                  <div class="space-y-3">
-                    <span class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest text-center">Prévia do Modal de Pagamento</span>
-                    <div class="bg-black/40 rounded-xl border border-slate-800 p-6 flex flex-col items-center space-y-4 shadow-2xl relative overflow-hidden">
-                      <div class="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
-                      
-                      <div class="bg-emerald-500/10 border border-emerald-500/15 rounded inline-flex items-center space-x-2 text-emerald-400 text-[10px] font-medium px-2.5 py-1">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0 text-emerald-400"></i>
-                        <span id="preview-pix-orientation">Escaneie o QR Code abaixo para efetivar a inscrição.</span>
-                      </div>
-
-                      <div class="bg-[#0c0c0c] rounded p-3 border border-slate-800 w-full text-center">
-                        <p class="text-slate-500 text-[9px] font-semibold uppercase tracking-wider">Valor Cobrado</p>
-                        <p id="preview-fee-text" class="text-2xl font-bold text-white mt-0.5 font-display font-mono">
-                          R$ 0,00
-                        </p>
-                        <div class="mt-1 text-[9px] text-slate-500 font-medium">
-                          Taxa de inscrição única para a vaga
-                        </div>
-                      </div>
-
-                      <div class="flex justify-center">
-                        <div class="p-2 bg-white border border-slate-200 rounded">
-                          <img id="preview-qr-img" src="" alt="QR Code PIX" class="w-32 h-32 object-contain" />
-                          <div id="preview-qr-placeholder" class="w-32 h-32 flex items-center justify-center bg-slate-100 text-slate-300 text-[8px] font-mono uppercase">Sem QR Code</div>
-                        </div>
-                      </div>
-
-                      <div class="w-full space-y-1.5">
-                        <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wider text-center">Chave Copie e Cole</label>
-                        <div class="flex items-center space-x-2 bg-[#0c0c0c] border border-slate-800 rounded p-2 max-w-xs mx-auto">
-                          <span id="preview-pix-key" class="text-[10px] text-slate-300 truncate flex-1 text-left font-mono">
-                            -
-                          </span>
-                          <div class="p-1.5 bg-[#121212] border border-slate-800 text-slate-400 rounded">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="w-full pt-2">
-                        <div class="w-full bg-emerald-600 text-white font-bold py-2 rounded text-[10px] flex items-center justify-center space-x-1.5 opacity-80">
-                          <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
-                          <span>Simular Confirmação do PIX</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
 
-              <!-- Section 10: Página de Pagamento -->
+              <!-- Section 10: Página de Pagamento (Externo) -->
               <div id="cfg-section-pagamento" class="space-y-6 hidden animate-fade-in">
                 <div>
                   <h3 class="text-sm font-bold text-white font-display flex items-center space-x-1.5">
-                    <i data-lucide="credit-card" class="w-4.5 h-4.5 text-emerald-400"></i>
-                    <span>Pagamento Externo</span>
+                    <i data-lucide="external-link" class="w-4.5 h-4.5 text-emerald-400"></i>
+                    <span>Configuração de Pagamento Externo</span>
                   </h3>
-                  <p class="text-[11px] text-slate-450 mt-1">Configure o fluxo e a URL de pagamentos externos para a conclusão das inscrições.</p>
+                  <p class="text-[11px] text-slate-450 mt-1">Integre uma página de pagamento externa (Checkout) com ajustes finos de visualização.</p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Ativar Pagamento Externo</label>
-                    <select id="cfg-payment-enabled" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]">
-                      <option value="true">Sim (Usar Página Externa)</option>
-                      <option value="false">Não</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">URL da Página de Pagamento</label>
-                    <input id="cfg-payment-url" type="url" placeholder="https://..." class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" />
-                  </div>
-                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                  <!-- Settings Column -->
+                  <div class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">Status da Integração</label>
+                        <select id="cfg-payment-enabled" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]">
+                          <option value="true">Ativada (Checkout Externo)</option>
+                          <option value="false">Desativada (PIX Direto)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">URL de Pagamento</label>
+                        <input id="cfg-payment-url" type="url" placeholder="https://checkout.exemplo.com" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#0c0c0c]" oninput="updateExternalPreview()" />
+                      </div>
+                    </div>
 
-                <div class="bg-[#0c0c0c] p-4 rounded border border-slate-850/80 space-y-4">
-                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Aviso e Botões</span>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label class="block text-[10px] text-slate-400 mb-1">Título do Aviso</label>
-                      <input id="cfg-payment-window-title" type="text" placeholder="Confirmação de Inscrição" class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#121212]" />
+                    <!-- Enquadramento & Zoom -->
+                    <div class="bg-[#0c0c0c] p-4 rounded border border-slate-850 space-y-4">
+                      <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest flex items-center space-x-1.5">
+                        <i data-lucide="maximize" class="w-3.5 h-3.5"></i>
+                        <span>Enquadramento & Zoom</span>
+                      </h4>
+                      
+                      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="space-y-1">
+                          <label class="text-[9px] font-bold text-slate-550 uppercase">Zoom (%)</label>
+                          <input id="cfg-payment-zoom" type="number" step="1" value="100" class="w-full px-2 py-1.5 rounded border border-slate-800 text-xs text-white bg-black outline-none focus:border-emerald-500" oninput="updateExternalPreview()" />
+                        </div>
+                        <div class="space-y-1">
+                          <label class="text-[9px] font-bold text-slate-550 uppercase">Escala</label>
+                          <input id="cfg-payment-scale" type="number" step="0.1" value="1.0" class="w-full px-2 py-1.5 rounded border border-slate-800 text-xs text-white bg-black outline-none focus:border-emerald-500" oninput="updateExternalPreview()" />
+                        </div>
+                        <div class="space-y-1">
+                          <label class="text-[9px] font-bold text-slate-550 uppercase">Largar (px)</label>
+                          <input id="cfg-payment-width" type="text" placeholder="650px" class="w-full px-2 py-1.5 rounded border border-slate-800 text-xs text-white bg-black outline-none focus:border-emerald-500" oninput="updateExternalPreview()" />
+                        </div>
+                        <div class="space-y-1">
+                          <label class="text-[9px] font-bold text-slate-550 uppercase">Altura (px)</label>
+                          <input id="cfg-payment-height" type="text" placeholder="550px" class="w-full px-2 py-1.5 rounded border border-slate-800 text-xs text-white bg-black outline-none focus:border-emerald-500" oninput="updateExternalPreview()" />
+                        </div>
+                      </div>
+
+                      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                        <div class="space-y-1">
+                          <label class="text-[9px] font-bold text-slate-550 uppercase">Margem Topo</label>
+                          <input id="cfg-payment-margin-top" type="number" step="5" value="0" class="w-full px-2 py-1.5 rounded border border-slate-800 text-xs text-white bg-black outline-none focus:border-emerald-500" oninput="updateExternalPreview()" />
+                        </div>
+                        <div class="space-y-1">
+                          <label class="text-[9px] font-bold text-slate-550 uppercase">Margem Esq.</label>
+                          <input id="cfg-payment-margin-left" type="number" step="5" value="0" class="w-full px-2 py-1.5 rounded border border-slate-800 text-xs text-white bg-black outline-none focus:border-emerald-500" oninput="updateExternalPreview()" />
+                        </div>
+                        <div class="space-y-1">
+                          <label class="text-[9px] font-bold text-slate-550 uppercase">Margem Dir.</label>
+                          <input id="cfg-payment-margin-right" type="number" step="5" value="0" class="w-full px-2 py-1.5 rounded border border-slate-800 text-xs text-white bg-black outline-none focus:border-emerald-500" oninput="updateExternalPreview()" />
+                        </div>
+                        <div class="space-y-1">
+                          <label class="text-[9px] font-bold text-slate-550 uppercase">Margem Baixo</label>
+                          <input id="cfg-payment-margin-bottom" type="number" step="5" value="0" class="w-full px-2 py-1.5 rounded border border-slate-800 text-xs text-white bg-black outline-none focus:border-emerald-500" oninput="updateExternalPreview()" />
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <label class="block text-[10px] text-slate-400 mb-1">Texto de Aviso Antes do Pagamento</label>
-                      <input id="cfg-payment-orientation" type="text" placeholder="Sua inscrição somente será processada após a conclusão da etapa seguinte." class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#121212]" />
-                    </div>
-                    <div>
-                      <label class="block text-[10px] text-slate-400 mb-1">Texto do Botão Continuar</label>
-                      <input id="cfg-payment-btn-continue" type="text" placeholder="CONTINUAR PARA PAGAMENTO" class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#121212]" />
+
+                    <div class="space-y-3">
+                      <label class="block text-[11px] font-semibold text-slate-400">Mensagens & Títulos do Modal</label>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input id="cfg-payment-window-title" type="text" placeholder="Título do Modal" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white bg-[#0c0c0c] outline-none" />
+                        <input id="cfg-payment-orientation" type="text" placeholder="Texto de orientação" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white bg-[#0c0c0c] outline-none" />
+                        <input id="cfg-payment-btn-continue" type="text" placeholder="Texto do Botão Continuar" class="w-full px-3 py-1.5 rounded border border-slate-800 text-xs text-white bg-[#0c0c0c] outline-none" />
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div class="bg-[#0c0c0c] p-4 rounded border border-slate-850/80 space-y-4">
-                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Dimensões do Modal</span>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label class="block text-[10px] text-slate-400 mb-1">Largura do Modal (ex: 650px ou 90%)</label>
-                      <input id="cfg-payment-width" type="text" placeholder="650px" class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#121212]" />
+                  <!-- Preview Column -->
+                  <div class="flex flex-col space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="flex flex-col">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Prévia de Visualização</span>
+                        <span class="text-[9px] text-slate-550 font-medium italic">Dica: Clique e arraste na prévia para ajustar o enquadramento.</span>
+                      </div>
+                      <div id="iframe-status-badge" class="hidden text-[9px] font-bold px-2 py-0.5 rounded border"></div>
                     </div>
-                    <div>
-                      <label class="block text-[10px] text-slate-400 mb-1">Altura do Modal (ex: 550px ou 80vh)</label>
-                      <input id="cfg-payment-height" type="text" placeholder="550px" class="w-full px-2.5 py-1.5 rounded border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 bg-[#121212]" />
+
+                    <div class="relative bg-slate-900 rounded-xl border border-slate-800 shadow-2xl overflow-hidden flex-1 min-h-[400px]">
+                      <!-- Header simulator -->
+                      <div class="bg-slate-850 h-8 flex items-center px-3 space-x-1.5 border-b border-slate-800">
+                        <div class="w-2.5 h-2.5 rounded-full bg-red-500/30"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-amber-500/30"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/30"></div>
+                        <div class="flex-1 text-[10px] text-slate-500 font-mono text-center truncate px-4" id="preview-url-display">https://...</div>
+                      </div>
+
+                      <!-- The clipping container -->
+                      <div id="preview-iframe-wrapper" class="relative overflow-hidden bg-white mx-auto mt-4 transition-all" style="width: 320px; height: 350px;">
+                        <iframe id="preview-external-iframe" class="absolute border-0 origin-top-left" style="width: 1000px; height: 1000px; transform: scale(1);"></iframe>
+                      </div>
+                      
+                      <!-- Overlay info -->
+                      <div id="preview-error-overlay" class="hidden absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center p-8 text-center space-y-3 z-10">
+                        <i data-lucide="shield-alert" class="w-10 h-10 text-amber-500"></i>
+                        <h4 class="text-xs font-bold text-white">Bloqueio de Incorporação Detectado</h4>
+                        <p class="text-[10px] text-slate-400">Esta URL possui políticas de segurança (X-Frame-Options ou CSP) que impedem a exibição dentro do portal.</p>
+                        <div class="text-[9px] bg-slate-800/50 p-2 rounded text-slate-300 italic">
+                          Sugestão: Utilize uma URL de checkout compatível ou use o modo "PIX Direto".
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -2754,10 +2769,23 @@
         document.getElementById('cfg-payment-window-title').value = config.paymentWindowTitle || 'Confirmação de Inscrição';
         document.getElementById('cfg-payment-orientation').value = config.paymentOrientationText || 'Sua inscrição somente será processada após a conclusão da etapa seguinte.';
         document.getElementById('cfg-payment-btn-continue').value = config.paymentBtnContinueText || 'CONTINUAR PARA PAGAMENTO';
+        
+        // Advanced Clipping & Zoom
+        document.getElementById('cfg-payment-zoom').value = config.paymentZoom || 100;
+        document.getElementById('cfg-payment-scale').value = config.paymentScale || 1.0;
+        document.getElementById('cfg-payment-margin-top').value = config.paymentMarginTop || 0;
+        document.getElementById('cfg-payment-margin-left').value = config.paymentMarginLeft || 0;
+        document.getElementById('cfg-payment-margin-right').value = config.paymentMarginRight || 0;
+        document.getElementById('cfg-payment-margin-bottom').value = config.paymentMarginBottom || 0;
+
+        updateExternalPreview();
       }
 
       // 3. Load dynamic slideshow manager list
       loadSlidesManagerList();
+
+      // Initialize dragging for external payment
+      initExternalDragging();
 
       // 4. Initialize active settings section
       setSettingSection(currentSettingSection || 'identidade');
@@ -2859,6 +2887,13 @@
         config.paymentBtnContinueText = document.getElementById('cfg-payment-btn-continue').value.trim();
         config.paymentWidth = document.getElementById('cfg-payment-width').value.trim();
         config.paymentHeight = document.getElementById('cfg-payment-height').value.trim();
+        
+        config.paymentZoom = parseInt(document.getElementById('cfg-payment-zoom').value, 10) || 100;
+        config.paymentScale = parseFloat(document.getElementById('cfg-payment-scale').value) || 1.0;
+        config.paymentMarginTop = parseInt(document.getElementById('cfg-payment-margin-top').value, 10) || 0;
+        config.paymentMarginLeft = parseInt(document.getElementById('cfg-payment-margin-left').value, 10) || 0;
+        config.paymentMarginRight = parseInt(document.getElementById('cfg-payment-margin-right').value, 10) || 0;
+        config.paymentMarginBottom = parseInt(document.getElementById('cfg-payment-margin-bottom').value, 10) || 0;
       }
 
       saveSystemConfig(config);
@@ -3014,6 +3049,116 @@
       if (previewImg) {
         // Apply the same scale logic as the frontend
         previewImg.style.transform = `scale(${val / 100})`;
+      }
+    }
+
+    function initExternalDragging() {
+      const wrapper = document.getElementById('preview-iframe-wrapper');
+      const iframe = document.getElementById('preview-external-iframe');
+      if (!wrapper || !iframe) return;
+
+      let isDragging = false;
+      let startX, startY, initialTop, initialLeft;
+
+      // We need a transparent overlay to capture drag events because iframe swallows them
+      const dragOverlay = document.createElement('div');
+      dragOverlay.className = 'absolute inset-0 cursor-move z-[5] bg-transparent';
+      dragOverlay.id = 'preview-drag-overlay';
+      wrapper.appendChild(dragOverlay);
+
+      dragOverlay.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        initialTop = parseInt(document.getElementById('cfg-payment-margin-top').value, 10) || 0;
+        initialLeft = parseInt(document.getElementById('cfg-payment-margin-left').value, 10) || 0;
+        dragOverlay.classList.add('bg-emerald-500/5');
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        // Invert delta because margin-top moves iframe UP
+        const newTop = Math.max(0, initialTop - dy);
+        const newLeft = Math.max(0, initialLeft - dx);
+
+        document.getElementById('cfg-payment-margin-top').value = newTop;
+        document.getElementById('cfg-payment-margin-left').value = newLeft;
+        
+        updateExternalPreview();
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          dragOverlay.classList.remove('bg-emerald-500/5');
+        }
+      });
+    }
+
+    function updateExternalPreview() {
+      const url = document.getElementById('cfg-payment-url').value.trim();
+      const zoom = document.getElementById('cfg-payment-zoom').value || 100;
+      const scale = document.getElementById('cfg-payment-scale').value || 1.0;
+      const mTop = document.getElementById('cfg-payment-margin-top').value || 0;
+      const mLeft = document.getElementById('cfg-payment-margin-left').value || 0;
+      const width = document.getElementById('cfg-payment-width').value || '650px';
+      const height = document.getElementById('cfg-payment-height').value || '550px';
+
+      const iframe = document.getElementById('preview-external-iframe');
+      const wrapper = document.getElementById('preview-iframe-wrapper');
+      const urlDisplay = document.getElementById('preview-url-display');
+      const errorOverlay = document.getElementById('preview-error-overlay');
+      const statusBadge = document.getElementById('iframe-status-badge');
+
+      if (!url) {
+        if (iframe) iframe.src = 'about:blank';
+        if (urlDisplay) urlDisplay.innerText = 'https://...';
+        return;
+      }
+
+      urlDisplay.innerText = url;
+      
+      // Update wrapper dimensions
+      if (wrapper) {
+        wrapper.style.width = width;
+        wrapper.style.height = height;
+      }
+
+      // Update iframe style (cropping logic)
+      if (iframe) {
+        iframe.src = url;
+        iframe.style.top = `-${mTop}px`;
+        iframe.style.left = `-${mLeft}px`;
+        iframe.style.transform = `scale(${scale})`;
+        iframe.style.width = `calc(100% + ${mLeft}px + 200px)`; // Oversize to avoid empty edges
+        iframe.style.height = `calc(100% + ${mTop}px + 200px)`;
+        
+        // Handle security check (X-Frame-Options)
+        // We can't really read headers from JS in an iframe, 
+        // but we can try to detect if it's empty after load.
+        iframe.onload = () => {
+          try {
+            // If we can access contentWindow.location, it's same-origin (unlikely)
+            // If we can't, it's cross-origin, which is fine as long as it's not blocked.
+            // If it's blocked, it usually remains blank or shows a browser error.
+            if (statusBadge) {
+              statusBadge.innerText = 'CARREGADO';
+              statusBadge.className = 'text-[9px] font-bold px-2 py-0.5 rounded border border-emerald-500 text-emerald-500 bg-emerald-500/10';
+              statusBadge.classList.remove('hidden');
+            }
+            if (errorOverlay) errorOverlay.classList.add('hidden');
+          } catch (e) {
+            // This is actually expected for cross-origin iframes
+          }
+        };
+
+        iframe.onerror = () => {
+          if (errorOverlay) errorOverlay.classList.remove('hidden');
+        };
       }
     }
 

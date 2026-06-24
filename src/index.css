@@ -11,6 +11,18 @@
   --color-accent-hover: #059669;
 }
 
+@layer base {
+  /* Prevent iOS zoom on inputs */
+  input, select, textarea {
+    @apply text-[16px] sm:text-xs;
+  }
+  
+  /* Modern Touch Targets */
+  button, a {
+    @apply min-h-[44px] sm:min-h-0;
+  }
+}
+
 /* Custom CSS Keyframes and Animations */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }
